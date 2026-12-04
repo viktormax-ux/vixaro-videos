@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="bg"><head><meta charset="utf-8">
+<title>02 · Какво има вътре (озвучено)</title>
+<link rel="stylesheet" href="../../lib/brand.css">
+<style>
+  body { width: 1080px; height: 1920px; position: relative; }
+  #bg { position: absolute; inset: 0; background:
+      radial-gradient(ellipse 60% 40% at 85% 12%, rgba(230,166,60,.13), transparent 70%),
+      radial-gradient(ellipse 70% 45% at 10% 90%, rgba(70,100,190,.16), transparent 70%), var(--navy); }
+  #lattice { position: absolute; left: -100px; top: -100px; width: 1280px; height: 2120px;
+      background-image: radial-gradient(rgba(255,255,255,.07) 1.6px, transparent 2.2px); background-size: 54px 54px; }
+  #vig { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 62% at 50% 45%, transparent 60%, rgba(5,9,22,.5)); }
+  /* hook */
+  #hook { position: absolute; left: 0; top: 640px; width: 1080px; text-align: center; font: 800 90px/1.14 var(--display); letter-spacing: -.015em; }
+  #hook .w { display: inline-block; }
+  /* the book */
+  #persp { position: absolute; inset: 0; perspective: 2800px; }
+  #book { position: absolute; left: 0; top: 0; width: 1124px; height: 1613px; transform-style: preserve-3d; transform-origin: 562px 806px; }
+  .slab { position: absolute; left: 0; top: 0; width: 1124px; height: 1613px; }
+  #bBack { background: var(--navy-deep); transform: translateZ(-64px); border-radius: 0 10px 10px 0; box-shadow: 0 50px 120px rgba(0,0,0,.55); }
+  #bPages { background: linear-gradient(90deg, #cfc8ba, #f4f0e7 5%, #efe9dd 95%, #d6cfc0); transform: translateZ(-34px); border-radius: 0 8px 8px 0; }
+  #bPage { background: #fbf8f2; transform: translateZ(-4px); border-radius: 0 6px 6px 0; overflow: hidden; color: var(--navy); }
+  #bFront { position: absolute; left: 0; top: 0; width: 1124px; height: 1613px; transform-style: preserve-3d; transform-origin: 0 50%; }
+  .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .face .cover { position: absolute; left: 0; top: 0; border-radius: 0 6px 6px 0; }
+  #inside { transform: rotateY(180deg); background: var(--navy-2); border-radius: 6px 0 0 6px; overflow: hidden; }
+  .pgLabel { position: absolute; left: 110px; top: 150px; font: 600 28px/1 var(--display); letter-spacing: .2em; color: var(--amber); }
+  .pgHead { position: absolute; left: 110px; top: 205px; width: 900px; font: 800 80px/1.08 var(--display); letter-spacing: -.015em; }
+  .pgRule { position: absolute; left: 110px; top: 420px; width: 160px; height: 9px; background: var(--amber); }
+  .pgItem { position: absolute; left: 110px; width: 900px; display: flex; gap: 34px; align-items: center; font: 600 42px/1.2 var(--display); }
+  .pgItem .ck { width: 64px; height: 64px; border-radius: 50%; background: var(--amber); flex: none; position: relative; }
+  .ck::after { content: ''; position: absolute; left: 22px; top: 13px; width: 16px; height: 29px; border: solid var(--navy); border-width: 0 8px 8px 0; transform: rotate(45deg); }
+  .pgFoot { position: absolute; left: 110px; right: 110px; bottom: 110px; display: flex; justify-content: space-between; font: 500 28px/1 var(--display); color: #8b90a3; }
+  /* side panel */
+  #panel { position: absolute; left: 560px; top: 520px; width: 480px; text-align: center; }
+  #pnum { position: relative; height: 250px; overflow: hidden; font: 800 250px/250px var(--display); color: var(--amber); letter-spacing: -.04em; }
+  #pnum span { position: absolute; left: 0; width: 480px; text-align: center; }
+  #plbl { position: relative; height: 70px; margin-top: 18px; font: 700 54px/70px var(--display); }
+  #plbl span { position: absolute; left: 0; width: 480px; text-align: center; }
+  #pdots { margin: 34px auto 0; width: 330px; display: grid; grid-template-columns: repeat(5, 50px); gap: 20px; }
+  .pd { width: 50px; height: 50px; border-radius: 50%; border: 3px solid var(--ring); position: relative; }
+  .pd i { position: absolute; inset: -3px; border-radius: 50%; background: var(--amber); transform: scale(0); }
+  #theory { position: absolute; left: 560px; top: 600px; width: 480px; text-align: center; }
+  #thSmall { font: 700 48px/1 var(--display); }
+  #thWord { position: relative; display: inline-block; margin-top: 18px; font: italic 500 124px/1.1 var(--serif); color: var(--mist); }
+  #thStrike { position: absolute; left: -16px; right: -16px; top: 56%; height: 14px; background: var(--amber); border-radius: 7px; transform-origin: 0 50%; }
+  .thLine { height: 16px; border-radius: 8px; background: rgba(168,174,196,.28); margin: 22px auto 0; }
+  /* cards */
+  .card { position: absolute; left: 100px; width: 880px; height: 124px; background: #fff; border-radius: 30px; display: flex; align-items: center; gap: 30px; color: var(--navy); box-shadow: 0 20px 50px rgba(0,0,0,.35); transform-origin: 50% 50%; }
+  .card .ic { width: 124px; height: 124px; border-radius: 30px; background: var(--navy-2); flex: none; display: grid; place-items: center; border: 4px solid #fff; }
+  .card .big { font: 800 76px/1 var(--display); color: var(--amber); }
+  .card .txt { font: 700 42px/1.1 var(--display); }
+  /* sheet */
+  #sheet { position: absolute; left: 70px; top: 440px; width: 940px; height: 900px; background: #fff; border-radius: 30px; overflow: hidden; box-shadow: 0 40px 90px rgba(0,0,0,.45); color: var(--navy); transform-origin: 50% 50%; }
+  #shTop { height: 108px; background: var(--navy-2); display: flex; align-items: center; gap: 24px; padding: 0 36px; color: #fff; font: 700 40px/1 var(--display); }
+  #shTop .gi { width: 56px; height: 56px; border-radius: 12px; background: #1f8a54; display: grid; place-items: center; }
+  #shTop .sub { margin-left: auto; font: 600 30px/1 var(--display); color: var(--amber); }
+  #shHead { display: grid; grid-template-columns: 56px repeat(6, 1fr); height: 48px; background: #eef0f5; font: 600 24px/48px var(--display); color: #7a8095; text-align: center; }
+  #shGrid { display: grid; grid-template-columns: 56px repeat(6, 1fr); grid-auto-rows: 120px; }
+  .rn { background: #eef0f5; font: 600 24px/120px var(--display); color: #7a8095; text-align: center; border-top: 1px solid #dfe2ea; }
+  .cell { position: relative; border-left: 1px solid #e3e6ee; border-top: 1px solid #e3e6ee; }
+  .cell .dn { position: absolute; left: 12px; top: 10px; font: 600 22px/1 var(--display); color: #8a90a4; }
+  .cell .cbg { position: absolute; inset: 0; background: #fdf1dc; opacity: 0; }
+  .cell .ck { position: absolute; left: 50%; top: 55%; width: 58px; height: 58px; margin: -29px 0 0 -29px; border-radius: 50%; background: var(--amber); transform: scale(0); }
+  .cell .ck::after { left: 20px; top: 11px; width: 14px; height: 26px; border-width: 0 7px 7px 0; }
+  #shFoot { position: absolute; left: 36px; right: 36px; bottom: 34px; display: flex; align-items: center; gap: 26px; font: 700 34px/1 var(--display); }
+  #shBar { flex: 1; height: 22px; border-radius: 11px; background: #eef0f5; overflow: hidden; }
+  #shFill { height: 100%; width: 0; background: var(--amber); border-radius: 11px; }
+  /* format tiles */
+  #fmtLbl { position: absolute; left: 0; width: 1080px; top: 560px; text-align: center; font: 600 32px/1 var(--display); letter-spacing: .28em; color: var(--amber); }
+  .tile { position: absolute; width: 440px; height: 190px; background: #fff; border-radius: 34px; display: flex; align-items: center; gap: 28px; padding-left: 36px; color: var(--navy); font: 700 44px/1.05 var(--display); box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+  .tile .sq { width: 96px; height: 96px; border-radius: 24px; flex: none; display: grid; place-items: center; }
+  /* CTA */
+  #cta { position: absolute; left: 0; width: 1080px; top: 1262px; text-align: center; }
+  #ctaMain { display: inline-flex; align-items: center; gap: 22px; background: var(--amber); color: var(--navy); padding: 30px 56px; border-radius: 80px; font: 800 54px/1 var(--display); box-shadow: 0 18px 50px rgba(230,166,60,.35); }
+  /* subtitles */
+  #subs { position: absolute; left: 60px; width: 960px; top: 1440px; text-align: center; font: 800 54px/1.18 var(--display); letter-spacing: -.005em; text-shadow: 0 4px 18px rgba(0,0,0,.55); }
+  #subs span { display: inline-block; margin: 0 .13em; }
+</style></head>
+<body>
+<div id="bg"></div><div id="lattice"></div>
+<div id="hook"><span class="w">Започваш</span> <span class="w">бизнес,</span><br><span class="w">но</span> <span class="w">клиентите</span><br><span class="w am">не</span> <span class="w am">идват?</span></div>
+
+<div id="persp"><div id="book">
+  <div class="slab" id="bBack"></div><div class="slab" id="bPages"></div>
+  <div class="slab" id="bPage">
+    <div class="pgLabel">КАКВО ЩЕ НАУЧИШ</div>
+    <div class="pgHead">Пътят до първите 10 клиента</div>
+    <div class="pgRule"></div>
+    <div class="pgItem" style="top:500px"><div class="ck"></div><div>Как да избереш правилния клиент</div></div>
+    <div class="pgItem" style="top:640px"><div class="ck"></div><div>Какво го спира да купи</div></div>
+    <div class="pgItem" style="top:780px"><div class="ck"></div><div>Оферта с малък риск</div></div>
+    <div class="pgItem" style="top:920px"><div class="ck"></div><div>Готови шаблони за съобщения</div></div>
+    <div class="pgItem" style="top:1060px"><div class="ck"></div><div>Сценарий за разговор</div></div>
+    <div class="pgItem" style="top:1200px"><div class="ck"></div><div>30-дневен план</div></div>
+    <div class="pgFoot"><span>Vixaro</span><span>Първите 10 клиента</span></div>
+  </div>
+  <div id="bFront"><div class="face" id="front"></div><div class="face" id="inside"></div></div>
+</div></div>
+
+<div id="panel">
+  <div id="pnum"><span id="pA">0</span><span id="pB">0</span></div>
+  <div id="plbl"><span id="lA">страници</span><span id="lB">стъпки</span></div>
+  <div id="pdots"></div>
+</div>
+<div id="theory"><div id="thSmall">Без излишна</div><div id="thWord">теория<div id="thStrike"></div></div>
+  <div class="thLine" style="width:380px"></div><div class="thLine" style="width:320px"></div><div class="thLine" style="width:350px"></div></div>
+
+<div class="card" id="k0"><div class="ic"><svg width="62" height="62" viewBox="0 0 62 62"><path d="M8 10h46a4 4 0 0 1 4 4v26a4 4 0 0 1-4 4H26l-12 10v-10H8a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z" fill="#e6a63c"/><rect x="14" y="21" width="30" height="5" rx="2.5" fill="#1f2a4a"/><rect x="14" y="30" width="20" height="5" rx="2.5" fill="#1f2a4a"/></svg></div><div class="big">7</div><div class="txt">шаблона<br>за съобщения</div></div>
+<div class="card" id="k1"><div class="ic"><svg width="62" height="62" viewBox="0 0 62 62"><circle cx="20" cy="20" r="11" fill="#e6a63c"/><path d="M4 52c0-10 7-16 16-16s16 6 16 16z" fill="#e6a63c"/><rect x="38" y="14" width="20" height="5" rx="2.5" fill="#fff"/><rect x="38" y="24" width="14" height="5" rx="2.5" fill="#fff"/><rect x="38" y="34" width="18" height="5" rx="2.5" fill="#fff"/></svg></div><div class="txt">Сценарий за разговор<br><span style="font-weight:500;font-size:34px;color:#5a6178">за продажба</span></div></div>
+<div class="card" id="k2"><div class="ic"><svg width="62" height="62" viewBox="0 0 62 62"><path d="M14 4h24l14 14v36a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4z" fill="#e6a63c"/><path d="M38 4v14h14z" fill="#b98022"/><rect x="18" y="28" width="26" height="5" rx="2.5" fill="#1f2a4a"/><rect x="18" y="37" width="26" height="5" rx="2.5" fill="#1f2a4a"/><rect x="18" y="46" width="16" height="5" rx="2.5" fill="#1f2a4a"/></svg></div><div class="big">9</div><div class="txt">работни<br>листа</div></div>
+
+<div id="sheet">
+  <div id="shTop"><div class="gi"><svg width="34" height="34" viewBox="0 0 34 34"><rect x="2" y="2" width="30" height="30" rx="3" fill="none" stroke="#fff" stroke-width="3"/><path d="M2 12h30M2 22h30M13 2v30" stroke="#fff" stroke-width="3"/></svg></div>Excel тракер<span class="sub" id="shDay">Ден 0 / 30</span></div>
+  <div id="shHead"><div></div><div>A</div><div>B</div><div>C</div><div>D</div><div>E</div><div>F</div></div>
+  <div id="shGrid"></div>
+  <div id="shFoot"><span>30-дневен план</span><div id="shBar"><div id="shFill"></div></div></div>
+</div>
+
+<div id="fmtLbl">РАБОТИ С</div>
+<div class="tile" id="f0" style="left:85px;top:640px"><div class="sq" style="background:#2b5cb0"><svg width="50" height="50" viewBox="0 0 50 50"><rect x="9" y="8" width="32" height="6" rx="3" fill="#fff"/><rect x="9" y="20" width="32" height="6" rx="3" fill="#fff"/><rect x="9" y="32" width="22" height="6" rx="3" fill="#fff"/></svg></div>Word</div>
+<div class="tile" id="f1" style="left:555px;top:640px"><div class="sq" style="background:#1f8a54"><svg width="50" height="50" viewBox="0 0 50 50"><rect x="6" y="6" width="38" height="38" rx="4" fill="none" stroke="#fff" stroke-width="4"/><path d="M6 19h38M6 31h38M20 6v38" stroke="#fff" stroke-width="4"/></svg></div>Excel</div>
+<div class="tile" id="f2" style="left:85px;top:860px"><div class="sq" style="background:#4a86e8"><svg width="50" height="50" viewBox="0 0 50 50"><rect x="9" y="8" width="32" height="6" rx="3" fill="#fff"/><rect x="9" y="20" width="32" height="6" rx="3" fill="#fff"/><rect x="9" y="32" width="22" height="6" rx="3" fill="#fff"/></svg></div>Google<br>Docs</div>
+<div class="tile" id="f3" style="left:555px;top:860px"><div class="sq" style="background:#14a05e"><svg width="50" height="50" viewBox="0 0 50 50"><rect x="6" y="6" width="38" height="38" rx="4" fill="none" stroke="#fff" stroke-width="4"/><path d="M6 19h38M6 31h38M20 6v38" stroke="#fff" stroke-width="4"/></svg></div>Google<br>Sheets</div>
+
+<div id="cta"><div id="ctaMain">Линк в профила <span id="arrow">→</span></div></div>
+<div id="vig"></div>
+<div id="subs"></div>
+
+<script src="timeline.js"></script>
+<script src="words.js"></script>
+<script src="../../lib/engine.js"></script>
+<script src="../../lib/cover.js"></script>
+<script>
+const { tw, prog, clamp, lerp, ease, spring, sp, kick, tf, $ } = E;
+const P = TL;
+const C = makeCover($('#front'));
+C.coverState();
+// inside of the cover: the ten circles, all lit
+(() => {
+  const ins = $('#inside');
+  for (let i = 0; i < 10; i++) {
+    const d = document.createElement('div');
+    const x = 562 - 2 * 141 + (i % 5) * 141, y = 700 + Math.floor(i / 5) * 141;
+    Object.assign(d.style, { position: 'absolute', left: x - 51 + 'px', top: y - 51 + 'px', width: '103px', height: '103px', borderRadius: '50%', background: 'rgba(230,166,60,.85)' });
+    ins.appendChild(d);
+  }
+  const t = document.createElement('div');
+  Object.assign(t.style, { position: 'absolute', left: 0, right: 0, top: '1060px', textAlign: 'center', font: '600 40px/1.3 Montserrat', color: '#e6a63c', letterSpacing: '.16em' });
+  t.textContent = 'ТВОИТЕ ПЪРВИ 10'; ins.appendChild(t);
+})();
+// side panel dots, sheet grid
+for (let i = 0; i < 10; i++) { const d = document.createElement('div'); d.className = 'pd'; d.innerHTML = '<i></i>'; $('#pdots').appendChild(d); }
+const pdots = [...document.querySelectorAll('.pd i')];
+const cells = [];
+for (let r = 0; r < 5; r++) {
+  const rn = document.createElement('div'); rn.className = 'rn'; rn.textContent = r + 1; $('#shGrid').appendChild(rn);
+  for (let c = 0; c < 6; c++) {
+    const k = r * 6 + c;
+    const cell = document.createElement('div'); cell.className = 'cell';
+    cell.innerHTML = `<div class="cbg"></div><div class="dn">Ден ${k + 1}</div><div class="ck"></div>`;
+    $('#shGrid').appendChild(cell);
+    cells.push({ bg: cell.querySelector('.cbg'), ck: cell.querySelector('.ck') });
+  }
+}
+const dayT = k => P.daysTick[0] + (P.daysTick[1] - P.daysTick[0]) * Math.pow(k / 29, .8);
+
+// ---------- subtitles: phrase chunks from the voice's own word times ----------
+const chunks = [];
+(() => {
+  let cur = [];
+  WORDS.forEach((w, i) => {
+    cur.push(w);
+    const len = cur.map(x => x.w).join(' ').length;
+    const next = WORDS[i + 1];
+    const hardStop = /[.?!]$/.test(w.w);
+    const soft = /[,“]$/.test(w.w) && len > 10;
+    const tooLong = next && (len + next.w.length + 1 > 24);
+    if (!next || hardStop || soft || tooLong) { chunks.push(cur); cur = []; }
+  });
+})();
+const subEl = $('#subs');
+let shownChunk = -1;
+function subs(t) {
+  let ci = -1;
+  chunks.forEach((c, i) => { if (t >= c[0].a - .12) ci = i; });
+  const c = chunks[ci];
+  const end = c ? c[c.length - 1].b + .55 : 0;
+  const nextStart = chunks[ci + 1] ? chunks[ci + 1][0].a - .12 : 1e9;
+  const visible = c && t >= P.hookOut && t < Math.min(nextStart, end + .2);
+  if (ci !== shownChunk) {
+    subEl.innerHTML = c ? c.map(w => `<span>${w.w}</span>`).join(' ') : '';
+    shownChunk = ci;
+  }
+  if (!visible) { subEl.style.opacity = 0; return; }
+  const pin = ease.expoOut(prog(t, c[0].a - .12, c[0].a + .12));
+  const pout = prog(t, end, end + .2);
+  tf(subEl, { y: lerp(18, 0, pin), s: lerp(.94, 1, pin), o: pin * (1 - pout) });
+  [...subEl.children].forEach((s, i) => {
+    const w = c[i], on = t >= w.a - .03;
+    s.style.color = on && t < w.b + .25 ? 'var(--amber)' : '#fff';
+    s.style.opacity = on ? 1 : .55;
+    s.style.transform = `scale(${1 + kick(t, w.a - .03, 3, 12) * .1})`;
+  });
+}
+
+// ---------- hook ----------
+function hook(t) {
+  const ws = [...document.querySelectorAll('#hook .w')];
+  const out = ease.expoIn(prog(t, P.hookOut - .25, P.hookOut + .1));
+  ws.forEach((el, i) => {
+    const a = WORDS[i].a - .04;
+    const p = ease.expoOut(prog(t, a, a + .35));
+    tf(el, { y: lerp(70, 0, p) - out * 260, s: lerp(1.2, 1, p) * (1 - out * .3), o: t < a ? 0 : clamp(p * 2) * (1 - out) });
+  });
+}
+
+// ---------- book: one object, keyed ----------
+const BK = [ // t, x, y, scale, ry, rx, open, opacity
+  [0,        540, 2500, .56, 40, 28, 0, 1],
+  [P.bookIn, 540, 2500, .56, 40, 28, 0, 1],
+  [P.bookIn + 1.0, 540, 780, .56, -14, 6, 0, 1],
+  [10.95,    540, 760, .58, -12, 5, 0, 1],
+  [11.65,    315, 760, .40, 20, 4, 0, 1],
+  [P.theoryOut, 315, 760, .40, 20, 4, 0, 1],
+  [P.open + .3, 540, 590, .37, 0, 7, 1, 1],
+  [P.cardsOut, 540, 580, .37, 0, 7, 1, 1],
+  [P.sheetIn + .5, 540, 330, .24, 0, 18, 1, 0],
+  [P.final,  540, 330, .24, 0, 18, 1, 0],
+  [P.final + .9, 540, 740, .52, -14, 5, 0, 1],
+];
+const BK_EASE = ['linear', 'linear', 'spring', 'sineInOut', 'expoInOut', 'linear', 'expoInOut', 'linear', 'expoInOut', 'linear', 'expoInOut'];
+function bookState(t) {
+  let i = 1; while (i < BK.length - 1 && t > BK[i][0]) i++;
+  const a = BK[i - 1], b = BK[i];
+  let p = prog(t, a[0], b[0]);
+  const e = BK_EASE[i];
+  p = e === 'spring' ? spring(t - a[0], 1.25, .62) : ease[e](p);
+  const s = a.map((v, j) => j === 0 ? 0 : lerp(v, b[j], p));
+  if (t > BK[BK.length - 1][0]) Object.assign(s, BK[BK.length - 1]);
+  return s;
+}
+function book(t) {
+  let [, x, y, s, ry, rx, open, o] = bookState(t);
+  // operator float
+  x += E.float(t, 6, 1); y += E.float(t, 9, 2);
+  ry += E.float(t * .7, 3, 3); rx += E.float(t * .7, 1.5, 4);
+  // beats: '10' on the cover at the last line
+  const w10 = WORDS.find((w, i) => i > 60 && w.w === '10');
+  C.w10.style.transform = `scale(${1 + kick(t, w10.a, 2.5, 5) * .25})`;
+  // opening: the cover swings on its spine, the spread recentres
+  const sw = open;
+  $('#bFront').style.transform = `rotateY(${-sw * 172}deg)`;
+  const shift = 562 * sw;
+  $('#book').style.transform = `translate(${x - 562}px,${y - 806}px) scale(${s}) translateX(${shift}px) rotateY(${ry}deg) rotateX(${rx}deg)`;
+  $('#book').style.opacity = o;
+  $('#persp').style.perspectiveOrigin = `${x}px ${y}px`;
+  // the page's list ticks in once open
+  document.querySelectorAll('.pgItem').forEach((el, i) => {
+    const q = ease.expoOut(prog(t, P.open + .5 + i * .12, P.open + 1 + i * .12));
+    tf(el, { x: lerp(40, 0, q), o: q });
+  });
+}
+
+// ---------- side panel: 41 → 10 → theory ----------
+function panel(t) {
+  const pin = ease.expoOut(prog(t, P.num41 - .25, P.num41 + .35));
+  const pout = ease.expoIn(prog(t, P.theory - .3, P.theory));
+  tf($('#panel'), { x: lerp(120, 0, pin), y: -pout * 140, o: pin * (1 - pout) });
+  // number: count to 41, then roll to 10
+  const n41 = Math.round(lerp(0, 41, ease.expoOut(prog(t, P.num41, P.num41 + 1.1))));
+  const r = ease.expoOut(prog(t, P.num10 - .05, P.num10 + .3));
+  const pA = $('#pA'), pB = $('#pB');
+  pA.textContent = '10'; pB.textContent = n41;
+  tf(pA, { y: (1 - r) * 250, o: r });
+  tf(pB, { y: -r * 250, o: 1 - r, s: 1 + kick(t, P.num41 + 1.05, 3, 7) * .08 });
+  tf($('#lA'), { y: -r * 70, o: 1 - r });
+  tf($('#lB'), { y: (1 - r) * 70, o: r });
+  const dIn = ease.expoOut(prog(t, P.num10, P.num10 + .4));
+  $('#pdots').style.opacity = dIn;
+  pdots.forEach((d, i) => {
+    const td = P.steps + i * .11;
+    d.style.transform = `scale(${spring(t - td, 3, .5)})`;
+  });
+  // theory, struck out and dropped
+  const th = $('#theory');
+  const tin = ease.expoOut(prog(t, P.theory, P.theory + .4));
+  const fall = ease.cubicIn(prog(t, P.strike + .4, P.theoryOut + .15));
+  tf(th, { x: lerp(80, 0, tin), y: fall * 520, r: fall * 14, o: tin * (1 - fall) });
+  $('#thStrike').style.transform = `scaleX(${ease.expoOut(prog(t, P.strike, P.strike + .3))})`;
+}
+
+// ---------- the three things inside ----------
+function cards(t) {
+  const slots = [925, 1068, 1211];
+  for (let i = 0; i < 3; i++) {
+    const el = $('#k' + i), t0 = P.cards[i] - .1;
+    const p = spring(t - t0, 1.8, .62);
+    const pc = clamp(p, 0, 1.2);
+    const out = ease.expoIn(prog(t, P.cardsOut + i * .06, P.cardsOut + .4 + i * .06));
+    // emerge from the open book (540, 590), land in the slot
+    const y0 = 590 - 62, y1 = slots[i];
+    tf(el, { y: lerp(y0, y1, pc) - out * 60, x: -out * 1100, s: lerp(.25, 1, clamp(p)), o: t < t0 ? 0 : clamp((t - t0) / .12) * (1 - out) });
+    el.style.top = '0px';
+  }
+}
+
+// ---------- the tracker, day by day ----------
+function sheet(t) {
+  const pin = spring(t - P.sheetIn, 1.6, .68);
+  const out = ease.expoIn(prog(t, P.sheetOut, P.sheetOut + .45));
+  const push = lerp(0, .035, ease.sineInOut(prog(t, P.daysTick[0], P.daysTick[1] + .3)));
+  tf($('#sheet'), { y: lerp(1300, 0, clamp(pin, 0, 1.1)) - out * 900, s: (lerp(.85, 1, clamp(pin)) + push) * (1 - out * .4), r: lerp(6, 0, clamp(pin)) - out * 6, o: t < P.sheetIn ? 0 : 1 - out });
+  let done = 0;
+  cells.forEach((c, k) => {
+    const tk = dayT(k);
+    if (t >= tk) done = k + 1;
+    c.ck.style.transform = `scale(${spring(t - tk, 3.2, .5)})`;
+    c.bg.style.opacity = clamp((t - tk) / .12);
+  });
+  $('#shDay').textContent = `Ден ${done} / 30`;
+  $('#shFill').style.width = (done / 30 * 100) + '%';
+}
+
+// ---------- formats ----------
+function formats(t) {
+  const lin = ease.expoOut(prog(t, P.formats[0] - .4, P.formats[0]));
+  const out = ease.expoIn(prog(t, P.formatsOut, P.formatsOut + .45));
+  tf($('#fmtLbl'), { y: lerp(30, 0, lin) - out * 40, o: lin * (1 - out) });
+  for (let i = 0; i < 4; i++) {
+    const t0 = P.formats[i] - .06;
+    const p = spring(t - t0, 2.4, .5);
+    // gather into the book's landing point (540, 740)
+    const el = $('#f' + i);
+    const cx = (i % 2 ? 775 : 305), cy = (i < 2 ? 735 : 955);
+    const q = ease.expoIn(prog(t, P.formatsOut + i * .04, P.formatsOut + .45 + i * .04));
+    tf(el, { x: (540 - cx) * q, y: lerp(60, 0, clamp(p)) + (740 - cy) * q, s: lerp(.6, 1, clamp(p, 0, 1.15)) * (1 - q * .8), o: t < t0 ? 0 : clamp((t - t0) / .1) * (1 - q) });
+  }
+}
+
+// ---------- end ----------
+function cta(t) {
+  const c = spring(t - P.cta, 2.2, .5);
+  tf($('#ctaMain'), { y: lerp(90, 0, clamp(c, 0, 1.2)), s: lerp(.7, 1, c), o: clamp((t - P.cta) / .12) });
+  const nudge = t > P.cta + .8 ? Math.max(0, Math.sin((t - P.cta - .8) * Math.PI * 2 / 1.1)) ** 3 * 14 : 0;
+  tf($('#arrow'), { x: nudge });
+}
+
+window.COMP = {
+  dur: P.dur,
+  draw(t) {
+    tf($('#lattice'), { x: E.float(t * .5, 30, 7) - t * 6 % 54, y: E.float(t * .5, 40, 8) - t * 10 % 54 });
+    hook(t); book(t); panel(t); cards(t); sheet(t); formats(t); cta(t); subs(t);
+  }
+};
+</script>
+</body></html>

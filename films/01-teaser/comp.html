@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="bg"><head><meta charset="utf-8">
+<title>01 · Тийзър „10 кръга“</title>
+<link rel="stylesheet" href="../../lib/brand.css">
+<style>
+  body { width: 1080px; height: 1920px; position: relative; }
+  #bg { position: absolute; inset: 0; background: var(--navy); }
+  .tri { position: absolute; inset: 0; background: var(--amber); }
+  #triA { clip-path: polygon(0 64%, 0 100%, 62% 100%); }
+  #triB { clip-path: polygon(64% 0, 100% 0, 100% 21%); }
+  #triC { clip-path: polygon(100% 84%, 100% 100%, 78% 100%); background: var(--navy); }
+  #persp { position: absolute; inset: 0; perspective: 2600px; perspective-origin: 540px 930px; }
+  #world { position: absolute; left: 0; top: 0; transform-origin: 0 0; transform-style: preserve-3d; }
+  .slab { position: absolute; left: 0; top: 0; width: 1124px; height: 1613px; }
+  #pages { background: linear-gradient(90deg, #d9d2c4, #f5f1e8 6%, #efe9de 94%, #d9d2c4); transform: translateZ(-46px); border-radius: 0 6px 6px 0; }
+  #back { background: var(--navy-deep); transform: translateZ(-58px); border-radius: 0 8px 8px 0; }
+  .cover { transform: translateZ(0); border-radius: 0 6px 6px 0; }
+  #vig { position: absolute; inset: 0; background: radial-gradient(ellipse 75% 60% at 50% 46%, transparent 55%, rgba(5,9,22,.55)); pointer-events: none; }
+  #words { position: absolute; left: 0; width: 1080px; top: 0; }
+  .ln { position: absolute; left: 0; width: 1080px; text-align: center; font: 800 88px/1 var(--display); letter-spacing: -.012em; white-space: nowrap; }
+  .am { color: var(--amber); }
+  #ask { position: absolute; left: 0; width: 1080px; top: 900px; text-align: center; font: italic 400 60px/1.2 var(--serif); color: var(--mist); }
+  #counter { position: absolute; left: 0; width: 1080px; top: 395px; text-align: center; }
+  #num { position: relative; height: 236px; overflow: hidden; font: 800 236px/236px var(--display); letter-spacing: -.03em; }
+  #num span { position: absolute; left: 0; width: 1080px; text-align: center; }
+  #lbl { margin-top: 26px; font: 600 30px/1 var(--display); letter-spacing: .32em; color: var(--amber); padding-left: .32em; }
+  .cap { position: absolute; left: 0; width: 1080px; top: 1232px; display: flex; justify-content: center; align-items: center; gap: 26px; font: 700 44px/1.15 var(--display); white-space: nowrap; }
+  .chk { width: 62px; height: 62px; border-radius: 50%; background: var(--amber); flex: none; position: relative; }
+  .chk::after { content: ''; position: absolute; left: 21px; top: 13px; width: 15px; height: 27px; border: solid var(--navy); border-width: 0 7px 7px 0; transform: rotate(45deg); }
+  #topcap { position: absolute; left: 0; width: 1080px; top: 128px; text-align: center; font: 800 64px/1.12 var(--display); color: var(--navy); letter-spacing: -.012em; }
+  #topcap span { display: inline-block; }
+  #cta { position: absolute; left: 0; width: 1080px; top: 1606px; text-align: center; color: var(--navy); }
+  #ctaMain { display: inline-flex; align-items: center; gap: 22px; background: var(--navy); color: #fff; padding: 30px 52px 30px 58px; border-radius: 80px; font: 800 52px/1 var(--display); box-shadow: 0 18px 40px rgba(23,33,60,.28); }
+  #arrow { display: inline-block; color: var(--amber); }
+  #ctaSub { display: inline-block; margin-top: 26px; padding: 12px 28px; border-radius: 40px; background: rgba(244,239,230,.94); font: 600 32px/1.2 var(--display); color: var(--navy); }
+</style></head>
+<body>
+<div id="bg"></div>
+<div class="tri" id="triA"></div><div class="tri" id="triB"></div><div class="tri" id="triC"></div>
+<div id="persp"><div id="world"><div class="slab" id="back"></div><div class="slab" id="pages"></div></div></div>
+<div id="vig"></div>
+<div id="words">
+  <div class="ln" id="l1">Нов бизнес.</div>
+  <div class="ln" id="l2"><span class="am">Нула</span> бюджет.</div>
+  <div class="ln" id="l3"><span class="am">Нула</span> клиенти.</div>
+</div>
+<div id="ask">Звучи познато?</div>
+<div id="counter"><div id="num"><span id="nA">0</span><span id="nB">0</span></div><div id="lbl">КЛИЕНТА</div></div>
+<div class="cap" id="c0"><div class="chk"></div><div>Избери правилния клиент</div></div>
+<div class="cap" id="c1"><div class="chk"></div><div>Разбери какво го спира да купи</div></div>
+<div class="cap" id="c2"><div class="chk"></div><div>Предложи оферта с малък риск</div></div>
+<div class="cap" id="c3"><div class="chk"></div><div>Готови шаблони за съобщения</div></div>
+<div id="topcap"><span>Всичко</span> <span>започва</span><br><span>от</span> <span style="color:var(--amber)">първия.</span></div>
+<div id="cta"><div id="ctaMain">Линк в профила <span id="arrow">→</span></div><div id="ctaSub">PDF книга + шаблони + Excel тракер</div></div>
+
+<script src="timeline.js"></script>
+<script src="../../lib/engine.js"></script>
+<script src="../../lib/cover.js"></script>
+<script>
+const { tw, prog, clamp, lerp, ease, spring, sp, kick, keys, tf, $ } = E;
+const world = $('#world');
+const C = makeCover(world);
+const P = TL;
+
+// ---------- camera: world point (cx,cy) at screen (sx,sy), zoom z, tilt ----------
+const SHOT1 = { cx: 166.5, cy: 411.5, sx: 540, sy: 700, z: .85 };
+const SHOT2 = { cx: 449, cy: 482, sx: 540, sy: 900, z: 1.3 };
+const SHOT3 = { cx: 562, cy: 806.5, sx: 540, sy: 940, z: .70 };
+function camera(t) {
+  let c;
+  if (t < P.camPush[0]) {
+    c = { ...SHOT1, z: lerp(.85, .93, ease.sineInOut(prog(t, 0, P.camPush[0]))) };
+  } else if (t < P.pull[0]) {
+    const p = ease.expoInOut(prog(t, P.camPush[0], P.camPush[1]));
+    const drift = lerp(0, .05, ease.sineInOut(prog(t, P.camPush[1], P.ten)));
+    const a = { ...SHOT1, z: .93 }, b = { ...SHOT2, z: SHOT2.z + drift };
+    c = mixShot(a, b, p);
+  } else {
+    const p = ease.expoInOut(prog(t, P.pull[0], P.pull[1]));
+    const a = { ...SHOT2, z: SHOT2.z + .05 };
+    c = mixShot(a, SHOT3, p);
+    c.ry = lerp(0, -16, p); c.rx = lerp(0, 2.5, p);
+    c.z *= 1 + .03 * ease.sineInOut(prog(t, P.pull[1], P.dur));
+  }
+  c.ry = (c.ry || 0); c.rx = (c.rx || 0);
+  // operator: a slow hand, quiet during the big moves
+  const hand = t > P.pull[1] ? 1 : .6;
+  c.sx += E.float(t, 4 * hand, 1); c.sy += E.float(t, 5 * hand, 2);
+  c.ry += t > P.pull[1] ? E.float(t * .8, 1.6, 3) : 0;
+  c.rx += t > P.pull[1] ? E.float(t * .8, .8, 5) : 0;
+  // landing shakes: each fill, the ten, the words
+  let sh = 0;
+  P.fills.forEach((f, i) => sh += kick(t, f, 9, 14) * (i < 3 ? 5 : 3.5));
+  sh += kick(t, P.ten, 7, 7) * 12;
+  P.lines.forEach(f => sh += kick(t, f, 8, 14) * 4);
+  c.sy += sh;
+  c.z *= 1 + kick(t, P.ten, 2.2, 5) * .03;
+  return c;
+}
+function mixShot(a, b, p) {
+  return { cx: lerp(a.cx, b.cx, p), cy: lerp(a.cy, b.cy, p), sx: lerp(a.sx, b.sx, p), sy: lerp(a.sy, b.sy, p),
+           z: Math.exp(lerp(Math.log(a.z), Math.log(b.z), p)) };
+}
+function applyCam(c) {
+  world.style.transform = `translate(${c.sx}px,${c.sy}px) rotateY(${c.ry}deg) rotateX(${c.rx}deg) scale(${c.z}) translate(${-c.cx}px,${-c.cy}px)`;
+  $('#persp').style.perspectiveOrigin = `${c.sx}px ${c.sy}px`;
+}
+
+// ---------- circles ----------
+const fillAt = (t, tf) => ease.expoOut(prog(t, tf, tf + .28));
+function dots(t) {
+  const d0 = dotXY(0);
+  for (let i = 0; i < 10; i++) {
+    let fill = 0, dim = 0, s = 1, x = 0, y = 0, o = 1;
+    if (i === 0) {
+      s = spring(t - P.dotIn, 2.4, .45);
+      fill = 1 - ease.cubicIn(prog(t, P.drain0, P.drain0 + .32));
+      s *= 1 + kick(t, P.drain0 + .3, 3.5, 7) * .12 + kick(t, P.collapse + .3, 3, 7) * .16;
+      P.lines.forEach(f => s *= 1 + kick(t, f, 4, 10) * .08);
+    } else {
+      const st = P.split + .03 * i;
+      const p = spring(t - st, 1.9, .62);
+      const D = dotXY(i);
+      x = (d0.x - D.x) * (1 - p); y = (d0.y - D.y) * (1 - p);
+      s = lerp(.35, 1, clamp(p)); o = t < st ? 0 : clamp((t - st) / .06);
+    }
+    if (t >= P.fills[0] - .01) {
+      const f = fillAt(t, P.fills[i]);
+      fill = Math.max(fill, f);
+      s *= 1 + kick(t, P.fills[i], 3.2, 8) * .14;
+    }
+    // the drain back to the cover's own state, right to left
+    if (t > P.drainWave[0]) {
+      const k = 9 - i; // order: 9 first … 1 last
+      const td = P.drainWave[0] + k * ((P.drainWave[1] - P.drainWave[0]) / 9);
+      if (i >= 1) {
+        const q = ease.cubicInOut(prog(t, td, td + .22));
+        fill = fill * (1 - q);
+        if (i === 1) dim = q;
+      }
+    }
+    C.setDot(i, { fill, dim, s, x, y, o });
+  }
+}
+
+// ---------- counter: odometer ----------
+function counter(t) {
+  const el = $('#counter');
+  const pin = ease.expoOut(prog(t, P.counterIn, P.counterIn + .5));
+  const pout = ease.cubicIn(prog(t, P.pull[0], P.pull[0] + .35));
+  let n = 0, last = -9;
+  P.fills.forEach((f, i) => { if (t >= f) { n = i + 1; last = f; } });
+  const p = ease.expoOut(prog(t, last, last + .2));
+  const nA = $('#nA'), nB = $('#nB');
+  nA.textContent = n; nB.textContent = Math.max(0, n - 1);
+  const H = 236;
+  tf(nA, { y: (1 - p) * H * .9, o: p });
+  tf(nB, { y: -p * H * .9, o: 1 - p });
+  const ten = n === 10;
+  $('#lbl').textContent = n === 1 ? 'КЛИЕНТ' : 'КЛИЕНТА';
+  nA.style.color = ten ? 'var(--amber)' : '#fff';
+  const sq = kick(t, P.ten, 3, 6);
+  tf($('#num'), { sx: 1 + sq * .14, sy: 1 - sq * .1 });
+  tf(el, { y: lerp(40, 0, pin) - pout * 120, o: pin * (1 - pout) });
+}
+
+// ---------- captions: a ticker that carries left ----------
+function captions(t) {
+  for (let i = 0; i < 4; i++) {
+    const el = $('#c' + i), t0 = P.captions[i];
+    const t1 = i < 3 ? P.captions[i + 1] : P.captionsOut;
+    const pin = ease.expoOut(prog(t, t0, t0 + .45));
+    const pout = ease.expoIn(prog(t, t1 - .12, t1 + .12));
+    const chk = el.querySelector('.chk');
+    tf(chk, { s: spring(t - t0 - .05, 3, .45) });
+    tf(el, { x: lerp(160, 0, pin) - pout * 260, o: Math.min(pin, 1 - pout) });
+  }
+}
+
+// ---------- act 1 words ----------
+function words(t) {
+  const ys = [905, 1015, 1125];
+  const col = ease.expoIn(prog(t, P.collapse, P.collapse + .32)); // sucked into the ring
+  ['#l1', '#l2', '#l3'].forEach((id, i) => {
+    const t0 = P.lines[i];
+    const p = ease.expoOut(prog(t, t0, t0 + .38));
+    const dimmed = i < 2 ? lerp(1, .42, ease.cubicOut(prog(t, P.lines[i + 1], P.lines[i + 1] + .3))) : 1;
+    const y = lerp(ys[i] + 70, ys[i], p);
+    const sc = lerp(1.18, 1, p);
+    // collapse toward the ring at (540, 700)
+    tf($(id), { y: lerp(y - 44, 700 - 44, col), s: sc * lerp(1, .05, col), o: (t < t0 ? 0 : clamp(p * 3)) * dimmed * (1 - col * .6) });
+    if (col >= .999) $(id).style.opacity = 0;
+  });
+  const a = ease.expoOut(prog(t, P.askIn, P.askIn + .6));
+  const b = ease.cubicIn(prog(t, P.askOut, P.askOut + .25));
+  tf($('#ask'), { y: lerp(30, 0, a) - b * 20, o: a * (1 - b) });
+}
+
+// ---------- the reveal: stage turns cream, the cover is a book ----------
+function reveal(t) {
+  const bgp = ease.cubicInOut(prog(t, P.bgTurn[0], P.bgTurn[1]));
+  $('#bg').style.background = mixHex('#17213c', '#f4efe6', bgp);
+  $('#vig').style.opacity = 1 - bgp;
+  const sh = bgp;
+  C.el.style.boxShadow = `0 ${60 * sh}px ${120 * sh}px rgba(17,24,48,${.38 * sh}), 0 ${12 * sh}px ${30 * sh}px rgba(17,24,48,${.25 * sh})`;
+  $('#pages').style.opacity = $('#back').style.opacity = bgp;
+  const ta = ease.expoOut(prog(t, P.bgTurn[0] + .4, P.bgTurn[1] + .5));
+  tf($('#triA'), { x: lerp(-700, 0, ta), y: lerp(500, 0, ta) });
+  tf($('#triB'), { x: lerp(500, 0, ta), y: lerp(-350, 0, ta) });
+  const tc = ease.expoOut(prog(t, P.bgTurn[0] + .55, P.bgTurn[1] + .65));
+  tf($('#triC'), { x: lerp(400, 0, tc), y: lerp(300, 0, tc) });
+  // cover furniture hidden until the pull back
+  const r = P.reveal;
+  const lab = ease.expoOut(prog(t, r, r + .9));
+  C.label.style.letterSpacing = lerp(.6, .163, lab) + 'em';
+  C.label.style.opacity = lab;
+  [C.w1, C.w10, C.w2].forEach((w, i) => {
+    const p = ease.expoOut(prog(t, r + .12 + i * .12, r + .72 + i * .12));
+    const s = i === 1 ? sp(t, r + .24, .4, 1, 2.6, .4) : 1;
+    tf(w, { y: lerp(90, 0, p), s, o: clamp(p * 2) });
+  });
+  C.rule.style.transform = `scaleX(${ease.expoOut(prog(t, P.rule, P.rule + .6))})`;
+  C.sub.forEach((s, i) => {
+    const p = ease.expoOut(prog(t, P.sub + i * .1, P.sub + .7 + i * .1));
+    tf(s, { y: lerp(26, 0, p), o: p });
+  });
+  const br = ease.cubicOut(prog(t, P.brand, P.brand + .6));
+  C.brand.style.opacity = C.ed.style.opacity = br;
+  // top caption
+  [...$('#topcap').children].filter(n => n.tagName === 'SPAN').forEach((s, i) => {
+    const p = ease.expoOut(prog(t, P.topCap + i * .07, P.topCap + .6 + i * .07));
+    tf(s, { y: lerp(60, 0, p), o: clamp(p * 1.6) });
+  });
+  // CTA
+  const c = spring(t - P.cta, 2.2, .5);
+  tf($('#ctaMain'), { y: lerp(80, 0, clamp(c, 0, 1.2)), s: lerp(.8, 1, c), o: clamp((t - P.cta) / .15) });
+  const cs = ease.expoOut(prog(t, P.cta + .25, P.cta + .9));
+  tf($('#ctaSub'), { y: lerp(20, 0, cs), o: cs });
+  const nudge = t > P.cta + .8 ? Math.max(0, Math.sin((t - P.cta - .8) * Math.PI * 2 / 1.0)) ** 3 * 14 : 0;
+  tf($('#arrow'), { x: nudge });
+}
+
+window.COMP = {
+  dur: P.dur,
+  draw(t) {
+    applyCam(camera(t));
+    dots(t); counter(t); captions(t); words(t); reveal(t);
+  }
+};
+</script>
+</body></html>

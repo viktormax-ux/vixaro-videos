@@ -1,0 +1,22 @@
+window.TL = {
+  "dur": 41.6,
+  "hook": [0.0, 2.78],
+  "hookOut": 3.15,
+  "bookIn": 3.25,
+  "num41": 11.3,
+  "num10": 14.15,
+  "steps": 14.3,
+  "theory": 16.8,
+  "strike": 17.55,
+  "theoryOut": 18.35,
+  "open": 18.55,
+  "cards": [19.74, 22.09, 24.36],
+  "cardsOut": 25.9,
+  "sheetIn": 26.25,
+  "daysTick": [27.6, 31.0],
+  "sheetOut": 31.55,
+  "formats": [32.33, 32.94, 33.75, 34.8],
+  "formatsOut": 35.95,
+  "final": 36.05,
+  "cta": 38.5
+}

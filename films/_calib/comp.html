@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="bg"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../lib/brand.css">
+<style>
+ body{width:1124px;height:1613px;}
+ #orig{position:absolute;left:0;top:0;width:1124px;height:1613px;opacity:0}
+ body.diff #orig{opacity:1;mix-blend-mode:difference}
+</style></head><body>
+<div id="stage"></div><img id="orig" src="../../assets/cover-original.jpg">
+<script src="../../lib/cover.js"></script>
+<script>
+const C = makeCover(document.getElementById('stage'));
+C.coverState();
+const q=new URLSearchParams(location.search); if(q.has('diff')) document.body.classList.add('diff');
+window.__ready = document.fonts.ready.then(()=>new Promise(r=>setTimeout(r,100)));
+window.__seek=()=>true;
+window.COMP={dur:1};
+window.measure=()=>{const o={};for(const k of ['label','w1','w10','w2','brand','ed']){const r=C[k].getBoundingClientRect();o[k]=[r.left,r.top,r.right,r.bottom].map(Math.round)};o.sub=C.sub.map(s=>{const r=s.getBoundingClientRect();return [r.left,r.right].map(Math.round)});return o;};
+</script></body></html>

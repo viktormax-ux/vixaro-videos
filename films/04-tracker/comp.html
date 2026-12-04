@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="bg"><head><meta charset="utf-8">
+<title>04 · 30-дневният план (16:9)</title>
+<link rel="stylesheet" href="../../lib/brand.css">
+<style>
+  body { width: 1920px; height: 1080px; position: relative; background: var(--navy); }
+  #bg { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 70% at 70% 40%, rgba(230,166,60,.09), transparent 70%), radial-gradient(ellipse 50% 60% at 10% 100%, rgba(70,100,190,.14), transparent 70%), var(--navy); }
+  svg { position: absolute; left: 0; top: 0; }
+  #intro { position: absolute; left: 0; top: 0; width: 1920px; text-align: center; }
+  .il { position: absolute; left: 0; width: 1920px; text-align: center; font: 800 150px/1 var(--display); letter-spacing: -.02em; white-space: nowrap; }
+  #hud { position: absolute; left: 90px; top: 70px; transform-origin: 0 0; }
+  #hudLbl { font: 600 26px/1 var(--display); letter-spacing: .26em; color: var(--amber); }
+  #hudDay { margin-top: 14px; font: 800 84px/1 var(--display); letter-spacing: -.02em; }
+  #hudDay small { font-size: 40px; color: var(--mist); font-weight: 600; }
+  #cli { position: absolute; right: 90px; top: 70px; text-align: right; }
+  #cliLbl { font: 600 26px/1 var(--display); letter-spacing: .26em; color: var(--amber); }
+  #cliNum { margin-top: 14px; font: 800 84px/1 var(--display); }
+  #cliDots { margin-top: 18px; display: flex; gap: 10px; justify-content: flex-end; }
+  .cd { width: 30px; height: 30px; border-radius: 50%; border: 3px solid var(--ring); position: relative; }
+  .cd i { position: absolute; inset: -3px; border-radius: 50%; background: var(--amber); transform: scale(0); }
+  .day { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+  .box { position: absolute; left: -24px; top: -24px; width: 48px; height: 48px; border-radius: 12px; border: 3px solid rgba(168,174,196,.45); }
+  .box i { position: absolute; inset: -3px; border-radius: 12px; background: var(--amber); transform: scale(0); }
+  .box i::after { content: ''; position: absolute; left: 16px; top: 8px; width: 11px; height: 22px; border: solid var(--navy); border-width: 0 6px 6px 0; transform: rotate(45deg); }
+  .dn { position: absolute; left: -40px; width: 80px; top: 92px; text-align: center; font: 600 28px/1 var(--display); color: var(--mist); }
+  .wk { position: absolute; left: 0; top: 0; white-space: nowrap; }
+  .wk b { display: block; font: 600 22px/1 var(--display); letter-spacing: .24em; color: var(--amber); }
+  .wk span { display: block; margin-top: 12px; font: 700 38px/1 var(--display); }
+  .cm { position: absolute; left: 0; top: 0; width: 58px; height: 58px; margin: -29px 0 0 -29px; border-radius: 50%; background: var(--amber); color: var(--navy); display: grid; place-items: center; font: 800 28px/1 var(--display); box-shadow: 0 0 0 6px rgba(230,166,60,.18); }
+  #head { position: absolute; left: 0; top: 0; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 8px rgba(230,166,60,.5), 0 0 40px 12px rgba(230,166,60,.45); }
+  #panel { position: absolute; left: 1290px; top: 0; width: 560px; height: 1080px; }
+  #bookBox { position: absolute; left: 0; top: 96px; width: 1124px; height: 1613px; transform-origin: 0 0; }
+  #pTitle { position: absolute; left: 0; top: 0; width: 620px; font: 800 58px/1.08 var(--display); letter-spacing: -.015em; }
+  #pSub { position: absolute; left: 0; top: 0; width: 620px; font: 500 30px/1.35 var(--display); color: var(--mist); }
+  #ctaMain { position: absolute; left: 0; top: 0; display: inline-flex; align-items: center; gap: 18px; background: var(--amber); color: var(--navy); padding: 24px 42px; border-radius: 60px; font: 800 40px/1 var(--display); white-space: nowrap; box-shadow: 0 16px 40px rgba(230,166,60,.3); }
+  #vig { position: absolute; inset: 0; background: radial-gradient(ellipse 85% 75% at 50% 50%, transparent 60%, rgba(5,9,22,.45)); pointer-events: none; }
+</style></head>
+<body>
+<div id="bg"></div>
+<svg id="grid" width="1920" height="1080"></svg>
+<svg id="chart" width="1920" height="1080">
+  <defs><linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6a63c" stop-opacity=".32"/><stop offset="1" stop-color="#e6a63c" stop-opacity="0"/></linearGradient></defs>
+  <path id="area" fill="url(#ar)"/><line id="axis" stroke="rgba(168,174,196,.5)" stroke-width="3"/>
+  <path id="line" fill="none" stroke="#e6a63c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div id="layer"></div>
+<div id="head"></div>
+<div id="intro"><div class="il" id="i0" style="top:360px">30 дни.</div><div class="il" id="i1" style="top:540px"><span style="color:var(--amber)">Ден</span> по ден.</div></div>
+<div id="hud"><div id="hudLbl">30-ДНЕВЕН ПЛАН</div><div id="hudDay">Ден 1 <small>/ 30</small></div></div>
+<div id="cli"><div id="cliLbl">КЛИЕНТИ</div><div id="cliNum">0</div><div id="cliDots"></div></div>
+<div id="panel"><div id="bookBox"></div><div id="pTitle">Excel тракер<br>за 30 дни</div><div id="pSub">Включен в пакета с книгата —<br>Excel и Google Sheets.</div><div id="ctaMain">Линк в описанието <span id="arrow">→</span></div></div>
+<div id="vig"></div>
+
+<script src="timeline.js"></script>
+<script src="../../lib/engine.js"></script>
+<script src="../../lib/cover.js"></script>
+<script>
+const { prog, clamp, lerp, ease, spring, kick, tf, $ } = E;
+const P = TL, CD = P.clientDays;
+const UNIT = 46;                        // px per client
+// the head's day as a function of time, and its inverse (for event times)
+const dayAt = t => 1 + 29 * ease.sineInOut(prog(t, P.run[0], P.run[1]));
+const timeOfDay = d => P.run[0] + (P.run[1] - P.run[0]) * Math.acos(1 - 2 * (d - 1) / 29) / Math.PI;
+const smooth = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+const val = d => CD.reduce((s, c) => s + smooth((d - c + .35) / .7), 0);
+
+// ---------- build ----------
+const layer = $('#layer');
+const days = [];
+for (let d = 1; d <= 30; d++) {
+  const el = document.createElement('div'); el.className = 'day';
+  el.innerHTML = `<div class="box"><i></i></div><div class="dn">${d}</div>`;
+  layer.appendChild(el); days.push({ el, box: el.querySelector('.box'), fill: el.querySelector('.box i'), dn: el.querySelector('.dn') });
+}
+const weeks = P.weeks.map(([d, a, b]) => { const el = document.createElement('div'); el.className = 'wk'; el.innerHTML = `<b>${a}</b><span>${b}</span>`; layer.appendChild(el); return { d, el }; });
+const marks = CD.map((d, i) => { const el = document.createElement('div'); el.className = 'cm'; el.textContent = i + 1; layer.appendChild(el); return { d, el }; });
+for (let i = 0; i < 10; i++) { const c = document.createElement('div'); c.className = 'cd'; c.innerHTML = '<i></i>'; $('#cliDots').appendChild(c); }
+const cdots = [...document.querySelectorAll('.cd i')];
+const C = makeCover($('#bookBox')); C.coverState();
+C.el.style.borderRadius = '0 8px 8px 0';
+C.el.style.boxShadow = '0 30px 70px rgba(0,0,0,.5)';
+
+// ---------- layout as a function of time ----------
+function layout(t) {
+  const f = ease.expoInOut(prog(t, P.fold[0], P.fold[1]));
+  const sp = lerp(250, 34, f);                       // px per day: the month folds into a chart
+  const D = t < P.run[0] ? 1 : dayAt(t);
+  // follow camera: the head sits right of centre, lagging slightly; the fold brings it home
+  const Dl = t < P.run[0] ? 1 : dayAt(t - .14);
+  const x0open = 330, x0fold = 230;
+  const camX = lerp(Math.max(0, (Dl - 1) * 250 + x0open - 1080), 0, f);
+  const x0 = lerp(x0open, x0fold, f);
+  const vl = val(Dl);
+  const base = lerp(800, 820, f);
+  const camY = lerp(Math.max(0, vl * UNIT - 250) * .4, 0, f);
+  const X = d => x0 + (d - 1) * sp - camX;
+  const Y = v => base - v * UNIT + camY;
+  return { f, sp, D, X, Y, base: base + camY };
+}
+
+function chart(t, L) {
+  const { X, Y, D, f } = L;
+  const axisP = ease.expoOut(prog(t, P.axisIn, P.axisIn + .8));
+  const ax = $('#axis');
+  ax.setAttribute('x1', X(1) - 60); ax.setAttribute('x2', lerp(X(1) - 60, Math.max(X(30) + 60, X(1) + 2200 * (1 - f)), axisP));
+  ax.setAttribute('y1', L.base); ax.setAttribute('y2', L.base);
+  // the line, drawn to the head
+  let d = '', a = '';
+  if (t >= P.run[0]) {
+    const pts = [];
+    for (let k = 1; k <= D + 1e-6; k += .05) pts.push([X(k), Y(val(k))]);
+    pts.push([X(D), Y(val(D))]);
+    d = 'M' + pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L');
+    a = d + `L${X(D).toFixed(1)} ${L.base}L${X(1).toFixed(1)} ${L.base}Z`;
+  }
+  $('#line').setAttribute('d', d); $('#area').setAttribute('d', a);
+  // head
+  const hp = t >= P.run[0] ? 1 : 0;
+  tf($('#head'), { x: X(D), y: Y(val(D)), s: (1 + .15 * Math.sin(t * 6)) * lerp(1, .7, f), o: hp * (1 - ease.cubicIn(prog(t, P.fold[1] - .2, P.fold[1] + .3))) });
+  // day boxes: checked as the head passes
+  days.forEach((dd, i) => {
+    const day = i + 1;
+    const tIn = P.axisIn + .15 + i * .02;
+    const s = clamp(spring(t - tIn, 2.6, .6), 0, 1.2) * lerp(1, .42, f);
+    const tc = timeOfDay(day);
+    tf(dd.el, { x: X(day), y: L.base, o: t < tIn ? 0 : 1 });
+    tf(dd.box, { y: lerp(52, 34, f), s });
+    dd.fill.style.transform = `scale(${t >= P.run[0] ? spring(t - tc, 3.2, .55) : 0})`;
+    const showNum = f < .5 || day === 1 || day % 7 === 0 || day === 30;
+    tf(dd.dn, { s: lerp(1, .8, f), o: (t < tIn ? 0 : 1) * (showNum ? 1 : 1 - clamp(f * 2)) });
+  });
+  // week labels ride above
+  weeks.forEach(w => {
+    const tIn = w.d === 1 ? P.axisIn + .3 : timeOfDay(w.d) - .3;
+    const p = ease.expoOut(prog(t, tIn, tIn + .5));
+    tf(w.el, { x: X(w.d) - 24, y: lerp(330, 290, p) + (L.base - 800) * .5, o: p * (1 - clamp(f * 2.5)) });
+  });
+  // client markers
+  marks.forEach((m, i) => {
+    const tc = timeOfDay(m.d + .35);
+    const s = spring(t - tc, 2.8, .5) * lerp(1, .62, f);
+    tf(m.el, { x: X(m.d + .35), y: Y(i + 1) - lerp(46, 0, f), s, o: t < tc ? 0 : 1 });
+  });
+  // grid behind, moving with the camera
+  let g = '';
+  const gy0 = L.base;
+  for (let k = 1; k <= 12; k++) { const y = gy0 - k * UNIT * 2; if (y > -10) g += `<line x1="0" x2="1920" y1="${y}" y2="${y}" stroke="rgba(255,255,255,.045)" stroke-width="2"/>`; }
+  for (let dd = 1; dd <= 30; dd++) { const x = X(dd); if (x > -20 && x < 1940) g += `<line x1="${x}" x2="${x}" y1="0" y2="1080" stroke="rgba(255,255,255,${.035 * (1 - f)})" stroke-width="2"/>`; }
+  $('#grid').innerHTML = g;
+}
+
+function hud(t, L) {
+  // intro words carry up into the HUD label
+  const p0 = ease.expoOut(prog(t, P.intro[0], P.intro[0] + .5)), p1 = ease.expoOut(prog(t, P.intro[1], P.intro[1] + .5));
+  const up = ease.expoInOut(prog(t, P.toHud, P.toHud + .6));
+  tf($('#i0'), { y: lerp(60, 0, p0) - up * 330, x: -up * 700, s: lerp(1, .2, up), o: p0 * (1 - up) });
+  tf($('#i1'), { y: lerp(60, 0, p1) - up * 500, x: -up * 700, s: lerp(1, .2, up), o: p1 * (1 - up) });
+  const h = ease.expoOut(prog(t, P.toHud + .25, P.toHud + .8));
+  tf($('#hud'), { y: lerp(-30, 0, h), o: h });
+  const fo = ease.expoInOut(prog(t, P.fold[0], P.fold[1]));
+  tf($('#cli'), { x: -780 * fo, y: lerp(-30, 0, h), o: h });
+  const day = Math.max(1, Math.floor(L.D + 1e-6));
+  $('#hudDay').innerHTML = `Ден ${day} <small>/ 30</small>`;
+  let n = 0; CD.forEach(d => { if (t >= timeOfDay(d + .35)) n++; });
+  $('#cliNum').textContent = n;
+  $('#cliNum').style.color = n === 10 ? 'var(--amber)' : '#fff';
+  tf($('#cliNum'), { s: 1 + CD.reduce((s, d) => s + kick(t, timeOfDay(d + .35), 3, 8), 0) * .12 });
+  cdots.forEach((c, i) => { c.style.transform = `scale(${t >= P.run[0] ? spring(t - timeOfDay(CD[i] + .35), 3, .5) : 0})`; });
+}
+
+function panel(t) {
+  const p = ease.expoOut(prog(t, P.panel, P.panel + .8));
+  const bs = .25;
+  $('#bookBox').style.transform = `translate(${lerp(180, 0, p)}px, ${lerp(40, 0, p)}px) scale(${bs}) rotate(${lerp(8, -3, p) + E.float(t, .6, 2)}deg)`;
+  $('#bookBox').style.opacity = p;
+  const q = ease.expoOut(prog(t, P.panel + .25, P.panel + 1));
+  tf($('#pTitle'), { x: lerp(60, 0, q), y: 548, o: q });
+  const r = ease.expoOut(prog(t, P.panel + .45, P.panel + 1.2));
+  tf($('#pSub'), { x: lerp(60, 0, r), y: 690, o: r });
+  const c = spring(t - P.cta, 2.2, .5);
+  tf($('#ctaMain'), { x: 0, y: 830 + lerp(60, 0, clamp(c, 0, 1.2)), s: lerp(.75, 1, c), o: clamp((t - P.cta) / .12) });
+  $('#ctaMain').style.transformOrigin = '0 50%';
+  const nudge = t > P.cta + .8 ? Math.max(0, Math.sin((t - P.cta - .8) * Math.PI * 2 / 1.1)) ** 3 * 12 : 0;
+  tf($('#arrow'), { x: nudge });
+}
+
+window.COMP = {
+  dur: P.dur,
+  draw(t) { const L = layout(t); chart(t, L); hud(t, L); panel(t); }
+};
+window.TIMES = { clients: CD.map(d => timeOfDay(d + .35)), days: [...Array(30).keys()].map(i => timeOfDay(i + 1)), weeks: P.weeks.map(w => timeOfDay(w[0])) };
+</script>
+</body></html>

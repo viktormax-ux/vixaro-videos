@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="bg"><head><meta charset="utf-8">
+<title>03 · Шаблонът в действие</title>
+<link rel="stylesheet" href="../../lib/brand.css">
+<style>
+  body { width: 1080px; height: 1920px; position: relative; background: var(--cream); color: var(--navy); }
+  #bg { position: absolute; inset: 0; background:
+    radial-gradient(ellipse 55% 35% at 50% 58%, rgba(230,166,60,.20), transparent 70%),
+    linear-gradient(180deg, #f7f3eb, #efe8db); }
+  #band { position: absolute; inset: 0; background: var(--amber); clip-path: polygon(0 86%, 0 100%, 34% 100%); }
+  #band2 { position: absolute; inset: 0; background: var(--navy); clip-path: polygon(100% 90%, 100% 100%, 80% 100%); }
+  #cap { position: absolute; left: 0; top: 150px; width: 1080px; height: 90px; }
+  .cp { position: absolute; left: 0; width: 1080px; text-align: center; font: 800 62px/90px var(--display); letter-spacing: -.012em; white-space: nowrap; }
+  .am { color: var(--amber); }
+  #dots { position: absolute; left: 247px; top: 290px; display: flex; gap: 14px; }
+  .d { width: 46px; height: 46px; border-radius: 50%; border: 3.5px solid #cbbfa8; position: relative; }
+  .d i { position: absolute; inset: -3.5px; border-radius: 50%; background: var(--amber); transform: scale(0); }
+  #wrap { position: absolute; inset: 0; perspective: 2400px; }
+  #phone { position: absolute; left: 195px; top: 420px; width: 690px; height: 1380px; border-radius: 100px; background: #0e1322; box-shadow: 0 60px 120px rgba(23,33,60,.35), inset 0 0 0 3px #2a3046; transform-origin: 345px 690px; }
+  #screen { position: absolute; inset: 18px; border-radius: 82px; overflow: hidden; background: #f2efe9; }
+  #status { position: absolute; left: 0; right: 0; top: 0; height: 66px; display: flex; align-items: center; justify-content: space-between; padding: 8px 58px 0; font: 700 28px/1 var(--display); color: var(--navy); }
+  #island { position: absolute; left: 50%; top: 14px; width: 200px; height: 50px; margin-left: -100px; border-radius: 26px; background: #0e1322; }
+  #header { position: absolute; left: 0; right: 0; top: 66px; height: 128px; background: #fff; display: flex; align-items: center; gap: 22px; padding: 0 30px; border-bottom: 1px solid #e6e1d7; }
+  .av { width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; font: 800 34px/1 var(--display); flex: none; }
+  #hname { font: 700 36px/1.1 var(--display); }
+  #hstat { font: 500 24px/1.3 var(--display); color: #2e9a62; }
+  #chat { position: absolute; left: 0; right: 0; top: 194px; bottom: 0; }
+  .msg { position: absolute; max-width: 470px; padding: 22px 28px; border-radius: 34px; font: 500 31px/1.32 var(--display); }
+  .out { right: 24px; background: var(--navy); color: #fff; border-bottom-right-radius: 10px; }
+  .in { left: 24px; background: #fff; color: var(--navy); border-bottom-left-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,.05); }
+  .seen { position: absolute; right: 34px; font: 600 22px/1 var(--display); color: #8a8f9f; }
+  .dotsT { display: flex; gap: 10px; padding: 8px 4px; }
+  .dotsT b { width: 16px; height: 16px; border-radius: 50%; background: #9aa0b2; display: block; }
+  #inputBar { position: absolute; left: 22px; right: 22px; bottom: 36px; display: flex; align-items: flex-end; gap: 16px; }
+  #input { flex: 1; min-height: 90px; background: #fff; border-radius: 45px; padding: 24px 32px; font: 500 31px/1.32 var(--display); color: var(--navy); box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+  #input .ph { color: #a7abb8; }
+  #input .tok { border-radius: 10px; padding: 0 6px; margin: 0 -2px; }
+  #caret { display: inline-block; width: 3px; height: 36px; background: var(--amber); vertical-align: -6px; margin-left: 2px; }
+  #send { width: 90px; height: 90px; border-radius: 50%; background: var(--amber); flex: none; display: grid; place-items: center; }
+  #notifs { position: absolute; left: 16px; right: 16px; top: 76px; }
+  .nb { position: absolute; left: 0; right: 0; height: 126px; background: rgba(255,255,255,.97); border-radius: 36px; display: flex; align-items: center; gap: 20px; padding: 0 26px; box-shadow: 0 14px 36px rgba(15,22,40,.18); transform-origin: 50% 0; }
+  .nb .nm { font: 700 29px/1.1 var(--display); }
+  .nb .tx { font: 500 27px/1.25 var(--display); color: #4a5068; }
+  .nb .tm { position: absolute; right: 28px; top: 22px; font: 500 22px/1 var(--display); color: #9aa0b2; }
+  #dim { position: absolute; inset: 0; background: rgba(14,19,34,.0); }
+  #tcard { position: absolute; left: 100px; top: 660px; width: 880px; background: #fff; border-radius: 28px; padding: 40px 46px 44px 56px; box-shadow: 0 40px 90px rgba(23,33,60,.28); transform-origin: 50% 50%; }
+  #tcard::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 12px; background: var(--amber); border-radius: 28px 0 0 28px; }
+  #tlab { font: 700 24px/1 var(--display); letter-spacing: .18em; color: var(--amber); }
+  #ttxt { margin-top: 22px; font: 400 40px/1.42 var(--serif); color: var(--navy); }
+  #ttxt .tok { background: rgba(230,166,60,.25); border-radius: 8px; padding: 0 6px; color: #a8701a; font-weight: 600; }
+  #tsrc { margin-top: 22px; font: 600 24px/1 var(--display); color: #9aa0b2; }
+  #finger { position: absolute; left: 0; top: 0; width: 88px; height: 88px; margin: -44px 0 0 -44px; border-radius: 50%; background: rgba(255,255,255,.5); border: 4px solid rgba(255,255,255,.95); box-shadow: 0 6px 24px rgba(0,0,0,.28); }
+  #ripple { position: absolute; left: 0; top: 0; width: 88px; height: 88px; margin: -44px 0 0 -44px; border-radius: 50%; border: 5px solid var(--amber); }
+  #endHead { position: absolute; left: 0; width: 1080px; top: 196px; text-align: center; font: 800 96px/1 var(--display); letter-spacing: -.02em; }
+  #endHead b { color: var(--amber); font-size: 132px; }
+  #endWords { position: absolute; left: 0; width: 1080px; top: 380px; text-align: center; font: 700 50px/1 var(--display); }
+  #endWords span { display: inline-block; margin: 0 10px; }
+  #cta { position: absolute; left: 0; width: 1080px; top: 1640px; text-align: center; }
+  #ctaMain { display: inline-flex; align-items: center; gap: 22px; background: var(--navy); color: #fff; padding: 30px 56px; border-radius: 80px; font: 800 54px/1 var(--display); box-shadow: 0 18px 44px rgba(23,33,60,.3); }
+  #arrow { color: var(--amber); display: inline-block; }
+</style></head>
+<body>
+<div id="bg"></div><div id="band"></div><div id="band2"></div>
+<div id="cap">
+  <div class="cp" id="cp0" style="font-size:56px">Не знаеш какво да напишеш?</div>
+  <div class="cp" id="cp1"><span class="am">1.</span> Копирай шаблона.</div>
+  <div class="cp" id="cp2"><span class="am">2.</span> Смени името.</div>
+  <div class="cp" id="cp3"><span class="am">3.</span> Изпрати.</div>
+  <div class="cp" id="cp4">Получаваш <span class="am">отговор.</span></div>
+  <div class="cp" id="cp5">И пак. И пак. И пак.</div>
+  <div class="cp" id="cp6"><span class="am">10</span> от 10.</div>
+</div>
+<div id="dots"></div>
+<div id="endHead"><b>7</b> готови шаблона</div>
+<div id="endWords"><span>Копираш.</span><span>Попълваш.</span><span class="am">Изпращаш.</span></div>
+
+<div id="wrap"><div id="phone"><div id="screen">
+  <div id="status"><span>9:41</span><span style="display:flex;gap:8px;align-items:center"><svg width="34" height="22" viewBox="0 0 34 22"><rect x="0" y="14" width="6" height="8" rx="1.5" fill="#17213c"/><rect x="9" y="10" width="6" height="12" rx="1.5" fill="#17213c"/><rect x="18" y="5" width="6" height="17" rx="1.5" fill="#17213c"/><rect x="27" y="0" width="6" height="22" rx="1.5" fill="#17213c"/></svg><svg width="46" height="24" viewBox="0 0 46 24"><rect x="1" y="1" width="38" height="22" rx="6" fill="none" stroke="#17213c" stroke-width="2"/><rect x="4" y="4" width="28" height="16" rx="3.5" fill="#17213c"/><rect x="41" y="8" width="3" height="8" rx="1.5" fill="#17213c"/></svg></span></div>
+  <div id="island"></div>
+  <div id="header"><svg width="22" height="38" viewBox="0 0 22 38"><path d="M18 3 4 19l14 16" fill="none" stroke="#17213c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="av" style="background:var(--amber);color:var(--navy)">М</div><div><div id="hname">Мария</div><div id="hstat">на линия</div></div></div>
+  <div id="chat">
+    <div class="msg out" id="m0"></div>
+    <div class="seen" id="m1">Видяно</div>
+    <div class="msg in" id="m2"><div class="dotsT"><b></b><b></b><b></b></div></div>
+    <div class="msg in" id="m3">Разбира се! Четвъртък след 18:00?</div>
+  </div>
+  <div id="inputBar"><div id="input"></div><div id="send"><svg width="44" height="44" viewBox="0 0 44 44"><path d="M22 36V9M10 20l12-12 12 12" fill="none" stroke="#17213c" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+  <div id="dim"></div>
+  <div id="notifs"></div>
+</div></div></div>
+
+<div id="tcard"><div id="tlab">ШАБЛОН 1 · КЪМ ПОЗНАТ</div><div id="ttxt">Здравей, <span class="tok">[име]</span>! Започвам нещо ново и търся честно мнение от хора като теб. Имаш ли 15 минути тази седмица?</div><div id="tsrc">от „Първите 10 клиента“</div></div>
+<div id="ripple"></div><div id="finger"></div>
+<div id="cta"><div id="ctaMain">Линк в профила <span id="arrow">→</span></div></div>
+
+<script src="timeline.js"></script>
+<script src="../../lib/engine.js"></script>
+<script>
+const { tw, prog, clamp, lerp, ease, spring, kick, tf, $ } = E;
+const P = TL;
+const PRE = 'Здравей, ', POST = '! Започвам нещо ново и търся честно мнение от хора като теб. Имаш ли 15 минути тази седмица?';
+const NAME = 'Мария';
+const NOTES = [['Иван', 'Звучи добре, пиши ми кога.'], ['Елена', 'Колко струва?'], ['Петър', 'Да, интересно ми е!'], ['Ния', 'Може ли в събота?'],
+  ['Георги', 'Препоръчаха ми те.'], ['Дани', 'Изпрати ми повече инфо.'], ['Мила', 'Записвам се!'], ['Стефан', 'Кога започваме?'], ['Рая', 'Супер, благодаря!']];
+const AVC = [['#17213c', '#fff'], ['#e6a63c', '#17213c'], ['#2b5cb0', '#fff'], ['#1f8a54', '#fff']];
+// build dots + notifications
+for (let i = 0; i < 10; i++) { const d = document.createElement('div'); d.className = 'd'; d.innerHTML = '<i></i>'; $('#dots').appendChild(d); }
+const dots = [...document.querySelectorAll('#dots .d')];
+NOTES.forEach(([n, m], i) => {
+  const b = document.createElement('div'); b.className = 'nb';
+  const [bg, fg] = AVC[i % 4];
+  b.innerHTML = `<div class="av" style="width:72px;height:72px;background:${bg};color:${fg};font-size:32px">${n[0]}</div><div><div class="nm">${n}</div><div class="tx">${m}</div></div><div class="tm">сега</div>`;
+  $('#notifs').appendChild(b);
+});
+const banners = [...document.querySelectorAll('.nb')];
+$('#m0').innerHTML = PRE + NAME + POST;
+const fillTimes = [P.fill0, ...P.notifs.map(t => t + .08)];
+
+let H = {};
+window.COMP = {
+  dur: P.dur,
+  init() { H = { m0: $('#m0').offsetHeight, m1: 30, m2: $('#m2').offsetHeight, m3: $('#m3').offsetHeight }; },
+  draw(t) { scene(t); }
+};
+
+function caption(t) {
+  const cs = P.caps;
+  for (let i = 0; i < cs.length; i++) {
+    const el = $('#cp' + i);
+    const a = cs[i], b = i + 1 < cs.length ? cs[i + 1] : P.end;
+    const pin = ease.expoOut(prog(t, a, a + .45));
+    const pout = ease.expoIn(prog(t, b - .16, b + .04));
+    tf(el, { y: lerp(56, 0, pin) - pout * 56, o: Math.min(pin, 1 - pout) });
+  }
+}
+
+function inputState(t) {
+  // typing pours the template in; the token becomes the name on the tap
+  const full = PRE + '[име]' + POST;
+  let n = 0;
+  if (t >= P.typeStart) n = Math.floor(full.length * ease.sineInOut(prog(t, P.typeStart, P.typeEnd)));
+  if (t >= P.sendTap + .02) return { html: '<span class="ph">Съобщение…</span>', focus: false };
+  if (n === 0) return { html: '<span class="ph">Съобщение…</span>', focus: t > P.drop };
+  const swapped = t >= P.nameTap + .06;
+  const s = full.slice(0, n);
+  const i0 = PRE.length, i1 = i0 + 5;
+  let html = s.slice(0, i0);
+  if (n > i0) {
+    const tok = swapped ? NAME : s.slice(i0, Math.min(n, i1));
+    const hl = swapped ? 1 - prog(t, P.nameTap + .5, P.nameTap + 1.1) : 1;
+    html += `<span class="tok" id="tok" style="background:rgba(230,166,60,${.32 * hl});color:${swapped ? 'inherit' : '#a8701a'}">${tok}</span>`;
+    html += s.slice(i1);
+  }
+  return { html, focus: true };
+}
+
+let lastHtml = '';
+function phone(t) {
+  // phone: rises in, then steps back for the end card
+  const pin = ease.expoOut(prog(t, P.phoneIn[0], P.phoneIn[1]));
+  const pe = ease.expoInOut(prog(t, P.end, P.end + 1.1));
+  const s = lerp(1, .56, pe);
+  const y = lerp(700, 0, pin) + lerp(0, 1190 - 1110, pe);
+  const ry = lerp(0, -16, pe) + (t > P.end ? E.float(t, 2, 3) : 0), rx = lerp(0, 5, pe);
+  let bump = 0; fillTimes.forEach(ft => bump += kick(t, ft, 6, 12) * 4);
+  $('#phone').style.transform = `translateY(${y + bump}px) rotateY(${ry}deg) rotateX(${rx}deg) scale(${s})`;
+
+  // input
+  const st = inputState(t);
+  const caret = st.focus && Math.floor(t * 2.2) % 2 === 0 ? '<span id="caret"></span>' : (st.focus ? '<span id="caret" style="opacity:0"></span>' : '');
+  const html = st.html + caret;
+  if (html !== lastHtml) { $('#input').innerHTML = html; lastHtml = html; }
+  tf($('#send'), { s: 1 + kick(t, P.sendTap, 4, 10) * -.18 + kick(t, P.nameTap, 0, 1) * 0 });
+
+  // chat stack, anchored above the input
+  const chatH = 1344 - 194;
+  const anchor = chatH - $('#inputBar').offsetHeight - 36 - 26;
+  const items = [
+    { el: $('#m0'), h: H.m0, p: spring(t - P.sendTap - .04, 2, .7), from: 60 },
+    { el: $('#m1'), h: H.m1, p: ease.cubicOut(prog(t, P.seen, P.seen + .3)), from: 0 },
+    { el: $('#m2'), h: H.m2, p: spring(t - P.typing[0], 2.6, .6) * (1 - ease.cubicIn(prog(t, P.reply - .1, P.reply + .08))), from: 20 },
+    { el: $('#m3'), h: H.m3, p: spring(t - P.reply, 2.2, .6), from: 30 },
+  ];
+  let yb = anchor;
+  for (let i = items.length - 1; i >= 0; i--) {
+    const it = items[i], p = clamp(it.p, 0, 1.15);
+    const top = yb - it.h;
+    tf(it.el, { y: top + (1 - clamp(p)) * it.from, s: lerp(.85, 1, clamp(p)), o: clamp(p * 1.5) });
+    it.el.style.top = '0px';
+    it.el.style.transformOrigin = it.el.classList.contains('out') ? '100% 100%' : '0 100%';
+    yb -= (it.h + 16) * clamp(p);
+  }
+  [...$('#m2').querySelectorAll('b')].forEach((b, i) => { b.style.transform = `translateY(${-Math.max(0, Math.sin((t * 6 - i * .7))) * 9}px)`; });
+
+  // notifications pile in from the top
+  $('#dim').style.background = `rgba(14,19,34,${.22 * ease.cubicOut(prog(t, P.notifs[0] - .2, P.notifs[0] + .5))})`;
+  banners.forEach((b, i) => {
+    const t0 = P.notifs[i];
+    const p = spring(t - t0, 2.4, .62);
+    let depth = 0;
+    for (let j = i + 1; j < banners.length; j++) depth += clamp(spring(t - P.notifs[j], 2.4, .62), 0, 1.1);
+    const y = lerp(-170, 0, clamp(p, 0, 1.2)) + depth * 138;
+    tf(b, { y, s: 1 - Math.min(depth, 6) * .04, o: t < t0 ? 0 : clamp(1.25 - depth * .32) });
+    b.style.top = '0px';
+  });
+}
+
+function templateCard(t) {
+  const c = $('#tcard');
+  const pin = ease.expoOut(prog(t, P.cardIn, P.cardIn + .6));
+  const press = 1 - .03 * clamp((t - P.grab) / .08) * (t < P.drop ? 1 : 0);
+  const d = ease.cubicInOut(prog(t, P.grab + .05, P.drop));
+  // card centre (540, 905) → input (540, 1700), shrinking into the field
+  const cx = 540, cy = lerp(905, 1700, d);
+  const s = lerp(1, .3, d) * press;
+  const o = t < P.cardIn ? 0 : (1 - ease.cubicIn(prog(t, P.drop - .25, P.drop + .02)));
+  tf(c, { x: lerp(-1100, 0, pin), y: cy - 905, s, r: lerp(-4, 0, pin) + d * 2, o });
+  return { cx, cy, s };
+}
+
+function finger(t, card) {
+  const f = $('#finger'), rp = $('#ripple');
+  let x = 0, y = 0, o = 0, s = 1;
+  const off = { x: -230, y: 70 };
+  if (t < P.drop + .3) {
+    x = card.cx + off.x * card.s; y = card.cy + off.y * card.s + lerp(60, 0, ease.cubicOut(prog(t, 1.95, 2.25)));
+    o = clamp((t - 1.95) / .15) * (1 - clamp((t - P.drop - .05) / .25));
+    s = t > P.grab && t < P.drop ? .82 : 1;
+  } else if (t < P.nameTap + .6) {
+    const tok = document.getElementById('tok');
+    const r = tok ? tok.getBoundingClientRect() : { left: 540, top: 1600, width: 0, height: 0 };
+    const tx = r.left + r.width / 2, ty = r.top + r.height / 2;
+    const p = ease.cubicInOut(prog(t, P.nameTap - .45, P.nameTap - .05));
+    x = lerp(tx + 120, tx, p); y = lerp(ty + 160, ty, p);
+    o = clamp((t - (P.nameTap - .45)) / .15) * (t > P.nameTap + .35 ? 1 - clamp((t - P.nameTap - .35) / .2) : 1);
+    s = 1 - kick(t, P.nameTap, 2.2, 10) * .5;
+  } else {
+    const sb = $('#send').getBoundingClientRect();
+    const tx = sb.left + sb.width / 2, ty = sb.top + sb.height / 2;
+    const p = ease.cubicInOut(prog(t, P.sendTap - .45, P.sendTap - .04));
+    x = lerp(tx - 200, tx, p); y = lerp(ty - 120, ty, p);
+    o = clamp((t - (P.sendTap - .45)) / .15) * (1 - clamp((t - P.sendTap - .25) / .2));
+    s = 1 - kick(t, P.sendTap, 2.2, 10) * .5;
+  }
+  tf(f, { x, y, s, o });
+  // ripple on each tap
+  let rpT = -9; [P.grab, P.nameTap, P.sendTap].forEach(tt => { if (t >= tt) rpT = tt; });
+  const rq = prog(t, rpT, rpT + .45);
+  tf(rp, { x, y, s: lerp(.6, 2.2, ease.cubicOut(rq)), o: (1 - rq) * (rq > 0 ? .9 : 0) });
+}
+
+function dotsRow(t) {
+  const pin = prog(t, P.reply - .5, P.reply + .3);
+  const pe = ease.expoInOut(prog(t, P.end, P.end + 1));
+  tf($('#dots'), { y: lerp(0, 190, pe), s: lerp(1, 1.08, pe) });
+  dots.forEach((d, i) => {
+    const a = P.reply - .5 + i * .04;
+    tf(d, { s: spring(t - a, 2.8, .55) * (1 + kick(t, fillTimes[i], 3.4, 8) * .2), o: t < a ? 0 : 1 });
+    const f = ease.expoOut(prog(t, fillTimes[i], fillTimes[i] + .25));
+    d.firstChild.style.transform = `scale(${f})`;
+    d.style.borderColor = f > .01 ? '#e6a63c' : '#cbbfa8';
+  });
+}
+
+function endCard(t) {
+  const h = ease.expoOut(prog(t, P.end + .35, P.end + 1.0));
+  tf($('#endHead'), { y: lerp(70, 0, h), o: h });
+  [...$('#endWords').children].forEach((w, i) => {
+    const p = ease.expoOut(prog(t, P.endWords[i], P.endWords[i] + .35));
+    tf(w, { y: lerp(40, 0, p), s: lerp(1.25, 1, p), o: clamp(p * 2) });
+  });
+  const c = spring(t - P.cta, 2.2, .5);
+  tf($('#ctaMain'), { y: lerp(90, 0, clamp(c, 0, 1.2)), s: lerp(.7, 1, c), o: clamp((t - P.cta) / .12) });
+  const nudge = t > P.cta + .8 ? Math.max(0, Math.sin((t - P.cta - .8) * Math.PI * 2 / 1.1)) ** 3 * 14 : 0;
+  tf($('#arrow'), { x: nudge });
+}
+
+function scene(t) {
+  caption(t); phone(t);
+  const card = templateCard(t);
+  dotsRow(t); endCard(t); finger(t, card);
+}
+</script>
+</body></html>
