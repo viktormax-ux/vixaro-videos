@@ -177,12 +177,12 @@ function scene(t) {
 
   // --- better answer ---
   pop($('#a2'), t, P.send2, R - G.a2w, G.a2y, '100% 100%');
-  const [w0, w1] = P.words, step = (w1 - w0) / words.length;
+  // each word lands on its spoken start (from the voice file)
   words.forEach((el, i) => {
-    const p = ease.expoOut(prog(t, w0 + i * step, w0 + i * step + .3));
+    const t0 = P.words[i], p = ease.expoOut(prog(t, t0, t0 + .22));
     tf(el, { y: (1 - p) * 18, o: p });
   });
-  hls.forEach((el, i) => { el.style.transform = `scaleX(${ease.expoOut(prog(t, P.hilite + i * .18, P.hilite + i * .18 + .45))})`; });
+  hls.forEach((el, i) => { el.style.transform = `scaleX(${ease.expoOut(prog(t, P.hl[i], P.hl[i] + .3))})`; });
   tf($('#s2'), { x: R - 140, y: G.s2y, o: clamp((t - P.seen2) / .15) });
   typingDots($('#d2'), t, P.dots2, L, G.d2y);
   pop($('#r1'), t, P.reply, L, G.d2y, '0% 100%');
