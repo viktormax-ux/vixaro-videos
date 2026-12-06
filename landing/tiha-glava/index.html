@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Тиха глава · Vixaro</title>
+<meta name="description" content="14 кратки вечерни практики по 2–15 минути за успокояване на мислите преди сън. Първите 3 вечери са безплатни.">
+<meta name="theme-color" content="#0c0a14">
+<meta property="og:title" content="Тиха глава · 14 вечери за тиха глава преди сън">
+<meta property="og:description" content="За вечерите, в които мислите не пускат съня. Първите 3 вечери са безплатни.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230c0a14'/%3E%3Cpath d='M22 19.5A8 8 0 1 1 13.2 9a6.4 6.4 0 0 0 8.8 10.5z' fill='%23f2b75e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Sofia+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE   hushed occasion: an evening product page with few hues, fine detail and a lot of air
+   IDEA    the page is one night: dusk plum at the top, deep night in the middle, first light at the free start
+   PICTURE a phone on the nightstand at 02:47, dark lock screen, a lamp glow breathing slowly behind it
+   COLOUR  night #0c0a14, dusk plum #2a1733, ink #f1ecf6, honey amber #f2b75e only for actions and light
+   TYPE    Cormorant Garamond for the name and headings, Sofia Sans (Bulgarian letterforms) for text
+   LAYOUT  phone: words, buttons, then the phone rising out of the dark; laptop: words left, phone right fading into night */
+:root{color-scheme:dark;--night:#0c0a14;--plum:#2a1733;--ink:#f1ecf6;--soft:#c9bfd6;--mute:#9a8fab;--line:rgba(241,236,246,.1);--glass:rgba(255,255,255,.035);--amber:#f2b75e;--amber-hi:#ffd492;--on-amber:#1f1408;--serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;--sans:"Sofia Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--ease:cubic-bezier(.2,.7,.2,1);--gut:max(20px,5vw)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:400 17px/1.65 var(--sans);font-variant-numeric:lining-nums;overflow-x:clip;-webkit-font-smoothing:antialiased;background:var(--night) linear-gradient(180deg,#2a1733 0,#1b1228 620px,#0c0a14 1300px,#0c0a14 calc(100% - 1100px),#1a1222 calc(100% - 420px),#2b1c27 100%)}
+a{color:inherit}
+p{margin:0}
+h1,h2,h3{margin:0;font-weight:500;text-wrap:balance}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(var(--gut),env(safe-area-inset-left));padding-right:max(var(--gut),env(safe-area-inset-right))}
+.band{position:relative;padding-block:clamp(72px,11vw,148px)}
+h2{font:500 clamp(34px,5vw,52px)/1.05 var(--serif);letter-spacing:-.01em}
+.lede{color:var(--soft);max-width:34em}
+.small{font-size:14px;color:var(--mute);line-height:1.55}
+
+/* header */
+.top{position:sticky;top:0;z-index:30;border-bottom:1px solid transparent;transition:background .4s,border-color .4s}
+.top.scrolled{background:rgba(14,11,22,.74);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-color:var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;padding-top:env(safe-area-inset-top)}
+.brand{font:600 19px/1 var(--sans);letter-spacing:.04em;text-decoration:none}
+.top nav{display:flex;align-items:center;gap:4px}
+.link{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px;color:var(--soft);text-decoration:none;font-size:15px;transition:color .25s}
+.link:hover{color:var(--ink)}
+.link:focus-visible{outline:2px solid var(--amber-hi);outline-offset:2px}
+.top .hide-s,.top .hide-xs{display:none}
+@media(min-width:420px){.top .hide-xs{display:inline-flex}}
+@media(min-width:720px){.top .hide-s{display:inline-flex}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border-radius:999px;border:1px solid transparent;font:600 17px/1 var(--sans);text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .4s var(--ease),box-shadow .4s var(--ease),background-color .3s,border-color .3s}
+.btn-main{color:var(--on-amber);background:linear-gradient(180deg,var(--amber-hi),var(--amber));box-shadow:0 10px 32px -12px rgba(242,183,94,.6),inset 0 1px 0 rgba(255,255,255,.4)}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 16px 40px -12px rgba(242,183,94,.75),inset 0 1px 0 rgba(255,255,255,.45)}
+.btn-ghost{color:var(--ink);background:rgba(255,255,255,.04);border-color:rgba(241,236,246,.18)}
+.btn-ghost:hover{transform:translateY(-2px);background:rgba(255,255,255,.08);border-color:rgba(241,236,246,.34)}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible{outline:2px solid var(--amber-hi);outline-offset:3px}
+.btn[disabled]{opacity:.7;cursor:progress}
+.btn-sm{min-height:44px;padding:0 20px;font-size:15px}
+.arr{display:inline-block;transition:transform .4s var(--ease)}
+.btn:hover .arr{transform:translateX(4px)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding-top:clamp(28px,6vw,72px)}
+.sky{position:absolute;inset:0;width:100%;height:100%;fill:#fff;pointer-events:none}
+.hero-grid{position:relative;display:grid;gap:36px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;margin-bottom:20px;color:var(--amber);font-size:15px;font-weight:500}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--amber);box-shadow:0 0 10px 2px rgba(242,183,94,.6)}
+h1{font:500 clamp(66px,15vw,132px)/.92 var(--serif);letter-spacing:-.025em}
+.sub{margin-top:18px;max-width:24ch;text-wrap:balance;font:500 clamp(26px,3.8vw,38px)/1.15 var(--serif);color:#e6deef}
+.hero .lede{margin-top:22px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.price-note{margin-top:18px}
+.stage{position:relative;display:grid;justify-items:center;height:clamp(420px,118vw,520px);-webkit-mask-image:linear-gradient(#000 70%,transparent 98%);mask-image:linear-gradient(#000 70%,transparent 98%)}
+.glow{position:absolute;left:50%;top:6%;width:min(560px,130vw);aspect-ratio:1;margin-left:max(-280px,-65vw);border-radius:50%;background:radial-gradient(closest-side,rgba(242,183,94,.34),rgba(242,183,94,.1) 45%,transparent 72%);animation:breathe 9s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(.9);opacity:.6}45%{transform:scale(1.04);opacity:1}}
+.float{position:relative;margin-top:18px;will-change:transform}
+.phone{width:clamp(250px,70vw,312px);aspect-ratio:9/19.4;padding:9px;border-radius:50px;background:linear-gradient(150deg,#4a4258,#1a1622 38%,#0b0a10 70%,#2c2636);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 40px 70px -40px #000;transform:rotate(-3.5deg)}
+.screen{position:relative;height:100%;overflow:hidden;border-radius:41px;padding:14px 20px;background:radial-gradient(130% 70% at 50% 0,#2e1c3d,#130e1d 58%,#08070c);text-align:center}
+.sbar{display:flex;justify-content:space-between;align-items:center;padding:2px 8px 0;font-size:13px;font-weight:600;color:#eae4f1}
+.sbar svg{height:11px;fill:#eae4f1}
+.island{position:absolute;top:11px;left:50%;width:84px;height:24px;margin-left:-42px;border-radius:20px;background:#000}
+.focus{display:inline-flex;align-items:center;gap:6px;margin-top:30px;font-size:13px;color:#d9cfe6}
+.focus svg{width:13px;fill:#d9cfe6}
+.clock{font:300 clamp(64px,19vw,78px)/1 var(--sans);letter-spacing:-.02em;color:#f4eff8;margin-top:2px;font-variant-numeric:tabular-nums}
+.date{font-size:14px;color:#cfc4dc;margin-top:6px}
+.widget{margin-top:26px;padding:14px 15px;border-radius:22px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);text-align:left}
+.widget-h{display:flex;align-items:center;gap:9px}
+.mark{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:#1b1426;border:1px solid rgba(242,183,94,.35)}
+.mark svg{width:14px;fill:var(--amber)}
+.widget-h b{font-size:14px;font-weight:600}
+.widget-h .ago{margin-left:auto;font-size:13px;color:#a99dbb}
+.widget p{margin-top:10px;font-size:14px;line-height:1.4;color:#e4dcee}
+.dots{display:flex;gap:5px;margin-top:12px}
+.dots i{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.14)}
+.dots i.on{background:var(--amber)}
+.widget small{display:block;margin-top:8px;font-size:13px;color:#a99dbb}
+@media(min-width:900px){
+.hero-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:center;gap:40px}
+.hero .btn{padding:0 24px}
+.stage{height:640px}
+.hero-copy{padding-bottom:40px}
+}
+@media(max-width:599px){.ctas .btn{width:100%}}
+
+/* interlude */
+.quiet{padding-block:clamp(56px,9vw,120px)}
+.quiet .wrap{display:grid;gap:28px}
+.big{font:500 clamp(28px,4.4vw,46px)/1.18 var(--serif);max-width:22ch;color:#ece5f3}
+@media(min-width:900px){.quiet .wrap{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:end;gap:64px}}
+
+/* what you get */
+.sec-h{display:grid;gap:18px;margin-bottom:clamp(48px,7vw,80px)}
+@media(min-width:900px){.sec-h{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;gap:64px}}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 24px;margin:0 0 clamp(64px,9vw,112px);padding:0;list-style:none}
+.stats li{padding-top:18px;border-top:1px solid var(--line)}
+.stats b{display:block;font:300 clamp(44px,6vw,64px)/1 var(--sans);letter-spacing:-.03em;white-space:nowrap}
+.stats span{display:block;margin-top:8px;font-size:15px;color:var(--mute)}
+@media(min-width:720px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.gets{display:grid;gap:44px;margin:0;padding:0;list-style:none}
+@media(min-width:720px){.gets{grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 64px}}
+.gets li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:18px;align-items:start}
+.ico{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--glass);border:1px solid var(--line);transition:transform .5s var(--ease),border-color .4s,background-color .4s}
+.ico svg{width:22px;height:22px;fill:none;stroke:var(--amber);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.gets li:hover .ico{transform:translateY(-3px);border-color:rgba(242,183,94,.4);background:rgba(242,183,94,.07)}
+.gets h3{font:600 19px/1.3 var(--sans);margin-top:2px}
+.gets p{margin-top:8px;color:var(--soft)}
+
+/* offer */
+.offer::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 70% 45%,rgba(242,183,94,.07),transparent 70%);pointer-events:none}
+.offer .wrap{position:relative;display:grid;gap:40px}
+.offer .lede{margin-top:18px}
+@media(min-width:900px){.offer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:72px}}
+.ticket{padding:clamp(26px,4vw,40px);border-radius:28px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025));border:1px solid var(--line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.ticket-label{font-size:15px;color:var(--mute)}
+.price-row{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 16px;margin-top:8px}
+.price{font:300 clamp(60px,9vw,80px)/1 var(--sans);letter-spacing:-.03em;white-space:nowrap}
+.was{font-size:20px;color:var(--mute);white-space:nowrap}
+.off{padding:4px 10px;border-radius:999px;font-size:14px;font-weight:600;color:var(--amber);background:rgba(242,183,94,.1);white-space:nowrap}
+.promo{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:20px;color:var(--soft)}
+.code{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 6px 0 14px;border-radius:12px;border:1px dashed rgba(242,183,94,.55);background:rgba(242,183,94,.06);color:var(--ink);font:600 16px/1 var(--sans);letter-spacing:.06em;cursor:pointer;transition:background-color .3s,border-color .3s}
+.code:hover{background:rgba(242,183,94,.12);border-color:var(--amber)}
+.code:focus-visible{outline:2px solid var(--amber-hi);outline-offset:2px}
+.code span{padding:7px 10px;border-radius:8px;background:rgba(255,255,255,.07);font-size:13px;font-weight:500;letter-spacing:0;color:var(--soft)}
+.left{color:var(--amber);white-space:nowrap}
+.ticket .btn{width:100%;margin-top:28px}
+.ticket .small{margin-top:16px}
+.demo-note{margin-top:12px;font-size:14px;color:var(--amber)}
+.care{grid-column:1/-1;max-width:46em;padding-top:28px;border-top:1px solid var(--line)}
+.regular-only{display:none}
+.promo-over .promo-only{display:none}
+.promo-over .regular-only{display:inline}
+
+/* free start */
+.free::before{content:"";position:absolute;inset:auto 0 0;height:80%;background:radial-gradient(70% 60% at 50% 100%,rgba(242,170,110,.12),transparent 70%);pointer-events:none}
+.free .wrap{position:relative;display:grid;gap:44px}
+.free .lede{margin-top:18px}
+@media(min-width:900px){.free .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:72px}}
+.nights{display:flex;flex-wrap:wrap;gap:clamp(5px,1.6vw,10px);margin-top:34px;padding:0;list-style:none}
+.nights li{width:clamp(14px,4.4vw,18px);height:clamp(14px,4.4vw,18px);border-radius:50%;border:1px solid rgba(241,236,246,.22)}
+.nights li.on{border-color:var(--amber);background:var(--amber);box-shadow:0 0 14px rgba(242,183,94,.55)}
+.nights-cap{margin-top:12px}
+.lead{padding:clamp(24px,4vw,36px);border-radius:28px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.lead label{display:block;font-weight:500;margin-bottom:12px}
+.field{display:grid;gap:12px}
+@media(min-width:600px){.field{grid-template-columns:minmax(0,1fr) auto}}
+.lead input{width:100%;min-height:56px;padding:0 20px;border-radius:999px;border:1px solid rgba(241,236,246,.2);background:rgba(8,6,14,.55);color:var(--ink);font:400 17px/1 var(--sans);transition:border-color .3s,box-shadow .3s}
+.lead input::placeholder{color:#7f7592}
+.lead input:focus{outline:none;border-color:var(--amber);box-shadow:0 0 0 4px rgba(242,183,94,.16)}
+.lead.err input{border-color:#ef8f8f}
+.hint{margin-top:14px}
+.lead.err .hint{color:#f3a7a7}
+.done{display:none}
+.lead.sent .form-body{display:none}
+.lead.sent .done{display:block;animation:rise .7s var(--ease) both}
+.done h3{font:500 30px/1.15 var(--serif)}
+.done p{margin-top:10px;color:var(--soft)}
+.done b{color:var(--ink);font-weight:500;overflow-wrap:anywhere}
+
+/* footer */
+.foot{padding:40px 0 calc(40px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.foot .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px}
+.foot nav{display:flex;flex-wrap:wrap;gap:4px}
+.foot .link{font-size:14px;padding:0 10px}
+
+/* mobile dock */
+.dock{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 20px;border-radius:999px;background:rgba(20,15,30,.82);border:1px solid var(--line);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);transform:translateY(140%);opacity:0;transition:transform .5s var(--ease),opacity .4s}
+.dock.show{transform:none;opacity:1}
+.dock p{font-size:14px;color:var(--soft);line-height:1.3}
+.dock b{display:block;font-size:17px;color:var(--ink)}
+@media(min-width:900px){.dock{display:none}}
+
+/* motion */
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.enter{animation:rise .9s var(--ease) both;animation-delay:calc(var(--i,0) * 110ms)}
+.js-reveal [data-reveal]{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js-reveal [data-reveal].in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#">Vixaro</a>
+    <nav aria-label="Основна навигация">
+      <a class="link hide-s" href="#vatre">Какво има вътре</a>
+      <a class="link" href="#bezplatno">3 вечери безплатно</a>
+      <a class="btn btn-main btn-sm hide-xs" href="#oferta">Купи</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <svg class="sky" id="sky" aria-hidden="true"></svg>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow enter" style="--i:0">Вечерен ритуал · 14 нощи</p>
+      <h1 class="enter" style="--i:1">Тиха глава</h1>
+      <p class="sub enter" style="--i:2">За вечерите, в които мислите не пускат съня.</p>
+      <p class="lede enter" style="--i:3">Четиринайсет кратки вечерни практики, по 2–15 минути, които помагат на ума да спре да превърта деня. Без строги правила и без нужда от силна воля, само няколко спокойни минути, преди да угасиш лампата.</p>
+      <div class="ctas enter" style="--i:4">
+        <a class="btn btn-main" href="#oferta">Вземи пълните 14 вечери <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="#bezplatno">Първите 3 вечери безплатно</a>
+      </div>
+      <p class="price-note small enter" style="--i:5">
+        <span class="promo-only">Еднократно плащане от €7,90. С код TIHA20 – €6,32 до 20 декември.</span>
+        <span class="regular-only">Еднократно плащане от €7,90, без абонамент.</span>
+      </p>
+    </div>
+
+    <div class="stage enter" style="--i:3" aria-hidden="true">
+      <div class="glow"></div>
+      <div class="float" id="float">
+        <div class="phone">
+          <div class="screen">
+            <div class="island"></div>
+            <div class="sbar">
+              <span>02:47</span>
+              <svg viewBox="0 0 46 11"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="6" rx="1"/><rect x="10" y="2.5" width="3" height="8.5" rx="1"/><rect x="15" y="0" width="3" height="11" rx="1" opacity=".35"/><rect x="24" y=".5" width="19" height="10" rx="3" fill="none" stroke="#eae4f1" stroke-opacity=".5"/><rect x="26" y="2.5" width="9" height="6" rx="1.5"/><rect x="44" y="4" width="2" height="3" rx="1" opacity=".5"/></svg>
+            </div>
+            <p class="focus"><svg viewBox="0 0 16 16"><path d="M13.5 10.2A6 6 0 1 1 5.8 2.5a4.8 4.8 0 0 0 7.7 7.7z"/></svg>Сън</p>
+            <p class="clock">02:47</p>
+            <p class="date">четвъртък, 17 декември</p>
+            <div class="widget">
+              <div class="widget-h">
+                <span class="mark"><svg viewBox="0 0 16 16"><path d="M13.5 10.2A6 6 0 1 1 5.8 2.5a4.8 4.8 0 0 0 7.7 7.7z"/></svg></span>
+                <b>Тиха глава</b>
+                <span class="ago">сега</span>
+              </div>
+              <p>Събуди ли се посред нощ? Отвори протокол „3 през нощта“.</p>
+              <div class="dots" id="phoneDots"></div>
+              <small>Вечер 4 от 14</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band quiet">
+  <div class="wrap">
+    <p class="big" data-reveal>Лампата е угасена, тялото е уморено. А умът точно сега решава да прегледа целия ден отначало.</p>
+    <p class="lede" data-reveal>„Тиха глава“ не обещава чудо за една нощ. Дава ти 14 спокойни вечери, в които постепенно учиш ума си да оставя деня зад вратата на спалнята.</p>
+  </div>
+</section>
+
+<section class="band" id="vatre">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2 data-reveal>Какво получаваш</h2>
+      <p class="lede" data-reveal>Кратко ръководство с ясни стъпки и без излишен текст, за да остане вечерта спокойна.</p>
+    </div>
+
+    <ul class="stats">
+      <li data-reveal><b>14</b><span>нощи</span></li>
+      <li data-reveal><b>31</b><span>страници</span></li>
+      <li data-reveal><b>2–15</b><span>минути на вечер</span></li>
+      <li data-reveal><b>19</b><span>научни източника</span></li>
+    </ul>
+
+    <ul class="gets">
+      <li data-reveal>
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 14.6A7.5 7.5 0 1 1 9.4 5a6 6 0 0 0 9.6 9.6z"/><path d="M17 3.5v3M15.5 5h3"/></svg></span>
+        <div><h3>14 вечери по 2–15 минути</h3><p>Всяка вечер е една кратка практика. В най-изморените дни стигат и две минути.</p></div>
+      </li>
+      <li data-reveal>
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5h4"/></svg></span>
+        <div><h3>Протокол „3 през нощта“</h3><p>Ясни стъпки за моментите, когато се събудиш посред нощ и мислите веднага тръгнат в кръг.</p></div>
+      </li>
+      <li data-reveal>
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span>
+        <div><h3>Дневник, шаблони и картичка за нощното шкафче</h3><p>Готови страници, на които да оставиш мислите си, и картичка с най-важното, за да не търсиш нищо в тъмното.</p></div>
+      </li>
+      <li data-reveal>
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1 6-.8 9 1 3-1.8 6-2 9-1V19c-3-1-6-.8-9 1-3-1.8-6-2-9-1z"/><path d="M12 6.5V20"/></svg></span>
+        <div><h3>Научно обосновани техники</h3><p>Всяка практика стъпва на изследвания за съня и тревожните мисли, с 19 посочени източника.</p></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="band offer" id="oferta">
+  <div class="wrap">
+    <div>
+      <h2 data-reveal>Една цена, без абонамент</h2>
+      <p class="lede" data-reveal>Пълното ръководство: всичките 14 вечери, протоколът „3 през нощта“, дневникът, шаблоните и картичката за нощното шкафче.</p>
+    </div>
+
+    <div class="ticket" data-reveal>
+      <p class="ticket-label">„Тиха глава“, пълно ръководство</p>
+      <div class="price-row">
+        <span class="price promo-only">€6,32</span>
+        <s class="was promo-only">€7,90</s>
+        <span class="off promo-only">−20%</span>
+        <span class="price regular-only">€7,90</span>
+      </div>
+      <div class="promo promo-only">
+        <span>С код</span>
+        <button class="code" id="code" type="button" aria-label="Копирай кода TIHA20"><span class="code-txt" style="all:unset">TIHA20</span><span id="codeLab">Копирай</span></button>
+        <span>до 20 декември, <span class="left" id="left">остават 14 дни</span></span>
+      </div>
+      <a class="btn btn-main" href="#" id="buy" data-checkout>Купи „Тиха глава“ <span class="arr" aria-hidden="true">→</span></a>
+      <p class="demo-note" id="buyNote" hidden>Тук ще води линкът към плащането (CONFIG.checkoutUrl в кода).</p>
+      <p class="small">
+        <span class="promo-only">Въведи кода TIHA20 при плащане. Без него цената е €7,90.</span>
+        <span class="regular-only">Плащаш веднъж и ръководството остава при теб.</span>
+      </p>
+    </div>
+
+    <p class="care small" data-reveal>„Тиха глава“ е ръководство за самопомощ и не замества консултация с лекар или психотерапевт. Ако трудното заспиване продължава седмици или силно пречи на деня ти, потърси специалист.</p>
+  </div>
+</section>
+
+<section class="band free" id="bezplatno">
+  <div class="wrap">
+    <div>
+      <h2 data-reveal>Започни с първите три вечери</h2>
+      <p class="lede" data-reveal>Свали ги безплатно като PDF и опитай още тази вечер. Ако усетиш разлика, продължаваш с останалите 11.</p>
+      <ul class="nights" id="nights" aria-hidden="true" data-reveal></ul>
+      <p class="nights-cap small" data-reveal>3 от 14 вечери, подарък</p>
+    </div>
+
+    <form class="lead" id="lead" novalidate data-reveal>
+      <div class="form-body">
+        <label for="email">Къде да ги изпратим?</label>
+        <div class="field">
+          <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="ime@primer.bg" required>
+          <button class="btn btn-main" id="send" type="submit">Изпрати ми ги</button>
+        </div>
+        <p class="hint small" id="hint" aria-live="polite">Без плащане и без карта.</p>
+      </div>
+      <div class="done" aria-live="polite">
+        <h3>Готово.</h3>
+        <p>Първите 3 вечери пътуват към <b id="doneMail"></b>. Ако не ги видиш до няколко минути, провери и папките „Промоции“ и „Спам“.</p>
+        <p class="demo-note" id="demo" hidden>Демо: формата още не е свързана с имейл услуга, затова нищо не е изпратено (CONFIG.leadEndpoint в кода).</p>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="brand" href="#">Vixaro</a>
+    <p class="small">© 2026 Vixaro. „Тиха глава“ е ръководство за самопомощ.</p>
+    <nav aria-label="Правна информация">
+      <!-- сложи истинските линкове -->
+      <a class="link" href="#">Общи условия</a>
+      <a class="link" href="#">Поверителност</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="dock" id="dock" inert>
+  <p><b><span class="promo-only">€6,32</span><span class="regular-only">€7,90</span></b><span class="promo-only">с код TIHA20</span><span class="regular-only">без абонамент</span></p>
+  <a class="btn btn-main btn-sm" href="#oferta">Вземи</a>
+</div>
+
+<script>
+{
+  /* Настройки: попълни преди публикуване */
+  const CONFIG = {
+    checkoutUrl: "",   // линк към плащането (страницата на продукта в магазина)
+    leadEndpoint: "",  // адрес, който приема POST {email} и изпраща „Първите 3 вечери“
+    promoEnd: new Date(2026, 11, 20, 23, 59, 59) // TIHA20 важи до края на 20 декември
+  };
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const root = document.documentElement;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* промо: изчезва сама след крайната дата */
+  const now = new Date();
+  if (now > CONFIG.promoEnd) {
+    root.classList.add("promo-over");
+  } else {
+    const day = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    const n = Math.round((day(CONFIG.promoEnd) - day(now)) / 864e5);
+    $("#left").textContent = n === 0 ? "последен ден" : n === 1 ? "остава 1 ден" : `остават ${n} дни`;
+  }
+
+  /* звезди и 14-те нощи */
+  let seed = 11;
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  $("#sky").innerHTML = Array.from({ length: 64 }, () =>
+    `<circle cx="${(rnd() * 100).toFixed(2)}%" cy="${(rnd() * 85).toFixed(2)}%" r="${(rnd() * .9 + .35).toFixed(2)}" opacity="${(rnd() * .45 + .12).toFixed(2)}"/>`).join("");
+  $("#phoneDots").innerHTML = Array.from({ length: 14 }, (_, i) => `<i class="${i < 4 ? "on" : ""}"></i>`).join("");
+  $("#nights").innerHTML = Array.from({ length: 14 }, (_, i) => `<li class="${i < 3 ? "on" : ""}"></li>`).join("");
+
+  /* хедър при скрол */
+  const top = $("#top");
+  const flo = $("#float");
+  const wide = matchMedia("(min-width: 900px)");
+  let ticking = false;
+  const onScroll = () => {
+    top.classList.toggle("scrolled", scrollY > 8);
+    if (!reduce && wide.matches && scrollY < 1200) flo.style.transform = `translateY(${(scrollY * -0.06).toFixed(1)}px)`;
+    ticking = false;
+  };
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
+
+  /* плавно появяване при скрол */
+  if ("IntersectionObserver" in window && !reduce) {
+    const items = $$("[data-reveal]");
+    items.forEach(el => {
+      const group = [...el.parentElement.children].filter(c => c.hasAttribute("data-reveal"));
+      el.style.transitionDelay = group.indexOf(el) * 90 + "ms";
+    });
+    root.classList.add("js-reveal");
+    const revealIO = new IntersectionObserver(entries => entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add("in"); revealIO.unobserve(e.target); }
+    }), { rootMargin: "0px 0px -6% 0px", threshold: .1 });
+    items.forEach(el => revealIO.observe(el));
+  }
+
+  /* копиране на кода */
+  const lab = $("#codeLab");
+  $("#code").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText("TIHA20");
+      lab.textContent = "Копирано";
+    } catch (err) {
+      const r = document.createRange();
+      r.selectNodeContents($(".code-txt"));
+      const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      lab.textContent = "Маркиран";
+    }
+    clearTimeout(lab.t);
+    lab.t = setTimeout(() => { lab.textContent = "Копирай"; }, 2400);
+  });
+
+  /* плащане */
+  const buy = $("#buy");
+  if (CONFIG.checkoutUrl) buy.href = CONFIG.checkoutUrl;
+  else buy.addEventListener("click", e => { e.preventDefault(); $("#buyNote").hidden = false; });
+
+  /* безплатните 3 вечери */
+  const form = $("#lead"), email = $("#email"), hint = $("#hint"), send = $("#send");
+  const HINT = hint.textContent;
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const v = email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) {
+      form.classList.add("err");
+      hint.textContent = "Провери имейла, изглежда, че нещо липсва.";
+      email.focus();
+      return;
+    }
+    form.classList.remove("err");
+    send.disabled = true;
+    send.textContent = "Изпращаме…";
+    try {
+      if (CONFIG.leadEndpoint) {
+        const res = await fetch(CONFIG.leadEndpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: v, source: "tiha-glava-parvite-3-vecheri" })
+        });
+        if (!res.ok) throw new Error(res.status);
+      }
+      $("#doneMail").textContent = v;
+      $("#demo").hidden = !!CONFIG.leadEndpoint;
+      form.classList.add("sent");
+    } catch (err) {
+      hint.textContent = "Нещо се обърка. Опитай отново след малко.";
+      send.disabled = false;
+      send.textContent = "Изпрати ми ги";
+    }
+  });
+  email.addEventListener("input", () => {
+    if (form.classList.contains("err")) { form.classList.remove("err"); hint.textContent = HINT; }
+  });
+
+  /* долна лента на телефон: само между hero и офертата */
+  const dock = $("#dock");
+  let pastHero = false;
+  const inZone = new Set();
+  const update = () => {
+    const show = pastHero && inZone.size === 0;
+    dock.classList.toggle("show", show);
+    dock.inert = !show;
+  };
+  if ("IntersectionObserver" in window) {
+    const heroIO = new IntersectionObserver(([e]) => {
+      pastHero = !e.isIntersecting && e.boundingClientRect.top < 0;
+      update();
+    });
+    heroIO.observe($(".ctas"));
+    const zoneIO = new IntersectionObserver(entries => {
+      entries.forEach(e => e.isIntersecting ? inZone.add(e.target) : inZone.delete(e.target));
+      update();
+    });
+    ["#oferta", "#bezplatno", ".foot"].forEach(s => zoneIO.observe($(s)));
+  }
+}
+</script>
+</body>
+</html>
