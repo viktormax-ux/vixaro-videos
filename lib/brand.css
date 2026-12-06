@@ -1,0 +1,38 @@
+/* Vixaro brand — measured from the cover of „Първите 10 клиента“ */
+@font-face { font-family: 'Montserrat'; src: url('../assets/fonts/Montserrat[wght].ttf') format('truetype'); font-weight: 100 900; }
+@font-face { font-family: 'Lora'; src: url('../assets/fonts/Lora[wght].ttf') format('truetype'); font-weight: 400 700; }
+@font-face { font-family: 'Lora'; src: url('../assets/fonts/Lora-Italic[wght].ttf') format('truetype'); font-weight: 400 700; font-style: italic; }
+
+:root {
+  --navy: #17213c;
+  --navy-2: #1f2a4a;
+  --navy-deep: #111830;
+  --amber: #e6a63c;
+  --amber-dim: #5f4f2e;
+  --amber-ring: #977a38;
+  --ring: #687083;
+  --ink: #ffffff;
+  --mist: #a8aec4;
+  --cream: #f4efe6;
+  --cream-2: #ebe3d4;
+  --display: 'Montserrat', sans-serif;
+  --serif: 'Lora', serif;
+}
+html, body { margin: 0; padding: 0; overflow: hidden; background: var(--navy); }
+* { box-sizing: border-box; }
+body { -webkit-font-smoothing: antialiased; font-family: var(--display); color: var(--ink); }
+.abs { position: absolute; left: 0; top: 0; }
+
+/* ---------- the cover, in cover units (1124 × 1613) ---------- */
+.cover { position: absolute; width: 1124px; height: 1613px; background: var(--navy); overflow: hidden; transform-origin: 0 0; }
+.cv-label { position: absolute; left: 116px; top: 146px; font: 600 23.5px/1 var(--display); letter-spacing: .163em; color: var(--amber); white-space: nowrap; }
+.cv-dot { position: absolute; width: 103px; height: 103px; margin: -51.5px 0 0 -51.5px; border-radius: 50%; border: 3.6px solid var(--ring); }
+.cv-fill { position: absolute; inset: -3.6px; border-radius: 50%; background: var(--amber); transform: scale(0); }
+.cv-title { position: absolute; left: 116px; top: 766px; font: 800 106px/110px var(--display); letter-spacing: -.018em; white-space: nowrap; }
+.cv-title span { display: inline-block; }
+.cv-title .w10 { color: var(--amber); }
+.cv-rule { position: absolute; left: 115px; top: 1034px; width: 173px; height: 9px; background: var(--amber); transform-origin: 0 50%; }
+.cv-sub { position: absolute; left: 116px; top: 1079px; font: 400 33.13px/48px var(--serif); color: #e9ebf2; white-space: nowrap; }
+.cv-sub span { display: inline-block; }
+.cv-brand { position: absolute; left: 115px; top: 1466px; font: 600 28px/1 var(--display); letter-spacing: .06em; }
+.cv-ed { position: absolute; right: 101px; top: 1475px; font: 400 22.1px/1 var(--display); color: var(--mist); white-space: nowrap; }
