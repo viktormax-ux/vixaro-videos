@@ -1,0 +1,27 @@
+{% comment %}
+  „Тиха глава“ interlude: one large calm sentence and a short honest promise beside it.
+{% endcomment %}
+{% render 'tg-assets' %}
+<section class="tg tg-intro">
+  <div class="tg-wrap">
+    {%- if section.settings.big != blank -%}
+      <p class="tg-big" data-tg-reveal>{{ section.settings.big | escape }}</p>
+    {%- endif -%}
+    {%- if section.settings.text != blank -%}
+      <p class="tg-lede" data-tg-reveal>{{ section.settings.text | escape }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Тиха глава: изречение",
+  "tag": "div",
+  "class": "tg-section",
+  "settings": [
+    { "type": "textarea", "id": "big", "label": "Голямо изречение", "default": "Лампата е угасена, тялото е уморено. А умът точно сега решава да прегледа целия ден отначало." },
+    { "type": "textarea", "id": "text", "label": "Текст до него", "default": "„Тиха глава“ не обещава чудо за една нощ. Дава ти 14 спокойни вечери, в които постепенно учиш ума си да оставя деня зад вратата на спалнята." }
+  ],
+  "presets": [{ "name": "Тиха глава: изречение" }]
+}
+{% endschema %}

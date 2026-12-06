@@ -1,0 +1,118 @@
+{% comment %}
+  „Тиха глава“ hero: eyebrow, name (defaults to the product title), subheading, short text, two buttons,
+  price note, and a phone on the nightstand at 02:47 with a slowly breathing lamp glow behind it.
+  The note has a promo and a regular version; assets/tiha-glava.js swaps them when the promo in tg-offer ends.
+{% endcomment %}
+{% render 'tg-assets' %}
+{%- liquid
+  assign product = closest.product
+  assign heading = section.settings.heading | default: product.title
+  assign widget_title = section.settings.widget_title | default: product.title
+  assign lit = section.settings.night_current
+  assign total = section.settings.nights_total
+  assign price_money = product.price | money
+  assign lit_s = lit | append: ''
+  assign total_s = total | append: ''
+  assign title_id = 'TgTitle-' | append: section.id
+-%}
+<section class="tg tg-hero" aria-labelledby="{{ title_id }}">
+  <svg class="tg-sky" data-tg-sky aria-hidden="true"></svg>
+  <div class="tg-wrap tg-hero__grid">
+    <div class="tg-hero__copy">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="tg-eyebrow tg-enter" style="--i:0">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      <h1 class="tg-h1 tg-enter" style="--i:1" id="{{ title_id }}">{{ heading | escape }}</h1>
+      {%- if section.settings.subheading != blank -%}
+        <p class="tg-sub tg-enter" style="--i:2">{{ section.settings.subheading | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <p class="tg-lede tg-enter" style="--i:3">{{ section.settings.text | escape }}</p>
+      {%- endif -%}
+      <div class="tg-ctas tg-enter" style="--i:4" data-tg-ctas>
+        {%- if section.settings.primary_label != blank -%}
+          <a class="tg-btn tg-btn--main" href="#{{ section.settings.primary_anchor | handle }}">
+            {{- section.settings.primary_label | escape }} <span class="tg-arr" aria-hidden="true">→</span>
+          </a>
+        {%- endif -%}
+        {%- if section.settings.secondary_label != blank -%}
+          <a class="tg-btn tg-btn--ghost" href="#{{ section.settings.secondary_anchor | handle }}">
+            {{- section.settings.secondary_label | escape -}}
+          </a>
+        {%- endif -%}
+      </div>
+      {%- if section.settings.note_promo != blank or section.settings.note_regular != blank -%}
+        <p class="tg-small tg-hero__note tg-enter" style="--i:5">
+          {%- if section.settings.note_promo != blank -%}
+            <span class="tg-promo-only">{{ section.settings.note_promo | escape | replace: '[price]', price_money }}</span>
+          {%- endif -%}
+          <span class="tg-regular-only">{{ section.settings.note_regular | escape | replace: '[price]', price_money }}</span>
+        </p>
+      {%- endif -%}
+    </div>
+
+    <div class="tg-stage tg-enter" style="--i:3" aria-hidden="true">
+      <div class="tg-glow"></div>
+      <div class="tg-float" data-tg-float>
+        <div class="tg-phone">
+          <div class="tg-screen">
+            <div class="tg-island"></div>
+            <div class="tg-sbar">
+              <span>{{ section.settings.clock | escape }}</span>
+              <svg viewBox="0 0 46 11"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="6" rx="1"/><rect x="10" y="2.5" width="3" height="8.5" rx="1"/><rect x="15" y="0" width="3" height="11" rx="1" opacity=".35"/><rect x="24" y=".5" width="19" height="10" rx="3" fill="none" stroke="#eae4f1" stroke-opacity=".5"/><rect x="26" y="2.5" width="9" height="6" rx="1.5"/><rect x="44" y="4" width="2" height="3" rx="1" opacity=".5"/></svg>
+            </div>
+            {%- if section.settings.focus != blank -%}
+              <p class="tg-focus"><svg viewBox="0 0 16 16"><path d="M13.5 10.2A6 6 0 1 1 5.8 2.5a4.8 4.8 0 0 0 7.7 7.7z"/></svg>{{ section.settings.focus | escape }}</p>
+            {%- endif -%}
+            <p class="tg-clock">{{ section.settings.clock | escape }}</p>
+            <p class="tg-date">{{ section.settings.date | escape }}</p>
+            <div class="tg-widget">
+              <div class="tg-widget__h">
+                <span class="tg-mark"><svg viewBox="0 0 16 16"><path d="M13.5 10.2A6 6 0 1 1 5.8 2.5a4.8 4.8 0 0 0 7.7 7.7z"/></svg></span>
+                <b>{{ widget_title | escape }}</b>
+                <span class="tg-widget__ago">{{ section.settings.widget_time | escape }}</span>
+              </div>
+              <p>{{ section.settings.widget_text | escape }}</p>
+              <div class="tg-dots">
+                {%- for i in (1..total) -%}<i{% if forloop.index <= lit %} class="on"{% endif %}></i>{%- endfor -%}
+              </div>
+              <small>{{ section.settings.widget_caption | escape | replace: '[n]', lit_s | replace: '[total]', total_s }}</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Тиха глава: начало",
+  "tag": "div",
+  "class": "tg-section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Надпис над заглавието", "default": "Вечерен ритуал · 14 нощи" },
+    { "type": "text", "id": "heading", "label": "Заглавие", "info": "Празно = името на продукта." },
+    { "type": "text", "id": "subheading", "label": "Подзаглавие", "default": "За вечерите, в които мислите не пускат съня." },
+    { "type": "textarea", "id": "text", "label": "Текст", "default": "Четиринайсет кратки вечерни практики, по 2–15 минути, които помагат на ума да спре да превърта деня. Без строги правила и без нужда от силна воля, само няколко спокойни минути, преди да угасиш лампата." },
+    { "type": "header", "content": "Бутони" },
+    { "type": "text", "id": "primary_label", "label": "Основен бутон", "default": "Вземи пълните 14 вечери" },
+    { "type": "text", "id": "primary_anchor", "label": "Основният бутон води до котва", "info": "Котвата на секцията с цената.", "default": "tg-offer" },
+    { "type": "text", "id": "secondary_label", "label": "Втори бутон", "default": "Първите 3 вечери безплатно" },
+    { "type": "text", "id": "secondary_anchor", "label": "Вторият бутон води до котва", "info": "Котвата на секцията с безплатните вечери.", "default": "tg-free" },
+    { "type": "text", "id": "note_promo", "label": "Бележка за цената (по време на промоцията)", "info": "[price] става редовната цена.", "default": "Еднократно плащане от [price]. С код TIHA20 – €6,32 до 20 декември." },
+    { "type": "text", "id": "note_regular", "label": "Бележка за цената (след промоцията)", "info": "[price] става цената.", "default": "Еднократно плащане от [price], без абонамент." },
+    { "type": "header", "content": "Телефонът" },
+    { "type": "text", "id": "clock", "label": "Час", "default": "02:47" },
+    { "type": "text", "id": "date", "label": "Дата", "default": "четвъртък, 17 декември" },
+    { "type": "text", "id": "focus", "label": "Режим", "default": "Сън" },
+    { "type": "text", "id": "widget_title", "label": "Заглавие в известието", "info": "Празно = името на продукта." },
+    { "type": "text", "id": "widget_time", "label": "Кога", "default": "сега" },
+    { "type": "text", "id": "widget_text", "label": "Текст в известието", "default": "Събуди ли се посред нощ? Отвори протокол „3 през нощта“." },
+    { "type": "range", "id": "night_current", "label": "Светнати нощи", "min": 0, "max": 14, "step": 1, "default": 4 },
+    { "type": "range", "id": "nights_total", "label": "Всички нощи", "min": 1, "max": 14, "step": 1, "default": 14 },
+    { "type": "text", "id": "widget_caption", "label": "Надпис под нощите", "info": "[n] става светнатите нощи, [total] всички.", "default": "Вечер [n] от [total]" }
+  ],
+  "presets": [{ "name": "Тиха глава: начало" }]
+}
+{% endschema %}

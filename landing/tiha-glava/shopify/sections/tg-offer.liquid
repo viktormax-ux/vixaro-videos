@@ -1,0 +1,185 @@
+{% comment %}
+  „Тиха глава“ offer: one price, explained plainly. While the promo runs (code, percent, end date) it shows the
+  discounted price, the old price and the code; „Купи“ is a cart permalink that opens checkout with the code
+  applied. After the end date (checked here and again in assets/tiha-glava.js) it shows the regular price only.
+  Also renders the product's structured data and the slim buy bar for phones.
+{% endcomment %}
+{% render 'tg-assets' %}
+{%- liquid
+  assign product = closest.product
+  assign variant = product.selected_or_first_available_variant
+  assign price = variant.price
+  assign price_money = price | money
+  assign code = section.settings.code | strip
+  assign pct = section.settings.percent
+  assign keep = 100 | minus: pct
+  assign promo_cents = price | times: keep | divided_by: 100
+  assign promo_money = promo_cents | money
+  assign pct_s = pct | append: '%'
+  assign now_s = 'now' | date: '%s' | plus: 0
+  assign promo_on = false
+  if code != blank and pct > 0
+    if section.settings.promo_end == blank
+      assign promo_on = true
+    else
+      assign end_s = section.settings.promo_end | date: '%s' | plus: 0
+      if end_s > now_s
+        assign promo_on = true
+      endif
+    endif
+  endif
+  assign regular_href = '/cart/' | append: variant.id | append: ':1'
+  assign code_enc = code | url_encode
+  assign promo_href = regular_href | append: '?discount=' | append: code_enc
+  if promo_on
+    assign buy_href = promo_href
+  else
+    assign buy_href = regular_href
+  endif
+  assign label = section.settings.label | replace: '[title]', product.title
+  assign title_id = 'TgOffer-' | append: section.id
+-%}
+<script type="application/ld+json">
+  {{ product | structured_data }}
+</script>
+<section
+  class="tg tg-band tg-offer"
+  id="{{ section.settings.anchor | default: 'tg-offer' | handle }}"
+  aria-labelledby="{{ title_id }}"
+  data-tg-zone
+  {% if promo_on and section.settings.promo_end != blank %}data-tg-promo-end="{{ section.settings.promo_end | escape }}"{% endif %}
+>
+  <div class="tg-wrap">
+    <div>
+      <h2 class="tg-h2" id="{{ title_id }}" data-tg-reveal>{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.text != blank -%}
+        <p class="tg-lede" data-tg-reveal>{{ section.settings.text | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="tg-ticket" data-tg-reveal>
+      <div class="tg-ticket__head">
+        {%- if section.settings.show_cover and product.featured_image -%}
+          {{
+            product.featured_image
+            | image_url: width: 120
+            | image_tag: class: 'tg-cover', loading: 'lazy', widths: '60, 120', sizes: '44px', alt: ''
+          }}
+        {%- endif -%}
+        <p class="tg-ticket__label">{{ label | escape }}</p>
+      </div>
+
+      <div class="tg-price-row">
+        {%- if promo_on -%}
+          <span class="tg-price tg-promo-only">{{ promo_money }}</span>
+          <s class="tg-was tg-promo-only"><span class="visually-hidden">{{ section.settings.was_label | escape }}</span>{{ price_money }}</s>
+          <span class="tg-off tg-promo-only">−{{ pct_s }}</span>
+          <span class="tg-price tg-regular-only">{{ price_money }}</span>
+        {%- else -%}
+          <span class="tg-price">{{ price_money }}</span>
+        {%- endif -%}
+      </div>
+
+      {%- if promo_on -%}
+        <div class="tg-promo tg-promo-only">
+          <span>{{ section.settings.code_prefix | escape }}</span>
+          <button
+            class="tg-code"
+            type="button"
+            data-tg-code="{{ code | escape }}"
+            data-done="{{ section.settings.copied_label | escape }}"
+            aria-label="{{ section.settings.copy_label | escape }} {{ code | escape }}"
+          >
+            <span class="tg-code__txt">{{ code | escape }}</span><span class="tg-code__lab">{{ section.settings.copy_label | escape }}</span>
+          </button>
+          <span>
+            {{- section.settings.until | escape -}}
+            <span
+              class="tg-left"
+              data-tg-left
+              data-many="{{ section.settings.left_many | escape }}"
+              data-one="{{ section.settings.left_one | escape }}"
+              data-last="{{ section.settings.left_last | escape }}"
+              hidden
+            ></span>
+          </span>
+        </div>
+      {%- endif -%}
+
+      {%- if product.available -%}
+        <a class="tg-btn tg-btn--main" href="{{ buy_href }}" data-tg-buy data-regular-href="{{ regular_href }}">
+          {{- section.settings.buy_label | escape }} <span class="tg-arr" aria-hidden="true">→</span>
+        </a>
+      {%- else -%}
+        <a class="tg-btn tg-btn--main" aria-disabled="true">{{ section.settings.sold_out_label | escape }}</a>
+      {%- endif -%}
+
+      <p class="tg-small">
+        {%- if promo_on -%}
+          <span class="tg-promo-only">{{ section.settings.fine_promo | escape | replace: '[code]', code | replace: '[price]', price_money }}</span>
+          <span class="tg-regular-only">{{ section.settings.fine_regular | escape | replace: '[price]', price_money }}</span>
+        {%- else -%}
+          {{ section.settings.fine_regular | escape | replace: '[price]', price_money }}
+        {%- endif -%}
+      </p>
+    </div>
+
+    {%- if section.settings.care != blank -%}
+      <p class="tg-care tg-small" data-tg-reveal>{{ section.settings.care | escape }}</p>
+    {%- endif -%}
+  </div>
+
+  {%- if section.settings.show_dock and product.available -%}
+    <div class="tg-dock" data-tg-dock inert>
+      <p>
+        {%- if promo_on -%}
+          <b><span class="tg-promo-only">{{ promo_money }}</span><span class="tg-regular-only">{{ price_money }}</span></b>
+          <span class="tg-promo-only">{{ section.settings.dock_promo | escape | replace: '[code]', code }}</span>
+          <span class="tg-regular-only">{{ section.settings.dock_regular | escape }}</span>
+        {%- else -%}
+          <b>{{ price_money }}</b>{{ section.settings.dock_regular | escape }}
+        {%- endif -%}
+      </p>
+      <a class="tg-btn tg-btn--main tg-btn--sm" href="#{{ section.settings.anchor | default: 'tg-offer' | handle }}">{{ section.settings.dock_button | escape }}</a>
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Тиха глава: цена",
+  "tag": "div",
+  "class": "tg-section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Заглавие", "default": "Една цена, без абонамент" },
+    { "type": "textarea", "id": "text", "label": "Текст", "default": "Пълното ръководство: всичките 14 вечери, протоколът „3 през нощта“, дневникът, шаблоните и картичката за нощното шкафче." },
+    { "type": "text", "id": "label", "label": "Надпис над цената", "info": "[title] става името на продукта.", "default": "„[title]“, пълно ръководство" },
+    { "type": "checkbox", "id": "show_cover", "label": "Покажи корицата", "default": true },
+    { "type": "text", "id": "anchor", "label": "Котва", "info": "Бутоните в началото водят тук.", "default": "tg-offer" },
+    { "type": "header", "content": "Промоция" },
+    { "type": "text", "id": "code", "label": "Код за отстъпка", "info": "Празно = без промоция. Кодът трябва да съществува в Отстъпки.", "default": "TIHA20" },
+    { "type": "range", "id": "percent", "label": "Отстъпка", "min": 0, "max": 90, "step": 5, "unit": "%", "default": 20 },
+    { "type": "text", "id": "promo_end", "label": "Край на промоцията", "info": "Формат 2026-12-20T23:59:59+02:00. След това се показва само редовната цена.", "default": "2026-12-20T23:59:59+02:00" },
+    { "type": "text", "id": "code_prefix", "label": "Текст преди кода", "default": "С код" },
+    { "type": "text", "id": "until", "label": "Текст след кода", "default": "до 20 декември, " },
+    { "type": "text", "id": "left_many", "label": "Оставащи дни", "info": "[n] става броят дни.", "default": "остават [n] дни" },
+    { "type": "text", "id": "left_one", "label": "Остава един ден", "default": "остава 1 ден" },
+    { "type": "text", "id": "left_last", "label": "Последен ден", "default": "последен ден" },
+    { "type": "text", "id": "copy_label", "label": "Бутон за копиране", "default": "Копирай" },
+    { "type": "text", "id": "copied_label", "label": "След копиране", "default": "Копирано" },
+    { "type": "text", "id": "was_label", "label": "Старата цена за екранни четци", "default": "Редовна цена:" },
+    { "type": "header", "content": "Покупка" },
+    { "type": "text", "id": "buy_label", "label": "Бутон", "default": "Купи „Тиха глава“" },
+    { "type": "text", "id": "sold_out_label", "label": "Когато не е налична", "default": "Временно не е налична" },
+    { "type": "textarea", "id": "fine_promo", "label": "Бележка под бутона (по време на промоцията)", "info": "[code] става кодът, [price] редовната цена.", "default": "Кодът се добавя сам, когато натиснеш „Купи“. Ако не го видиш, въведи [code] при плащане. Без него цената е [price]." },
+    { "type": "textarea", "id": "fine_regular", "label": "Бележка под бутона (без промоция)", "default": "Плащаш веднъж. Линкът за сваляне получаваш веднага след плащането." },
+    { "type": "textarea", "id": "care", "label": "Бележка за здравето", "default": "„Тиха глава“ е ръководство за самопомощ и не замества консултация с лекар или психотерапевт. Ако трудното заспиване продължава седмици или силно пречи на деня ти, потърси специалист." },
+    { "type": "header", "content": "Лента на телефон" },
+    { "type": "checkbox", "id": "show_dock", "label": "Покажи лентата с цената долу на телефон", "default": true },
+    { "type": "text", "id": "dock_promo", "label": "Текст (по време на промоцията)", "info": "[code] става кодът.", "default": "с код [code]" },
+    { "type": "text", "id": "dock_regular", "label": "Текст (без промоция)", "default": "без абонамент" },
+    { "type": "text", "id": "dock_button", "label": "Бутон", "default": "Вземи" }
+  ],
+  "presets": [{ "name": "Тиха глава: цена" }]
+}
+{% endschema %}

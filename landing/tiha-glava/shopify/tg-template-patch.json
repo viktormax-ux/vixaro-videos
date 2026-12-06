@@ -1,0 +1,89 @@
+{
+  "sections": {
+    "tg_hero": {
+      "type": "tg-hero",
+      "settings": {
+        "eyebrow": "Вечерен ритуал · 14 нощи",
+        "subheading": "За вечерите, в които мислите не пускат съня.",
+        "text": "Четиринайсет кратки вечерни практики, по 2–15 минути, които помагат на ума да спре да превърта деня. Без строги правила и без нужда от силна воля, само няколко спокойни минути, преди да угасиш лампата.",
+        "primary_label": "Вземи пълните 14 вечери",
+        "primary_anchor": "tg-offer",
+        "secondary_label": "Първите 3 вечери безплатно",
+        "secondary_anchor": "tg-free",
+        "note_promo": "Еднократно плащане от [price]. С код TIHA20 – €6,32 до 20 декември.",
+        "note_regular": "Еднократно плащане от [price], без абонамент.",
+        "clock": "02:47",
+        "date": "четвъртък, 17 декември",
+        "focus": "Сън",
+        "widget_time": "сега",
+        "widget_text": "Събуди ли се посред нощ? Отвори протокол „3 през нощта“.",
+        "night_current": 4,
+        "nights_total": 14,
+        "widget_caption": "Вечер [n] от [total]"
+      }
+    },
+    "tg_intro": {
+      "type": "tg-intro",
+      "settings": {
+        "big": "Лампата е угасена, тялото е уморено. А умът точно сега решава да прегледа целия ден отначало.",
+        "text": "„Тиха глава“ не обещава чудо за една нощ. Дава ти 14 спокойни вечери, в които постепенно учиш ума си да оставя деня зад вратата на спалнята."
+      }
+    },
+    "tg_gets": {
+      "type": "tg-gets",
+      "blocks": {
+        "stat_1": { "type": "stat", "settings": { "number": "14", "label": "нощи" } },
+        "stat_2": { "type": "stat", "settings": { "number": "31", "label": "страници" } },
+        "stat_3": { "type": "stat", "settings": { "number": "2–15", "label": "минути на вечер" } },
+        "stat_4": { "type": "stat", "settings": { "number": "19", "label": "научни източника" } },
+        "benefit_1": { "type": "benefit", "settings": { "icon": "moon", "title": "14 вечери по 2–15 минути", "text": "Всяка вечер добавяш една нова стъпка. В последната нощ избираш тези, които работят за теб." } },
+        "benefit_2": { "type": "benefit", "settings": { "icon": "clock", "title": "Протокол „3 през нощта“", "text": "Ясни стъпки за моментите, когато се събудиш посред нощ и мислите веднага тръгнат в кръг." } },
+        "benefit_3": { "type": "benefit", "settings": { "icon": "journal", "title": "Дневник, шаблони и картичка за нощното шкафче", "text": "Дневник на съня за 2 седмици, 3 шаблона и картичка с най-важното, за да не търсиш нищо в тъмното." } },
+        "benefit_4": { "type": "benefit", "settings": { "icon": "book", "title": "Научно обосновани техники", "text": "Всяка практика стъпва на изследвания за съня и тревожните мисли, с 19 посочени източника." } }
+      },
+      "block_order": ["stat_1", "stat_2", "stat_3", "stat_4", "benefit_1", "benefit_2", "benefit_3", "benefit_4"],
+      "settings": {
+        "heading": "Какво получаваш",
+        "text": "Кратко ръководство с ясни стъпки и без излишен текст, за да остане вечерта спокойна.",
+        "image": "shopify://shop_images/tiha-glava-vatre.jpg",
+        "anchor": "tg-gets"
+      }
+    },
+    "tg_offer": {
+      "type": "tg-offer",
+      "settings": {
+        "heading": "Една цена, без абонамент",
+        "text": "Пълното ръководство: всичките 14 вечери, протоколът „3 през нощта“, дневникът, шаблоните и картичката за нощното шкафче.",
+        "label": "„[title]“, пълно ръководство",
+        "show_cover": true,
+        "anchor": "tg-offer",
+        "code": "TIHA20",
+        "percent": 20,
+        "promo_end": "2026-12-20T23:59:59+02:00",
+        "buy_label": "Купи „Тиха глава“",
+        "show_dock": true
+      }
+    },
+    "tg_free": {
+      "type": "tg-free",
+      "settings": {
+        "heading": "Започни с първите три вечери",
+        "text": "Остави имейла си и свали PDF-а веднага, безплатно. Опитай още тази вечер, а ако усетиш разлика, продължаваш с останалите 11.",
+        "free_nights": 3,
+        "nights_total": 14,
+        "caption": "3 от 14 вечери, подарък",
+        "anchor": "tg-free",
+        "email_label": "Твоят имейл",
+        "submit_label": "Вземи ги безплатно",
+        "hint": "Без плащане и без карта. PDF-ът се отваря тук веднага.",
+        "tags": "newsletter,free-pdf,tiha-glava",
+        "file": "https://cdn.shopify.com/s/files/1/1122/3272/6853/files/tiha-glava-parvite-3-vecheri.pdf?v=1796562912",
+        "download_label": "Свали „Първите 3 вечери“",
+        "code": "VIXARO15",
+        "code_text": "Подарък за записването: [code] дава 15% отстъпка за цялата поръчка до 31 януари. Важи за една поръчка.",
+        "code_redirect": "shopify://products/tiha-glava"
+      }
+    }
+  },
+  "order": ["tg_hero", "tg_intro", "tg_gets", "tg_offer", "tg_free"]
+}

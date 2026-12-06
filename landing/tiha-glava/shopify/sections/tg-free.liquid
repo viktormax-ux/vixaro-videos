@@ -1,0 +1,139 @@
+{% comment %}
+  „Тиха глава“ free start: the first nights lit among all 14, and a calm card with Shopify's customer form
+  (newsletter tags). After a successful sign-up the same card shows the PDF download and the sign-up gift code.
+  Works without JavaScript.
+{% endcomment %}
+{% render 'tg-assets' %}
+{%- liquid
+  if routes.root_url == '/'
+    assign root = ''
+  else
+    assign root = routes.root_url
+  endif
+  assign code = section.settings.code | strip
+  if section.settings.code_redirect != blank
+    assign code_redirect = section.settings.code_redirect
+  else
+    assign code_redirect = routes.all_products_collection_url
+  endif
+  assign code_href = root | append: '/discount/' | append: code | append: '?redirect=' | append: code_redirect
+  assign form_id = 'TgFree-' | append: section.id
+  assign title_id = 'TgFreeTitle-' | append: section.id
+  assign lit = section.settings.free_nights
+  assign total = section.settings.nights_total
+-%}
+<section
+  class="tg tg-band tg-free"
+  id="{{ section.settings.anchor | default: 'tg-free' | handle }}"
+  aria-labelledby="{{ title_id }}"
+  data-tg-zone
+>
+  <div class="tg-wrap">
+    <div>
+      <h2 class="tg-h2" id="{{ title_id }}" data-tg-reveal>{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.text != blank -%}
+        <p class="tg-lede" data-tg-reveal>{{ section.settings.text | escape }}</p>
+      {%- endif -%}
+      <ul class="tg-nights" aria-hidden="true" data-tg-reveal>
+        {%- for i in (1..total) -%}<li{% if forloop.index <= lit %} class="on"{% endif %}></li>{%- endfor -%}
+      </ul>
+      {%- if section.settings.caption != blank -%}
+        <p class="tg-nights-cap tg-small" data-tg-reveal>{{ section.settings.caption | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="tg-lead" data-tg-reveal>
+      {%- form 'customer', id: form_id -%}
+        {%- if form.posted_successfully? -%}
+          <div class="tg-done" role="status">
+            <h3 class="tg-done-title">{{ section.settings.success_title | escape }}</h3>
+            {%- if section.settings.success_text != blank -%}
+              <p>{{ section.settings.success_text | escape }}</p>
+            {%- endif -%}
+            {%- if section.settings.file != blank -%}
+              <a class="tg-btn tg-btn--main" href="{{ section.settings.file }}" target="_blank" rel="noopener" download>
+                {{- section.settings.download_label | escape -}}
+              </a>
+            {%- endif -%}
+            {%- if code != blank -%}
+              {%- capture code_html -%}<b>{{ code | escape }}</b>{%- endcapture -%}
+              <div class="tg-gift">
+                <p>{{ section.settings.code_text | escape | replace: '[code]', code_html }}</p>
+                <a class="tg-btn tg-btn--ghost tg-btn--sm" href="{{ code_href }}">{{ section.settings.code_cta | escape }}</a>
+              </div>
+            {%- endif -%}
+          </div>
+        {%- else -%}
+          <input type="hidden" name="contact[tags]" value="{{ section.settings.tags | escape }}">
+          {%- if form.errors -%}
+            <div class="tg-error" id="{{ form_id }}-error" role="alert">{{ form.errors | default_errors }}</div>
+          {%- endif -%}
+          <label class="tg-label" for="{{ form_id }}-email">{{ section.settings.email_label | escape }}</label>
+          <div class="tg-field">
+            <input
+              class="tg-input"
+              id="{{ form_id }}-email"
+              type="email"
+              name="contact[email]"
+              value="{{ form.email | escape }}"
+              autocomplete="email"
+              autocapitalize="off"
+              spellcheck="false"
+              placeholder="{{ section.settings.email_placeholder | escape }}"
+              required
+              {% if form.errors %}
+                aria-invalid="true" aria-describedby="{{ form_id }}-error"
+              {% endif %}
+            >
+            <button type="submit" class="tg-btn tg-btn--main">{{ section.settings.submit_label | escape }}</button>
+          </div>
+          {%- if section.settings.hint != blank -%}
+            <p class="tg-hint tg-small">{{ section.settings.hint | escape }}</p>
+          {%- endif -%}
+          {%- if section.settings.consent != blank -%}
+            <p class="tg-consent">
+              {{ section.settings.consent | escape }}
+              {%- if shop.privacy_policy != blank and section.settings.privacy_label != blank %}
+                <a href="{{ shop.privacy_policy.url }}">{{ section.settings.privacy_label | escape }}</a>
+              {%- endif -%}
+            </p>
+          {%- endif -%}
+        {%- endif -%}
+      {%- endform -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Тиха глава: безплатен старт",
+  "tag": "div",
+  "class": "tg-section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Заглавие", "default": "Започни с първите три вечери" },
+    { "type": "textarea", "id": "text", "label": "Текст", "default": "Остави имейла си и свали PDF-а веднага, безплатно. Опитай още тази вечер, а ако усетиш разлика, продължаваш с останалите 11." },
+    { "type": "range", "id": "free_nights", "label": "Безплатни нощи", "min": 0, "max": 14, "step": 1, "default": 3 },
+    { "type": "range", "id": "nights_total", "label": "Всички нощи", "min": 1, "max": 14, "step": 1, "default": 14 },
+    { "type": "text", "id": "caption", "label": "Надпис под нощите", "default": "3 от 14 вечери, подарък" },
+    { "type": "text", "id": "anchor", "label": "Котва", "info": "Вторият бутон в началото води тук.", "default": "tg-free" },
+    { "type": "header", "content": "Формата" },
+    { "type": "text", "id": "email_label", "label": "Поле за имейл", "default": "Твоят имейл" },
+    { "type": "text", "id": "email_placeholder", "label": "Пример в полето", "default": "ime@primer.bg" },
+    { "type": "text", "id": "submit_label", "label": "Бутон", "default": "Вземи ги безплатно" },
+    { "type": "text", "id": "hint", "label": "Бележка под полето", "default": "Без плащане и без карта. PDF-ът се отваря тук веднага." },
+    { "type": "textarea", "id": "consent", "label": "Съгласие", "default": "Записвайки се, приемаш да получаваш имейли от Vixaro със съвети и оферти. Можеш да се отпишеш с един клик." },
+    { "type": "text", "id": "privacy_label", "label": "Връзка към поверителността", "default": "Политика за поверителност" },
+    { "type": "text", "id": "tags", "label": "Етикети на абоната", "info": "newsletter записва човека за имейли.", "default": "newsletter,free-pdf,tiha-glava" },
+    { "type": "header", "content": "След записване" },
+    { "type": "text", "id": "success_title", "label": "Заглавие", "default": "Готово. Вечерите са твои." },
+    { "type": "textarea", "id": "success_text", "label": "Текст", "default": "Свали PDF-а сега и го запази на телефона си, за да е под ръка довечера." },
+    { "type": "url", "id": "file", "label": "Линк към PDF-а", "info": "Качи файла в Съдържание → Файлове и постави линка му." },
+    { "type": "text", "id": "download_label", "label": "Бутон за сваляне", "default": "Свали „Първите 3 вечери“" },
+    { "type": "text", "id": "code", "label": "Код за записването", "info": "Празно = без код. Кодът трябва да съществува в Отстъпки.", "default": "VIXARO15" },
+    { "type": "textarea", "id": "code_text", "label": "Текст за кода", "info": "[code] става кодът.", "default": "Подарък за записването: [code] дава 15% отстъпка за цялата поръчка до 31 януари. Важи за една поръчка." },
+    { "type": "text", "id": "code_cta", "label": "Бутон за кода", "default": "Използвай кода" },
+    { "type": "url", "id": "code_redirect", "label": "Бутонът за кода води до", "info": "Празно = всички продукти." }
+  ],
+  "presets": [{ "name": "Тиха глава: безплатен старт" }]
+}
+{% endschema %}

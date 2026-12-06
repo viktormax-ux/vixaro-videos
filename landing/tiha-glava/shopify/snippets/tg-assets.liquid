@@ -1,0 +1,9 @@
+{% comment %}
+  Shared fonts, styles and script for the „Тиха глава“ product page sections (sections/tg-*.liquid).
+  Rendered by every tg- section so each one works on its own; the script guards against running twice.
+{% endcomment %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Sofia+Sans:wght@300;400;500;600&display=swap">
+{{ 'tiha-glava.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'tiha-glava.js' | asset_url }}" defer></script>

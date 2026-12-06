@@ -1,0 +1,104 @@
+{% comment %}
+  „Тиха глава“ what you get: heading and lede, an optional picture of the pages, a row of key numbers
+  (stat blocks) and the benefits (benefit blocks: icon, title, one sentence).
+{% endcomment %}
+{% render 'tg-assets' %}
+{%- assign title_id = 'TgGets-' | append: section.id -%}
+<section class="tg tg-band tg-gets-sec" id="{{ section.settings.anchor | default: 'tg-gets' | handle }}" aria-labelledby="{{ title_id }}">
+  <div class="tg-wrap">
+    <div class="tg-sec-h">
+      <h2 class="tg-h2" id="{{ title_id }}" data-tg-reveal>{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.text != blank -%}
+        <p class="tg-lede" data-tg-reveal>{{ section.settings.text | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    {%- if section.settings.image != blank -%}
+      <figure class="tg-shot" data-tg-reveal>
+        {{
+          section.settings.image
+          | image_url: width: 2400
+          | image_tag:
+            loading: 'lazy',
+            widths: '600, 900, 1200, 1600, 2000, 2400',
+            sizes: '(min-width: 1240px) 1100px, 90vw',
+            alt: section.settings.image.alt
+        }}
+      </figure>
+    {%- endif -%}
+
+    {%- assign stats = section.blocks | where: 'type', 'stat' -%}
+    {%- if stats.size > 0 -%}
+      <ul class="tg-stats" role="list">
+        {%- for block in stats -%}
+          <li data-tg-reveal {{ block.shopify_attributes }}>
+            <b>{{ block.settings.number | escape }}</b><span>{{ block.settings.label | escape }}</span>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+
+    {%- assign benefits = section.blocks | where: 'type', 'benefit' -%}
+    {%- if benefits.size > 0 -%}
+      <ul class="tg-gets" role="list">
+        {%- for block in benefits -%}
+          <li data-tg-reveal {{ block.shopify_attributes }}>
+            <span class="tg-ico" aria-hidden="true">
+              {%- case block.settings.icon -%}
+                {%- when 'clock' -%}<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5h4"/></svg>
+                {%- when 'journal' -%}<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>
+                {%- when 'book' -%}<svg viewBox="0 0 24 24"><path d="M3 5.5c3-1 6-.8 9 1 3-1.8 6-2 9-1V19c-3-1-6-.8-9 1-3-1.8-6-2-9-1z"/><path d="M12 6.5V20"/></svg>
+                {%- else -%}<svg viewBox="0 0 24 24"><path d="M19 14.6A7.5 7.5 0 1 1 9.4 5a6 6 0 0 0 9.6 9.6z"/><path d="M17 3.5v3M15.5 5h3"/></svg>
+              {%- endcase -%}
+            </span>
+            <div>
+              <h3 class="tg-h3">{{ block.settings.title | escape }}</h3>
+              {%- if block.settings.text != blank -%}<p>{{ block.settings.text | escape }}</p>{%- endif -%}
+            </div>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Тиха глава: какво получаваш",
+  "tag": "div",
+  "class": "tg-section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Заглавие", "default": "Какво получаваш" },
+    { "type": "textarea", "id": "text", "label": "Текст", "default": "Кратко ръководство с ясни стъпки и без излишен текст, за да остане вечерта спокойна." },
+    { "type": "image_picker", "id": "image", "label": "Снимка на страниците", "info": "Широка снимка, около 16:9." },
+    { "type": "text", "id": "anchor", "label": "Котва", "default": "tg-gets" }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Число",
+      "limit": 4,
+      "settings": [
+        { "type": "text", "id": "number", "label": "Число", "default": "14" },
+        { "type": "text", "id": "label", "label": "Надпис", "default": "нощи" }
+      ]
+    },
+    {
+      "type": "benefit",
+      "name": "Полза",
+      "limit": 6,
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Икона", "default": "moon", "options": [
+          { "value": "moon", "label": "Луна" },
+          { "value": "clock", "label": "Часовник" },
+          { "value": "journal", "label": "Тетрадка" },
+          { "value": "book", "label": "Книга" }
+        ] },
+        { "type": "text", "id": "title", "label": "Заглавие", "default": "14 вечери по 2–15 минути" },
+        { "type": "textarea", "id": "text", "label": "Текст", "default": "Всяка вечер една нова стъпка." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Тиха глава: какво получаваш", "blocks": [{ "type": "stat" }, { "type": "benefit" }] }]
+}
+{% endschema %}
