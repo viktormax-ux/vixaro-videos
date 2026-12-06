@@ -1,6 +1,7 @@
 """Тиха глава · 02:47 — the sound of one night.
-No beat, no voice: a quiet room, a clock, a heartbeat that speeds up with the thoughts,
-then a pencil, a warm chord, and a slow electric-piano line that settles on D major."""
+No beat: a quiet room, a clock, a heartbeat that speeds up with the thoughts, then a pencil,
+a warm chord, and a slow electric-piano line that settles on D major. The voice (vo.mp3,
+ElevenLabs „Boris“, eleven_v4) leads; the picture is timed to its phrases (timeline.js → segs)."""
 import sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '../../lib'))
 from audio import *
@@ -82,25 +83,25 @@ S.music(np.stack([low + whine, low + whine * .7], 1), 0, 0)
 
 # relief: warm chords from „Нощ 1“ onwards
 c0 = P['paperIn'][0]
-chords = [(['D3', 'A3', 'C#4', 'E4', 'F#4'], c0, 12.6),
-          (['B2', 'F#3', 'A3', 'D4', 'E4'], 12.6, 15.95),
-          (['G2', 'D3', 'F#3', 'B3', 'D4'], 15.95, 19.4),
-          (['D3', 'A3', 'D4', 'F#4', 'A4'], 19.4, DUR - .2)]
+chords = [(['D3', 'A3', 'C#4', 'E4', 'F#4'], c0, P['paperOut'][0]),
+          (['B2', 'F#3', 'A3', 'D4', 'E4'], P['paperOut'][0], P['coverIn'][0]),
+          (['G2', 'D3', 'F#3', 'B3', 'D4'], P['coverIn'][0], P['cta2']),
+          (['D3', 'A3', 'D4', 'F#4', 'A4'], P['cta2'], DUR - .2)]
 warm = sum(pad([note(n) for n in ns], a, b, att=1.4 if i else 2.0) for i, (ns, a, b) in enumerate(chords))
 S.music(warm * db(-1) + reverb(warm) * .6, 0, 0)
 # the hook: a dark, still chord under the clock, handing over to the tension
 night = pad([note(n) for n in ['D2', 'A2', 'F3', 'C4']], 0.0, P['pills'][0] + .6, att=.35, rel=1.6, cutoff=1200)
 S.music(night * db(1) + reverb(night) * .5, 0, 0)
 # a slow melody once the room is quiet
-mel = [(13.8, 'B4'), (14.35, 'D5'), (14.9, 'F#5'), (15.85, 'A5'), (16.05, 'B5'), (16.6, 'F#5'), (17.1, 'D5'),
-       (17.62, 'E5'), (18.62, 'A5'), (19.45, 'F#5'), (19.9, 'D5'), (20.9, 'A4'), (21.6, 'D5')]
+mel = [(22.0, 'B4'), (22.55, 'D5'), (23.1, 'F#5'), (24.0, 'A5'), (25.2, 'B5'), (25.75, 'F#5'), (26.3, 'D5'),
+       (27.4, 'E5'), (28.6, 'A5'), (29.8, 'F#5'), (30.3, 'D5'), (31.2, 'A4'), (32.0, 'D5')]
 for i, (t, n) in enumerate(mel):
-    S.add(ep(N(n), 2.0), t, -13 - (3 if t > 20.5 else 0), -.25 + .5 * (i % 2) * .6, .55)
+    S.add(ep(N(n), 2.0), t, -14 - (3 if t > 31 else 0), -.25 + .5 * (i % 2) * .6, .55)
 
 # ---------------------------------------------------------------- the night
 # a clock that ticks every second, then races while the minutes run away
 for k in range(5):
-    S.add(tick(2900, .008), .45 + k, -15, .15, .2)
+    S.add(tick(2900, .008), .45 + k, -18, .15, .2)
 mm = 47 + np.round(27 * cubic_in(prog(ts, *P['roll'])))
 for i in np.nonzero(np.diff(mm))[0]:
     S.add(tick(2600 + (i % 3) * 180, .007), ts[i + 1], -17, .15, .15)
@@ -108,11 +109,11 @@ S.add(riser(P['roll'][1] - P['roll'][0] + .4, 180, 1100), P['roll'][0] - .4, -15
 
 # heartbeat, lub-dub, quickening with the thoughts
 for b in P['hb']:
-    g = min(1, (b - P['hb'][0]) / 1.2 + .25) * (1 - min(1, max(0, (b - 9.6) / 1.4)))
+    g = min(1, (b - P['hb'][0]) / 1.2 + .25) * (1 - min(1, max(0, (b - P['calm'][0] - 1.3) / 1.4)))
     if g <= .02:
         continue
-    S.add(thump(58, .16), b, -4 + 20 * np.log10(g), 0, .05)
-    S.add(thump(50, .13), b + .17, -9 + 20 * np.log10(g), 0, .05)
+    S.add(thump(58, .16), b, -6 + 20 * np.log10(g), 0, .05)
+    S.add(thump(50, .13), b + .17, -11 + 20 * np.log10(g), 0, .05)
 
 # each thought lands with a small, slightly wrong note
 notes = ['E5', 'F5', 'B4', 'C6', 'F#5', 'G5', 'C#6', 'D#5', 'A#5', 'F6', 'E6', 'B5']
@@ -124,13 +125,14 @@ S.add(whoosh(.85, 250, 1800, .6), P['paperIn'][0] - .1, -13, 0, .2)
 S.add(bell(N('D5'), 2.2), P['cap'][4][0] + .05, -15, 0, .6)
 pent = ['D5', 'E5', 'F#5', 'A5', 'B5']
 for i, w in enumerate(P['writes']):
-    S.add(ep(N(pent[i]), 1.4), w - .02, -15, -.3 + .15 * i, .45)
-    S.add(pencil(.5, 30 + i), w, -16, .2, .05)
-    S.add(pencil(.24, 50 + i), w + .44, -18, .25, .05)
+    S.add(ep(N(pent[i]), 1.4), w - .02, -16, -.3 + .15 * i, .45)
+    S.add(pencil(.42, 30 + i), w, -16, .2, .05)
+for i, k in enumerate(P['whens']):
+    S.add(pencil(.24, 50 + i), k, -18, .25, .05)
 for k, d in enumerate(P['dissolve']):
     S.add(whoosh(1.0, 3500, 900, .3), d, -27, -.6 + .2 * k, .5)
-S.add(bell(N('A5'), 2.4), P['cap'][6][0] + .05, -16, -.15, .7)
-S.add(bell(N('D6'), 2.4), P['cap'][6][0] + .12, -19, .15, .7)
+S.add(bell(N('A5'), 2.4), P['cap'][7][0] + .05, -17, -.15, .7)
+S.add(bell(N('D6'), 2.4), P['cap'][8][0] + .05, -19, .15, .7)
 S.add(whoosh(.8, 1800, 250, .3), P['paperOut'][0], -15, 0, .2)
 
 # ---------------------------------------------------------------- the book
@@ -140,8 +142,21 @@ S.add(wood(1400, .03), P['oldP'], -22, -.1, .2)
 S.add(marimba(N('A5'), .5), P['newP'], -12, .1, .4)
 S.add(marimba(N('D6'), .6), P['newP'] + .09, -14, .1, .4)
 S.add(tick(3000, .007), P['code'], -22, 0, .2)
-S.add(bell(N('A5'), 2.6), P['cta'], -14, 0, .6)
+S.add(bell(N('A5'), 2.6), P['cta'], -17, 0, .6)
 
-mk = [(0, -3), (2.2, -3), (DUR - 1.4, -3), (DUR, -14)]
-S.master(os.path.join(H, 'mix.wav'), music_keys=mk, lufs=-15.0)
+# the voice
+vo_wav = os.path.join(H, 'vo.wav')
+subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', os.path.join(H, 'vo.mp3'), '-ar', str(SR), vo_wav], check=True)
+S.voice(vo_wav, P['vo'], 12)
+S.bus *= db(-3); S.fx *= db(-3)
+
+# balance check over the spoken phrases: voice should sit well above the music
+mk = [(0, -13), (2.2, -13), (DUR - 1.4, -13), (DUR, -22)]
+rms = lambda x: 20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-12)
+spoken = np.zeros(S.n, bool)
+for a_, b_ in P['segs']:
+    spoken[int(a_ * SR):int(b_ * SR)] = True
+m_ = S.mus * S.gain_env(mk)
+print('in speech: voice %.1f · music %.1f · fx %.1f dB' % (rms(S.vo[spoken]), rms(m_[spoken]), rms(S.bus[spoken])))
+S.master(os.path.join(H, 'mix.wav'), music_keys=mk, lufs=-14.0, vo_duck_db=-6)
 print('mix ok')
