@@ -33,7 +33,7 @@
 .tg .tg-eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--tg-amber);box-shadow:0 0 10px 2px rgba(242,183,94,.6)}
 .tg .tg-h1{font:500 clamp(66px,15vw,132px)/.92 var(--tg-serif);letter-spacing:-.025em}
 .tg .tg-sub{margin-top:18px;max-width:24ch;font:500 clamp(26px,3.8vw,38px)/1.15 var(--tg-serif);color:#e6deef;text-wrap:balance}
-.tg .tg-hero .tg-lede{margin-top:22px}
+.tg.tg-hero .tg-lede{margin-top:22px}
 .tg .tg-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
 .tg .tg-hero__note{margin-top:18px}
 .tg .tg-stage{position:relative;display:grid;justify-items:center;height:clamp(420px,118vw,520px);-webkit-mask-image:linear-gradient(#000 70%,transparent 98%);mask-image:linear-gradient(#000 70%,transparent 98%)}
@@ -62,7 +62,7 @@
 .tg .tg-widget small{display:block;margin-top:8px;font-size:13px;color:#a99dbb}
 @media(min-width:900px){
 .tg .tg-hero__grid{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:center;gap:40px}
-.tg .tg-hero .tg-btn{padding:0 24px}
+.tg.tg-hero .tg-btn{padding:0 24px}
 .tg .tg-stage{height:640px}
 .tg .tg-hero__copy{padding-bottom:40px}
 }
