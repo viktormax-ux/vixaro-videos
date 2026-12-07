@@ -137,9 +137,9 @@ if os.path.exists(vo_mp3):
     S.voice(vo_wav, P['vo'], 12)
 else:
     print('no vo.mp3 yet: music and effects only')
-S.bus *= db(-3); S.fx *= db(-3)
+S.bus *= db(0); S.fx *= db(0)
 
-mk = [(0, -15), (DUR - 1.4, -15), (DUR, -24)]
+mk = [(0, -9), (DUR - 1.4, -9), (DUR, -20)]
 if os.path.exists(vo_mp3):
     rms = lambda x: 20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-12)
     spoken = np.zeros(S.n, bool)
