@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="bg"><head><meta charset="utf-8">
+<title>10 · Тиха глава · Експериментът с кафето</title>
+<link rel="stylesheet" href="../../lib/brand.css">
+<style>
+  /* a new look for the series: daylight, paper and coffee, flat graphics, bold type.
+     The night purple of „Тиха глава“ stays only where sleep is drawn. */
+  :root { --paper: #f4eadb; --ink: #2b1a12; --coffee: #6b3f26; --caramel: #e0a458; --sand: #f0c57f; --coral: #d9694a;
+          --night: #2b2254; --night2: #4a3f8c; --mont: 'Montserrat', sans-serif; --sans: 'Inter', sans-serif; }
+  body { width: 1080px; height: 1920px; position: relative; overflow: hidden; background: var(--paper); color: var(--ink); font-family: var(--mont); }
+  #bg { position: absolute; inset: 0; background: linear-gradient(180deg, #f7efe2 0%, #f2e6d3 60%, #eddcc4 100%); }
+  #sun { position: absolute; left: 430px; top: -300px; width: 1000px; height: 1000px; border-radius: 50%;
+         background: radial-gradient(circle, rgba(244,198,128,.62) 0%, rgba(244,198,128,.26) 42%, transparent 70%); }
+  #vig { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 62% at 50% 48%, transparent 55%, rgba(120,78,40,.16) 100%); }
+  #grain { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; opacity: .09; mix-blend-mode: multiply; image-rendering: pixelated; }
+  .sec { position: absolute; inset: 0; }
+  .g { position: absolute; overflow: visible; }
+
+  /* captions: bold, left-aligned, each line revealed through a mask, key words marked */
+  .cap { position: absolute; left: 84px; height: 86px; overflow: hidden; white-space: nowrap; }
+  .cap .in { display: inline-block; font: 800 64px/86px var(--mont); letter-spacing: -.01em; color: var(--ink); }
+  .hl { background-image: linear-gradient(var(--caramel), var(--caramel)); background-repeat: no-repeat; background-position: 0 82%;
+        background-size: 0% 40%; padding: 0 6px; margin: 0 -6px; }
+  #chip { position: absolute; left: 84px; top: 192px; padding: 14px 26px; border-radius: 40px; background: var(--ink); color: var(--paper);
+          font: 700 26px/1 var(--mont); letter-spacing: .13em; white-space: nowrap; }
+
+  /* section 1 */
+  #cupg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 540px 940px; }
+  #cup { left: 240px; top: 640px; width: 600px; height: 600px; filter: drop-shadow(0 34px 40px rgba(90,55,25,.24)); }
+  #steam { left: 240px; top: 420px; width: 600px; height: 280px; }
+  #steam path { fill: none; stroke: var(--ink); stroke-width: 12; stroke-linecap: round; }
+  #tag { position: absolute; left: 650px; top: 650px; padding: 12px 28px; border-radius: 40px; background: var(--caramel); color: var(--ink);
+         font: 800 60px/1 var(--mont); box-shadow: 0 14px 26px rgba(90,55,25,.22); transform-origin: 50% 50%; }
+  .bar { position: absolute; left: 84px; width: 912px; height: 130px; border-radius: 30px; background: #e6d8c2; }
+  .bar .fill { position: absolute; inset: 0; border-radius: 30px; background: linear-gradient(90deg, var(--night) 0%, #352b66 100%); transform-origin: 0 50%; overflow: hidden; }
+  .bar .st { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #f6ead3; opacity: .7; }
+  .bar .moon { position: absolute; left: 30px; top: 35px; width: 60px; height: 60px; }
+  .bar .lb { position: absolute; top: 150px; font: 700 34px/1 var(--mont); color: var(--ink); }
+  .bar .tt { position: absolute; top: -50px; left: 0; font: 700 26px/1 var(--mont); letter-spacing: .2em; color: rgba(43,26,18,.6); }
+  .bite { position: absolute; top: 0; height: 100%; background: #cfc5ea; transform-origin: 50% 50%; }
+
+  /* section 2: the chart */
+  #chart { left: 84px; top: 600px; width: 912px; height: 640px; }
+  #chart text { font-family: var(--mont); }
+
+  #ttl { position: absolute; left: 84px; top: 640px; }
+  #t1 { font: 800 210px/1 var(--mont); letter-spacing: -.03em; color: var(--ink); }
+  #t2 { margin-top: 18px; font: 700 70px/1.12 var(--mont); color: var(--coffee); }
+  /* section 3: the study */
+  .kc { position: absolute; padding: 18px 30px; border-radius: 44px; font: 800 44px/1 var(--mont); white-space: nowrap; transform-origin: 0 50%; }
+  #k1 { left: 84px; top: 600px; background: var(--ink); color: var(--paper); }
+  #k2 { left: 520px; top: 600px; border: 4px solid var(--ink); color: var(--ink); padding: 14px 26px; }
+  #k3 { left: 84px; top: 706px; background: var(--caramel); color: var(--ink); }
+  #cutc { position: absolute; right: 0; top: 0; width: 140px; height: 100%; border-radius: 0 30px 30px 0;
+          background: repeating-linear-gradient(45deg, var(--coral) 0 14px, #ec9a7d 14px 28px); transform-origin: 0 0; }
+  #cutL { position: absolute; right: 84px; top: 770px; font: 800 58px/1 var(--mont); color: var(--coral); white-space: nowrap; transform-origin: 100% 100%; }
+  #src { position: absolute; left: 84px; top: 1030px; font: 500 27px/1.3 var(--sans); color: rgba(43,26,18,.6); white-space: nowrap; }
+  #stamp { position: absolute; left: 540px; top: 1170px; padding: 20px 34px; border: 7px solid var(--coral); border-radius: 16px; color: var(--coral);
+           font: 800 50px/1 var(--mont); letter-spacing: .05em; white-space: nowrap; transform-origin: 50% 50%; }
+
+  /* section 4: the sum */
+  .fx { position: absolute; top: 600px; font: 800 108px/1 var(--mont); color: var(--ink); white-space: nowrap; font-feature-settings: 'tnum' 1; }
+  #fA { right: 470px; height: 120px; overflow: hidden; width: 520px; text-align: right; }
+  #fA span { position: absolute; right: 0; top: 0; }
+  #fM { left: 636px; } #fS { left: 726px; }
+  #f2 { position: absolute; left: 0; top: 750px; width: 1080px; text-align: center; font: 800 150px/1 var(--mont); white-space: nowrap; font-feature-settings: 'tnum' 1; }
+  #f2 .hl { background-size: 0% 46%; background-position: 0 80%; }
+  #day { top: 1010px; height: 110px; background: #e6d8c2; }
+  #day .zl { position: absolute; left: 0; top: 0; bottom: 0; width: 62.5%; border-radius: 30px 0 0 30px; background: var(--sand); transform-origin: 0 50%; }
+  #day .zr { position: absolute; right: 0; top: 0; bottom: 0; width: 37.5%; border-radius: 0 30px 30px 0;
+             background: repeating-linear-gradient(-45deg, rgba(43,26,18,.17) 0 12px, rgba(43,26,18,.05) 12px 24px); }
+  #day .zr b { position: absolute; left: 0; right: 0; top: 37px; text-align: center; font: 800 34px/1 var(--mont); color: var(--ink); }
+  #day .mc { position: absolute; top: 25px; width: 60px; height: 60px; }
+  #cut17 { position: absolute; left: 651px; top: 985px; width: 6px; height: 160px; border-radius: 3px; background: var(--ink); transform-origin: 50% 0; }
+  .dl { position: absolute; top: 1140px; font: 700 34px/1 var(--mont); color: var(--ink); white-space: nowrap; }
+  .ic { position: absolute; top: 1210px; width: 220px; text-align: center; transform-origin: 50% 80%; }
+  .ic svg { width: 160px; height: 160px; }
+  .ic div { margin-top: 6px; font: 800 36px/1 var(--mont); color: var(--ink); }
+
+  /* end card, in the new look */
+  #end { position: absolute; inset: 0; visibility: hidden; }
+  #cover { position: absolute; left: 320px; top: 250px; width: 440px; height: 624px; border-radius: 8px; background: url(korica.jpg) center/cover;
+           box-shadow: 0 50px 90px rgba(70,40,15,.38), 0 0 0 1px rgba(0,0,0,.06); transform-origin: 50% 50%; }
+  #stk { position: absolute; left: 690px; top: 196px; width: 180px; height: 180px; border-radius: 50%; background: var(--caramel); color: var(--ink);
+         display: flex; align-items: center; justify-content: center; font: 800 54px/1 var(--mont); box-shadow: 0 16px 30px rgba(90,55,25,.25); }
+  .line { position: absolute; left: 0; width: 1080px; text-align: center; white-space: nowrap; }
+  #cta { top: 950px; }
+  #cta .bt { display: inline-block; padding: 30px 54px; border-radius: 60px; background: var(--ink); color: var(--paper); font: 700 44px/1 var(--mont);
+             box-shadow: 0 20px 44px rgba(60,35,15,.28); transform-origin: 50% 50%; }
+  #cta2 { top: 1078px; font: 600 36px/1 var(--mont); color: rgba(43,26,18,.62); }
+  #prices { position: absolute; left: 0; top: 1160px; width: 1080px; display: flex; justify-content: center; align-items: center; gap: 40px; }
+  #old { position: relative; font: 600 52px/1 var(--mont); color: rgba(43,26,18,.5); }
+  #old i { position: absolute; left: -6px; right: -6px; top: 50%; height: 5px; margin-top: -2px; background: var(--coral); transform-origin: 0 50%; border-radius: 3px; }
+  #new { font: 800 104px/1 var(--mont); color: var(--ink); transform-origin: 50% 60%; }
+  #code { top: 1306px; font: 500 38px/1 var(--sans); color: var(--ink); }
+  #code b { display: inline-block; border: 3px dashed var(--ink); padding: 8px 18px; border-radius: 12px; font: 800 38px/1 var(--mont); letter-spacing: .06em; margin: 0 8px; }
+  #disc { top: 1400px; font: 400 27px/1 var(--sans); color: rgba(43,26,18,.55); }
+</style></head>
+<body>
+<div id="bg"></div><div id="sun"></div>
+
+<!-- 1 · the cup, the night -->
+<div class="sec" id="s1">
+  <div id="cupg">
+    <svg class="g" id="steam" viewBox="0 0 600 280">
+      <path d="M250 270 C220 220 280 190 250 140 S260 70 240 30"/>
+      <path d="M300 280 C270 230 330 200 300 150 S310 80 290 40"/>
+      <path d="M350 270 C320 220 380 190 350 140 S360 70 340 30"/>
+    </svg>
+    <svg class="g" id="cup" viewBox="0 0 600 600">
+      <defs><radialGradient id="crema" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#d9a066"/><stop offset=".55" stop-color="#a5643a"/>
+        <stop offset=".86" stop-color="#6b3f26"/><stop offset="1" stop-color="#4a2a1a"/></radialGradient></defs>
+      <circle cx="300" cy="300" r="250" fill="#fffaf1"/>
+      <circle cx="300" cy="300" r="206" fill="none" stroke="#efe2cd" stroke-width="6"/>
+      <rect x="428" y="268" width="134" height="64" rx="32" fill="#ffffff"/>
+      <circle cx="300" cy="300" r="168" fill="#ffffff"/>
+      <circle cx="300" cy="300" r="166" fill="none" stroke="#ecdcc3" stroke-width="5"/>
+      <circle cx="300" cy="300" r="142" fill="url(#crema)"/>
+      <path id="heart" d="M300 362 C230 312 222 262 258 248 C280 240 296 254 300 272 C304 254 320 240 342 248 C378 262 370 312 300 362 Z" fill="#f6e6cf" opacity=".93"/>
+    </svg>
+    <div id="tag">19:00</div>
+  </div>
+  <div class="bar" id="bar1" style="top:1010px">
+    <div class="tt">СЪН</div>
+    <div class="fill" id="b1f"></div>
+    <div id="bites"></div>
+    <div class="lb" style="left:0">23:00</div><div class="lb" style="right:0">07:00</div>
+  </div>
+</div>
+
+<!-- 2 · it stays for hours -->
+<div class="sec" id="s2">
+  <div id="ttl"><div id="t1">Нощ 10</div><div id="t2">Експериментът<br>с кафето</div></div>
+  <svg class="g" id="chart" viewBox="0 0 912 640">
+    <defs>
+      <linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0a458" stop-opacity=".95"/><stop offset="1" stop-color="#e0a458" stop-opacity=".25"/></linearGradient>
+      <clipPath id="rev"><rect id="revR" x="0" y="0" width="0" height="640"/></clipPath>
+    </defs>
+    <g clip-path="url(#rev)">
+      <path id="area" fill="url(#ar)"/>
+      <path id="curve" fill="none" stroke="#6b3f26" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+    <line x1="40" y1="540" x2="890" y2="540" stroke="#2b1a12" stroke-width="5" stroke-linecap="round"/>
+    <g id="ticks" font-weight="700" font-size="30" fill="#2b1a12" text-anchor="middle"></g>
+    <g id="bed">
+      <line x1="460" y1="150" x2="460" y2="540" stroke="#2b1a12" stroke-width="5" stroke-dasharray="14 12"/>
+      <path d="M470 70 A36 36 0 1 0 494 128 A29 29 0 1 1 470 70 Z" fill="#2b2254"/>
+      <text x="512" y="118" font-weight="800" font-size="40" fill="#2b1a12">лягаш</text>
+    </g>
+    <g id="here">
+      <circle id="hdot" cx="460" cy="300" r="15" fill="#6b3f26" stroke="#f4eadb" stroke-width="6"/>
+      <rect id="hbg" x="486" y="0" width="0" height="22" fill="#e0a458"/>
+      <text id="htx" x="492" y="0" font-weight="800" font-size="40" fill="#2b1a12">още е тук</text>
+    </g>
+  </svg>
+</div>
+
+<!-- 3 · the study -->
+<div class="sec" id="s3">
+  <div class="kc" id="k1">400 мг кофеин</div>
+  <div class="kc" id="k2">≈ няколко кафета</div>
+  <div class="kc" id="k3">6 ч преди лягане</div>
+  <div id="cutL">над 1 час</div>
+  <div class="bar" id="bar3" style="top:860px">
+    <div class="tt">СЪН</div>
+    <div class="fill" id="b3f"></div>
+    <div id="cutc"></div>
+  </div>
+  <div id="src">Drake и колеги, 2013 · 12 души · сънят е измерен с уред</div>
+  <div id="stamp">НЕ УСЕТИХА РАЗЛИКА</div>
+</div>
+
+<!-- 4 · the sum -->
+<div class="sec" id="s4">
+  <div class="fx" id="fA"><span id="fA1">ЛЯГАНЕ</span><span id="fA2">23:00</span></div>
+  <div class="fx" id="fM">−</div>
+  <div class="fx" id="fS">6 ч</div>
+  <div id="f2"><span id="fEq">=</span> <span class="hl" id="f17">17:00</span></div>
+  <div class="bar" id="day">
+    <div class="zl"></div>
+    <div class="zr"><b>без кофеин</b></div>
+  </div>
+  <div id="cut17"></div>
+  <div class="dl" style="left:84px">07:00</div><div class="dl" id="dl17" style="left:612px">17:00</div><div class="dl" style="right:84px">23:00</div>
+  <div class="ic" id="i0" style="left:140px">
+    <svg viewBox="0 0 160 160"><ellipse cx="74" cy="146" rx="62" ry="8" fill="rgba(43,26,18,.14)"/>
+      <path d="M124 70 C156 70 156 118 124 118" fill="none" stroke="#2b1a12" stroke-width="7"/>
+      <path d="M22 54 H126 V98 C126 128 104 142 74 142 C44 142 22 128 22 98 Z" fill="#fffaf1" stroke="#2b1a12" stroke-width="7" stroke-linejoin="round"/>
+      <rect x="29" y="60" width="90" height="12" fill="#b5652b"/>
+      <path d="M92 58 L104 26" stroke="#2b1a12" stroke-width="4"/><rect x="98" y="8" width="26" height="22" rx="3" fill="#e0a458" stroke="#2b1a12" stroke-width="4"/></svg>
+    <div>чай</div></div>
+  <div class="ic" id="i1" style="left:430px">
+    <svg viewBox="0 0 160 160"><ellipse cx="80" cy="148" rx="46" ry="7" fill="rgba(43,26,18,.14)"/>
+      <rect x="44" y="18" width="72" height="126" rx="16" fill="#c84b3c"/><rect x="50" y="12" width="60" height="12" rx="5" fill="#9c3528"/>
+      <path d="M44 86 C66 66 96 104 116 80" fill="none" stroke="#fff" stroke-width="8"/></svg>
+    <div>кола</div></div>
+  <div class="ic" id="i2" style="left:720px">
+    <svg viewBox="0 0 160 160"><ellipse cx="80" cy="150" rx="40" ry="7" fill="rgba(43,26,18,.14)"/>
+      <rect x="48" y="8" width="64" height="138" rx="16" fill="#2b2254"/><rect x="54" y="3" width="52" height="11" rx="5" fill="#1b1540"/>
+      <path d="M88 32 L64 82 H80 L70 124 L100 70 H84 L96 32 Z" fill="#e0a458"/></svg>
+    <div>енергийни</div></div>
+</div>
+
+<div id="chip">НОЩ 10 · ЕКСПЕРИМЕНТЪТ С КАФЕТО</div>
+<div id="caps">
+  <div class="cap"><span class="in">Кафе в <span class="hl">19:00</span>.</span></div>
+  <div class="cap"><span class="in">Заспиваш нормално.</span></div>
+  <div class="cap"><span class="in">Но спиш <span class="hl">по-зле</span>,</span></div>
+  <div class="cap"><span class="in">без да усетиш.</span></div>
+  <div class="cap"><span class="in">Кофеинът остава</span></div>
+  <div class="cap"><span class="in">в тялото <span class="hl">с часове</span>.</span></div>
+  <div class="cap"><span class="in">Голяма доза кофеин</span></div>
+  <div class="cap"><span class="in"><span class="hl">6 ч</span> преди лягане</span></div>
+  <div class="cap"><span class="in">отне <span class="hl">над час</span> сън.</span></div>
+  <div class="cap"><span class="in">А хората дори</span></div>
+  <div class="cap"><span class="in"><span class="hl">не забелязаха</span>.</span></div>
+  <div class="cap"><span class="in">Затова сметни:</span></div>
+  <div class="cap"><span class="in">Лягаш в 23:00?</span></div>
+  <div class="cap"><span class="in">Последно кафе: <span class="hl">17:00</span>.</span></div>
+  <div class="cap"><span class="in">Брой и чая, колата</span></div>
+  <div class="cap"><span class="in">и енергийните напитки.</span></div>
+</div>
+
+<div id="end">
+  <div id="cover"></div>
+  <div id="stk">−20%</div>
+  <div class="line" id="cta"><span class="bt">Първите 3 вечери: безплатно</span></div>
+  <div class="line" id="cta2">линк в профила</div>
+  <div id="prices"><div id="old">7,90 €<i></i></div><div id="new"><span class="hl" id="newhl">6,32 €</span></div></div>
+  <div class="line" id="code">−20% с код<b>TIHA20</b>до 20 декември</div>
+  <div class="line" id="disc">Не е лечение и не замества лекар.</div>
+</div>
+<div id="vig"></div>
+<canvas id="grain" width="540" height="960"></canvas>
+<script src="timeline.js"></script>
+<script src="../../lib/engine.js"></script>
+<script>
+const { prog, clamp, lerp, ease, sp, kick, tf, $ } = E;
+const P = TL;
+const caps = [...document.querySelectorAll('.cap')], capIn = caps.map(c => c.querySelector('.in'));
+const SLOTY = [300, 386, 472];
+caps.forEach((c, i) => { c.style.top = SLOTY[P.cap[i][2]] + 'px'; });
+
+// sleep bar 1: a few stars, the moon, the bites
+const moonSVG = '<svg class="moon" viewBox="0 0 60 60"><path d="M34 6 A24 24 0 1 0 54 40 A19 19 0 1 1 34 6 Z" fill="#f6ead3"/></svg>';
+['#b1f', '#b3f'].forEach((id, k) => {
+  const f = $(id), R = E.rng(7 + k);
+  f.insertAdjacentHTML('beforeend', moonSVG);
+  for (let i = 0; i < 14; i++) { const s = document.createElement('div'); s.className = 'st'; s.style.left = (120 + R() * 760).toFixed(0) + 'px'; s.style.top = (18 + R() * 90).toFixed(0) + 'px'; f.appendChild(s); }
+});
+const BITES = [[110, 54], [290, 36], [452, 84], [620, 46], [770, 64]];
+const bites = BITES.map(([x, w]) => { const d = document.createElement('div'); d.className = 'bite'; d.style.left = x + 'px'; d.style.width = w + 'px'; $('#bites').appendChild(d); return d; });
+// the day bar's coffee cups (top view)
+[[.03], [.2], [.45]].forEach(([f]) => $('#day').insertAdjacentHTML('beforeend',
+  `<svg class="mc" style="left:${(912 * f + 20).toFixed(0)}px" viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" fill="#fffaf1"/><circle cx="30" cy="30" r="17" fill="#6b3f26"/></svg>`));
+const cups = [...document.querySelectorAll('#day .mc')];
+
+// caffeine in the body after a coffee at 19:00 — a shape, not data: quick rise, slow fall
+const X = h => 70 + h / 8 * 780, cf = h => (1 - Math.exp(-h / .3)) * Math.pow(2, -h / 5);
+let cmax = 0; for (let h = 0; h <= 8; h += .01) cmax = Math.max(cmax, cf(h));
+const Y = h => 520 - cf(h) / cmax * 370;
+let d = `M${X(0)} ${Y(0)}`; for (let h = .05; h <= 8.001; h += .05) d += ` L${X(h).toFixed(1)} ${Y(h).toFixed(1)}`;
+$('#curve').setAttribute('d', d);
+$('#area').setAttribute('d', d + ` L${X(8)} 540 L${X(0)} 540 Z`);
+['19:00', '21:00', '23:00', '01:00', '03:00'].forEach((s, i) => $('#ticks').insertAdjacentHTML('beforeend', `<text x="${X(i * 2)}" y="592">${s}</text>`));
+$('#hdot').setAttribute('cy', Y(4).toFixed(1));
+$('#htx').setAttribute('y', (Y(4) - 30).toFixed(1));
+$('#hbg').setAttribute('y', (Y(4) - 46).toFixed(1));
+
+window.COMP = {
+  dur: P.dur,
+  init() {
+    const c = $('#grain').getContext('2d'), im = c.createImageData(540, 960), r = E.rng(5);
+    for (let i = 0; i < im.data.length; i += 4) { const v = 150 + r() * 105; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; }
+    c.putImageData(im, 0, 0);
+  },
+  draw(t) { scene(t); }
+};
+const swipes = [P.s1Out, P.s2In, P.s2Out, P.s3In, P.s3Out, P.s4In, P.s4Out, P.coverIn];
+window.__blur = t => t < P.cupIn[1] + .1 || (t > P.cupSmall[0] && t < P.cupSmall[1]) || swipes.some(([a, b]) => t > a - .05 && t < b + .1) || (t > P.cut[0] && t < P.cut[1] + .2);
+
+function caption(i, t) {
+  const [a, b] = P.cap[i];
+  const pin = ease.cubicOut(prog(t, a, a + .45)), pout = ease.cubicIn(prog(t, b - .3, b));
+  tf(capIn[i], { y: 90 * (1 - pin) - 90 * pout });
+  caps[i].style.visibility = t < a || t > b ? 'hidden' : 'visible';
+  capIn[i].querySelectorAll('.hl').forEach(h => { h.style.backgroundSize = `${(100 * ease.cubicInOut(prog(t, a + .3, a + .75))).toFixed(1)}% 40%`; });
+}
+// slide a section in from the right and out to the left
+function swipe(el, t, inn, out) {
+  const x = (inn ? 1080 * (1 - ease.cubicOut(prog(t, inn[0], inn[1]))) : 0) - 1080 * ease.cubicIn(prog(t, out[0], out[1]));
+  el.style.visibility = (inn && t < inn[0]) || t > out[1] ? 'hidden' : 'visible';
+  tf(el, { x });
+}
+const pop = (t, t0, f = 2.2, z = .55) => t < t0 ? 0 : E.spring(t - t0, f, z);
+
+function scene(t) {
+  tf($('#sun'), { y: 260 * t / P.dur, s: 1 + .04 * Math.sin(t / 2.3) });
+  for (let i = 0; i < caps.length; i++) caption(i, t);
+  // the night's chip
+  const ch = ease.cubicOut(prog(t, P.chip, P.chip + .5)), cho = ease.cubicIn(prog(t, P.s4Out[0], P.s4Out[1]));
+  $('#chip').style.clipPath = `inset(0 ${(100 * (1 - ch)).toFixed(1)}% 0 0 round 40px)`;
+  tf($('#chip'), { x: -1080 * cho, o: ch > 0 ? 1 : 0 });
+
+  // ---- 1: the cup lands, steams; then it gets small and the night's sleep is drawn
+  swipe($('#s1'), t, null, P.s1Out);
+  const ci = E.spring(t + .12, 1.5, .62), cs = ease.cubicInOut(prog(t, P.cupSmall[0], P.cupSmall[1]));
+  $('#cupg').style.transformOrigin = '540px 940px';
+  tf($('#cupg'), { x: -300 * cs, y: 380 * (1 - ci) - 230 * cs, s: 1 - .55 * cs, r: -10 * (1 - ci) });
+  $('#steam').querySelectorAll('path').forEach((p, i) => {
+    const ph = (t * .55 + i * .33) % 1;
+    p.setAttribute('transform', `translate(${(Math.sin(t * 1.3 + i * 2) * 8).toFixed(1)} ${(-60 * ph).toFixed(1)})`);
+    p.style.opacity = (.2 * Math.sin(Math.PI * ph) * clamp((t - .4) / .6)).toFixed(3);
+  });
+  const tg = pop(t, P.tag, 2.6, .5);
+  tf($('#tag'), { s: tg, r: 6 + 8 * (1 - tg), o: clamp((t - P.tag) / .1) * (1 - prog(t, P.cupSmall[0], P.cupSmall[0] + .35)) });
+  $('#bar1').style.visibility = t < P.barIn[0] ? 'hidden' : 'visible';
+  tf($('#bar1'), { y: 40 * (1 - ease.cubicOut(prog(t, P.barIn[0], P.barIn[0] + .5))), o: clamp((t - P.barIn[0]) / .25) });
+  tf($('#b1f'), { sx: ease.cubicInOut(prog(t, P.barIn[0] + .15, P.barIn[1])), sy: 1 });
+  bites.forEach((b, i) => tf(b, { sx: 1, sy: pop(t, P.bites[i], 3, .5) }));
+
+  // ---- 2: the chart draws itself; at bedtime it is still there
+  swipe($('#s2'), t, P.s2In, P.s2Out);
+  const tq = ease.cubicIn(prog(t, P.draw[0] - .45, P.draw[0] + .1));
+  tf($('#t1'), { y: 60 * (1 - ease.cubicOut(prog(t, P.s2In[0] + .2, P.s2In[1] + .3))) - 80 * tq, o: clamp((t - P.s2In[0] - .2) / .3) * (1 - tq) });
+  tf($('#t2'), { y: 60 * (1 - ease.cubicOut(prog(t, P.s2In[0] + .4, P.s2In[1] + .5))) - 80 * tq, o: clamp((t - P.s2In[0] - .4) / .3) * (1 - tq) });
+  $('#chart').style.opacity = clamp((t - P.draw[0] + .2) / .3);
+  const dr = ease.sineInOut(prog(t, P.draw[0], P.draw[1]));
+  $('#revR').setAttribute('width', (912 * dr).toFixed(1));
+  const bedT = lerp(P.draw[0], P.draw[1], .43);
+  $('#bed').style.opacity = ease.cubicOut(prog(t, bedT, bedT + .4));
+  $('#bed').setAttribute('transform', `translate(0 ${(-30 * (1 - ease.cubicOut(prog(t, bedT, bedT + .5)))).toFixed(1)})`);
+  const hp = pop(t, bedT + .25, 2.4, .55);
+  $('#hdot').setAttribute('r', (15 * hp).toFixed(2));
+  $('#htx').style.opacity = clamp((t - bedT - .35) / .25);
+  $('#hbg').setAttribute('width', (230 * ease.cubicInOut(prog(t, bedT + .45, bedT + .9))).toFixed(1));
+
+  // ---- 3: the study — the dose, six hours, more than an hour of sleep gone, and no one noticed
+  swipe($('#s3'), t, P.s3In, P.s3Out);
+  [[ '#k1', P.dose], ['#k2', P.few], ['#k3', P.six]].forEach(([id, t0]) => tf($(id), { s: pop(t, t0, 2.6, .55), o: clamp((t - t0) / .12) }));
+  tf($('#b3f'), { sx: ease.cubicInOut(prog(t, P.bar3, P.bar3 + .7)) * (1 - (140 / 912) * ease.cubicInOut(prog(t, P.cut[0] + .25, P.cut[0] + .75))), sy: 1 });
+  const cu = ease.cubicIn(prog(t, P.cut[0] + .25, P.cut[1]));
+  tf($('#cutc'), { y: 150 * cu, r: 14 * cu, o: clamp((t - P.cut[0]) / .15) * (1 - .7 * cu) });
+  tf($('#cutL'), { s: pop(t, P.cutLbl, 2.6, .5), o: clamp((t - P.cutLbl) / .1) });
+  tf($('#src'), { o: .9 * ease.sineInOut(prog(t, P.bar3 + .4, P.bar3 + 1.2)) });
+  const stp = ease.cubicOut(prog(t, P.stamp, P.stamp + .22));
+  $('#stamp').style.marginLeft = -$('#stamp').offsetWidth / 2 + 'px';
+  tf($('#stamp'), { s: 1.7 - .7 * stp, r: -7 + 6 * kick(t, P.stamp + .22, 4, 9), o: stp });
+
+  // ---- 4: the sum, the day, what else counts
+  swipe($('#s4'), t, P.s4In, P.s4Out);
+  const a1 = ease.cubicOut(prog(t, P.fBed, P.fBed + .45)), a2 = ease.cubicInOut(prog(t, P.fTime, P.fTime + .5));
+  tf($('#fA1'), { y: 120 * (1 - a1) - 120 * a2 });
+  tf($('#fA2'), { y: 120 * (1 - a2) });
+  tf($('#fM'), { s: pop(t, P.fMinus, 2.6, .55), o: clamp((t - P.fMinus) / .1) });
+  tf($('#fS'), { s: pop(t, P.fSix, 2.6, .55), o: clamp((t - P.fSix) / .1) });
+  tf($('#fEq'), { o: clamp((t - P.fEq) / .2) });
+  const f7 = pop(t, P.f17, 2.2, .55);
+  tf($('#f17'), { s: f7, o: clamp((t - P.f17) / .1) });
+  $('#f17').style.display = 'inline-block';
+  $('#f17').style.backgroundSize = `${(100 * ease.cubicInOut(prog(t, P.f17 + .3, P.f17 + .8))).toFixed(1)}% 46%`;
+  const dy = ease.cubicInOut(prog(t, P.day[0], P.day[1]));
+  $('#day').style.visibility = t < P.day[0] ? 'hidden' : 'visible';
+  tf($('#day'), { o: clamp((t - P.day[0]) / .25), y: 30 * (1 - ease.cubicOut(prog(t, P.day[0], P.day[0] + .5))) });
+  tf($('#day .zl'), { sx: dy, sy: 1 });
+  cups.forEach((c, i) => tf(c, { s: pop(t, P.day[0] + .3 + .18 * i, 2.8, .5) }));
+  $('#day .zr').style.opacity = ease.sineInOut(prog(t, P.f17 + .1, P.f17 + .6));
+  tf($('#cut17'), { sx: 1, sy: ease.cubicOut(prog(t, P.f17, P.f17 + .4)), o: t >= P.f17 ? 1 : 0 });
+  document.querySelectorAll('.dl').forEach((el, i) => tf(el, { o: i === 1 ? clamp((t - P.f17 - .2) / .3) : clamp((t - P.day[0] - .2) / .3) }));
+  ['#i0', '#i1', '#i2'].forEach((id, i) => tf($(id), { s: pop(t, P.icons[i], 2.4, .5), r: -10 * (1 - pop(t, P.icons[i], 2.4, .5)), o: clamp((t - P.icons[i]) / .1) }));
+
+  // ---- the book
+  const ei = P.coverIn;
+  $('#end').style.visibility = t >= ei[0] ? 'visible' : 'hidden';
+  tf($('#end'), { x: 1080 * (1 - ease.cubicOut(prog(t, ei[0], ei[1]))) });
+  tf($('#cover'), { r: -3 + E.float(t * .7, .5, 5), y: E.float(t, 5, 2) });
+  const sk = pop(t, ei[1] + .1, 2.4, .5);
+  tf($('#stk'), { s: sk, r: 12 - 20 * (1 - sk), o: clamp((t - ei[1] - .1) / .1) });
+  const up = (t0, dd = 40) => { const p = ease.cubicOut(prog(t, t0, t0 + .5)); return { y: (1 - p) * dd, o: p }; };
+  const bs = t < P.cta ? 0 : sp(t, P.cta, .85, 1, 1.6, .7);
+  tf($('#cta'), { o: clamp((t - P.cta) / .2) });
+  tf($('#cta .bt'), { s: bs * (1 + .012 * Math.sin(Math.max(0, t - P.cta - 1) * 2.4)) });
+  tf($('#cta2'), up(P.cta2, 24));
+  tf($('#old'), up(P.oldP, 24));
+  $('#old i').style.transform = `scaleX(${ease.cubicInOut(prog(t, P.strike, P.strike + .3))})`;
+  tf($('#new'), { s: t < P.newP ? 0 : sp(t, P.newP, .6, 1, 1.8, .62), o: clamp((t - P.newP) / .15) });
+  $('#newhl').style.backgroundSize = `${(100 * ease.cubicInOut(prog(t, P.newP + .3, P.newP + .8))).toFixed(1)}% 34%`;
+  tf($('#code'), up(P.code));
+  tf($('#disc'), { o: ease.sineInOut(prog(t, P.disc, P.disc + .8)) * .9 });
+}
+</script>
+</body></html>
