@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<title>Мит или истина #2</title>
+<style>
+  :root {
+    --bg: #0c0c10; --ink: #f4f3ee; --dim: #8b8a93; --yellow: #ffd60a;
+    --red: #ff453a; --green: #30d158; --card: #18181e;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+  body { font-family: "Inter Display", "Inter", sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+  #stage { position: absolute; inset: 0; transform-origin: 540px 960px; }
+  #bg { position: absolute; inset: 0;
+    background: radial-gradient(ellipse 900px 1100px at 50% 45%, #17171d 0%, #0c0c10 70%); }
+  #grain { position: absolute; inset: 0; opacity: .07; mix-blend-mode: screen; }
+  .abs { position: absolute; }
+  .center { left: 0; width: 1080px; text-align: center; }
+  .scene { position: absolute; inset: 0; transform-origin: 540px 960px; }
+  .hl { color: var(--yellow); position: relative; white-space: nowrap; }
+  .mark { position: absolute; left: -4px; right: -4px; bottom: 2px; height: 14px; background: var(--yellow);
+    opacity: .28; transform-origin: left center; transform: scaleX(0); border-radius: 3px; }
+  .black { font-weight: 900; letter-spacing: -0.02em; }
+
+  /* persistent title */
+  #title { top: 300px; font-size: 80px; line-height: 1; transform-origin: 540px 40px; }
+  #title .no { display: inline-block; margin-left: 10px; padding: 6px 14px 10px; font-size: 46px; color: var(--bg);
+    background: var(--yellow); border-radius: 14px; transform: translateY(-34px) rotate(6deg); }
+
+  /* scene 1 */
+  #claim { top: 480px; left: 110px; width: 860px; font-size: 76px; line-height: 1.1; text-align: center; }
+  #claimX { position: absolute; left: 90px; top: 470px; width: 900px; height: 360px; overflow: visible; }
+  #timer { top: 900px; left: 240px; width: 600px; height: 12px; border-radius: 6px; background: #2a2a33; overflow: hidden; }
+  #timerFill { width: 100%; height: 100%; background: var(--yellow); transform-origin: left center; }
+  #digit { top: 960px; left: 465px; width: 150px; height: 150px; border-radius: 50%; border: 6px solid var(--yellow);
+    font-size: 92px; line-height: 136px; text-align: center; color: var(--yellow); }
+  .btn { top: 1160px; width: 390px; height: 150px; border-radius: 30px; font-size: 64px; line-height: 138px;
+    text-align: center; border: 6px solid; }
+  #bMyth { left: 135px; color: var(--red); border-color: var(--red); }
+  #bTruth { left: 555px; color: var(--green); border-color: var(--green); }
+  #bMythFill { position: absolute; inset: 0; background: var(--red); border-radius: 24px; opacity: 0; }
+  #bMyth span, #bTruth span { position: relative; }
+  #hint { top: 1360px; font-size: 44px; font-weight: 600; color: var(--dim); }
+  #stamp { top: 560px; left: 290px; width: 500px; height: 220px; border: 14px solid var(--red); border-radius: 26px;
+    color: var(--red); font-size: 170px; line-height: 188px; text-align: center; background: rgba(12,12,16,.88); }
+  #flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+
+  /* scene 3 */
+  #s3a { top: 430px; font-size: 80px; line-height: 1; }
+  #s3b { top: 520px; font-size: 150px; line-height: 1; color: var(--yellow); }
+  #crowd, #crowd2 { position: absolute; left: 0; top: 0; overflow: visible; }
+  #s3c { top: 1330px; font-size: 68px; line-height: 1; }
+  #s3d { top: 1410px; font-size: 130px; line-height: 1; color: var(--red); }
+
+  /* scene 4 and 5 */
+  .label { font-size: 72px; line-height: 1; }
+  .card { left: 110px; width: 860px; border-radius: 34px; background: var(--card); border: 6px solid; }
+  #s4label { top: 640px; color: var(--red); }
+  #s4card { top: 760px; height: 250px; border-color: var(--red); font-size: 92px; line-height: 238px; text-align: center; }
+  #s4strike { position: absolute; left: 105px; top: 122px; width: 640px; height: 12px; background: var(--red);
+    border-radius: 6px; transform-origin: left center; transform: scaleX(0); }
+  .badge { width: 120px; height: 120px; border-radius: 50%; font-size: 76px; line-height: 116px; text-align: center;
+    color: var(--bg); font-weight: 900; }
+  #s4badge { left: 880px; top: 700px; background: var(--red); }
+  #s5label { top: 380px; color: var(--green); }
+  #s5card { top: 480px; border-color: var(--green); padding: 46px 50px; font-size: 70px; line-height: 1.14; text-align: center; }
+  #s5badge { left: 880px; top: 420px; background: var(--green); }
+  #s5bubble { top: 1330px; font-size: 64px; color: var(--green); }
+
+  /* scene 6 */
+  #s6label { top: 400px; color: var(--yellow); }
+  #s6card { top: 510px; border-color: var(--yellow); padding: 50px 46px; font-size: 68px; line-height: 1.5; text-align: center; }
+  .blank { display: inline-block; padding: 0 18px; line-height: 1.1; border: 5px dashed var(--yellow); border-radius: 16px;
+    color: var(--dim); font-weight: 700; transform-origin: center; }
+  #s6save { top: 1060px; left: 110px; width: 860px; height: 200px; display: flex; align-items: center; gap: 40px; }
+  #s6save svg { flex: none; transform-origin: 60px 80px; }
+  #s6saveText { font-size: 62px; line-height: 1.1; }
+  #s6next { top: 1340px; left: 110px; width: 860px; padding: 26px 30px; border-radius: 26px; border: 4px solid #3a3a44;
+    background: #141419; font-size: 44px; line-height: 1.25; text-align: center; color: var(--ink); font-weight: 700; }
+  #s6next b { color: var(--yellow); font-weight: 900; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg"></div>
+  <canvas id="grain" width="540" height="960" style="width:1080px;height:1920px"></canvas>
+
+  <!-- 1 + 2: hook, countdown, reveal -->
+  <div class="scene" id="sc1">
+    <div class="abs black" id="claim">Колкото на <span class="hl"><i class="mark" id="m1"></i>повече хора</span> продаваш, толкова <span class="hl"><i class="mark" id="m2"></i>повече клиенти</span>.</div>
+    <svg id="claimX" viewBox="0 0 900 360">
+      <line id="x1" x1="20" y1="20" x2="880" y2="340" stroke="#ff453a" stroke-width="16" stroke-linecap="round"/>
+      <line id="x2" x1="880" y1="20" x2="20" y2="340" stroke="#ff453a" stroke-width="16" stroke-linecap="round"/>
+    </svg>
+    <div class="abs" id="timer"><div id="timerFill"></div></div>
+    <div class="abs black" id="digit">3</div>
+    <div class="abs btn black" id="bMyth"><div id="bMythFill"></div><span id="bMythTxt">МИТ</span></div>
+    <div class="abs btn black" id="bTruth"><span>ИСТИНА</span></div>
+    <div class="abs center" id="hint">Реши, преди да видиш отговора</div>
+    <div class="abs black" id="stamp">МИТ</div>
+  </div>
+
+  <!-- 3: everyone = no one -->
+  <div class="scene" id="sc3">
+    <div class="abs center black" id="s3a">Продаваш на</div>
+    <div class="abs center black" id="s3b">ВСИЧКИ</div>
+    <svg id="crowd" width="1080" height="1920"></svg>
+    <div class="abs center black" id="s3c">= не продаваш на</div>
+    <div class="abs center black" id="s3d">НИКОГО</div>
+  </div>
+
+  <!-- 4: don't say -->
+  <div class="scene" id="sc4">
+    <div class="abs center black label" id="s4label">Не казвай:</div>
+    <div class="abs card black" id="s4card">„Правя сайтове.“<div id="s4strike"></div></div>
+    <div class="abs badge" id="s4badge">✕</div>
+  </div>
+
+  <!-- 5: say -->
+  <div class="scene" id="sc5">
+    <div class="abs center black label" id="s5label">Кажи:</div>
+    <div class="abs card black" id="s5card">„Правя сайтове <span class="hl"><i class="mark" id="m3"></i>за зъболекари</span>, които искат <span class="hl"><i class="mark" id="m4"></i>повече пациенти</span>.“</div>
+    <div class="abs badge" id="s5badge">✓</div>
+    <svg id="crowd2" width="1080" height="1920"></svg>
+    <div class="abs center black" id="s5bubble">„Това е за мен!“</div>
+  </div>
+
+  <!-- 6: template + save -->
+  <div class="scene" id="sc6">
+    <div class="abs center black label" id="s6label">Твоето изречение:</div>
+    <div class="abs card black" id="s6card">Правя <span class="blank" id="b1">какво</span> за <span class="blank" id="b2">кого</span>, които искат <span class="blank" id="b3">резултат</span>.</div>
+    <div class="abs" id="s6save">
+      <svg width="120" height="160" viewBox="0 0 120 160" id="bookmark">
+        <path d="M14 10 h92 a8 8 0 0 1 8 8 v132 l-54 -36 l-54 36 v-132 a8 8 0 0 1 8 -8 z" fill="#ffd60a"/>
+      </svg>
+      <div class="black" id="s6saveText">Запази го и го<br>попълни днес</div>
+    </div>
+    <div class="abs" id="s6next">Следващ мит:<br><b>„Добрият продукт се продава сам“</b></div>
+  </div>
+
+  <div class="abs center black" id="title">МИТ ИЛИ ИСТИНА?<span class="no">#2</span></div>
+  <div id="flash"></div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const eo = x => 1 - Math.pow(1 - x, 3);                       // ease out cubic
+const ei = x => x * x * x;                                     // ease in cubic
+const eb = x => { const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); }; // ease out back
+const P = (t, a, d, e = eo) => e(clamp((t - a) / d));
+const lerp = (a, b, p) => a + (b - a) * p;
+const S = (el, o, tf) => { el.style.opacity = o; el.style.transform = tf || ""; };
+
+// static film grain, seeded so every render is identical
+(function grain() {
+  const c = $("grain"), g = c.getContext("2d"), img = g.createImageData(c.width, c.height);
+  let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < img.data.length; i += 4) { const v = rnd() * 255; img.data[i] = img.data[i+1] = img.data[i+2] = v; img.data[i+3] = 255; }
+  g.putImageData(img, 0, 0);
+})();
+
+// people icons
+const NS = "http://www.w3.org/2000/svg";
+function person(svg, x, y, k) {
+  const g = document.createElementNS(NS, "g");
+  g.innerHTML = '<circle cx="0" cy="-17" r="13"/><path d="M-22 24 a22 22 0 0 1 44 0 z"/>';
+  g.dataset.x = x; g.dataset.y = y; g.dataset.k = k;
+  svg.appendChild(g); return g;
+}
+const crowd = [];
+for (let r = 0; r < 5; r++) for (let c = 0; c < 7; c++) crowd.push(person($("crowd"), 540 + (c - 3) * 118, 790 + r * 108, 1.55));
+const crowd2 = [];
+for (let r = 0; r < 3; r++) for (let c = 0; c < 7; c++) crowd2.push(person($("crowd2"), 540 + (c - 3) * 112, 1030 + r * 100, 1.4));
+const lit = new Set([10, 11, 12, 17, 18, 19]);
+// deterministic shuffle for the dimming order
+const order = crowd.map((_, i) => i).sort((a, b) => ((a * 37) % 11) - ((b * 37) % 11));
+
+function setPerson(g, scale, color, op) {
+  g.setAttribute("transform", `translate(${g.dataset.x} ${g.dataset.y}) scale(${g.dataset.k * scale})`);
+  g.setAttribute("fill", color); g.setAttribute("opacity", op);
+}
+
+// scene windows (beat = 0.4 s)
+const T = { reveal: 3.2, s3: 4.0, s3b: 5.2, s4: 6.4, s5: 8.0, s6: 11.2, end: 15.2 };
+window.DURATION = T.end;
+
+window.seek = function (t) {
+  // camera: slow push plus shake on the reveal
+  const shake = t >= T.reveal && t < T.reveal + 0.35 ? (1 - (t - T.reveal) / 0.35) : 0;
+  const sx = Math.sin(t * 95) * 22 * shake, sy = Math.cos(t * 71) * 14 * shake;
+  $("stage").style.transform = `translate(${sx}px, ${sy}px) scale(${1 + 0.012 * Math.sin(t * 0.5)})`;
+  $("flash").style.opacity = t >= T.reveal ? 0.55 * (1 - P(t, T.reveal, 0.12, x => x)) : 0;
+
+  // title: big hook, then shrinks into a series pill
+  const tp = P(t, T.s3 - 0.05, 0.3);
+  $("title").style.transform = `translateY(${lerp(0, -95, tp)}px) scale(${lerp(1, 0.5, tp)})`;
+  $("title").style.opacity = t < T.s6 + 3.9 ? 1 : 1;
+
+  // ---- scene 1 + 2
+  const out1 = P(t, T.s3 - 0.1, 0.25, ei);
+  S($("sc1"), t < T.s3 + 0.2 ? 1 : 0, `translateX(${-1080 * out1}px) scale(${1 + 0.03 * clamp(t / 3.2)})`);
+  $("m1").style.transform = `scaleX(${P(t, 0.12, 0.35)})`;
+  $("m2").style.transform = `scaleX(${P(t, 0.45, 0.35)})`;
+  $("timerFill").style.transform = `scaleX(${1 - clamp((t - 0.4) / 2.8)})`;
+  $("timer").style.opacity = t < T.reveal ? 1 : 0;
+  const d = t < 0.8 ? null : t < 1.6 ? 3 : t < 2.4 ? 2 : t < T.reveal ? 1 : null;
+  if (d) { const st = [0.8, 1.6, 2.4][3 - d]; $("digit").textContent = d; S($("digit"), 1, `scale(${lerp(0.55, 1, P(t, st, 0.22, eb))})`); }
+  else S($("digit"), 0);
+  // buttons pulse in turn while the timer runs
+  const beat = Math.floor(t / 0.4) % 2;
+  const pulse = (on) => (t < T.reveal && on) ? 1 + 0.05 * (1 - ((t % 0.4) / 0.4)) : 1;
+  const rv = P(t, T.reveal, 0.3, eb);
+  S($("bMyth"), 1, `scale(${t < T.reveal ? pulse(beat === 0) : lerp(1, 1.12, rv)})`);
+  $("bMythFill").style.opacity = t < T.reveal ? 0 : P(t, T.reveal, 0.12);
+  $("bMythTxt").style.color = t < T.reveal ? "" : "#0c0c10";
+  S($("bTruth"), t < T.reveal ? 1 : lerp(1, 0.22, P(t, T.reveal, 0.2)), `scale(${t < T.reveal ? pulse(beat === 1) : lerp(1, 0.94, P(t, T.reveal, 0.2))})`);
+  $("hint").style.opacity = t < T.reveal ? 1 : 1 - P(t, T.reveal, 0.15);
+  const sp = P(t, T.reveal, 0.28, eb);
+  S($("stamp"), t < T.reveal ? 0 : P(t, T.reveal, 0.08), `rotate(-9deg) scale(${lerp(2.4, 1, sp)})`);
+  const xl = 960;
+  for (const [id, a] of [["x1", T.reveal + 0.05], ["x2", T.reveal + 0.15]]) {
+    const e = $(id); e.setAttribute("stroke-dasharray", xl); e.setAttribute("stroke-dashoffset", xl * (1 - P(t, a, 0.2)));
+  }
+  $("claim").style.opacity = t < T.reveal ? 1 : lerp(1, 0.45, P(t, T.reveal, 0.2));
+
+  // ---- scene 3
+  const in3 = P(t, T.s3 - 0.05, 0.28);
+  const out3 = P(t, T.s4 - 0.15, 0.22, ei);
+  S($("sc3"), t > T.s3 - 0.1 && t < T.s4 + 0.1 ? 1 - out3 : 0, `translateX(${1080 * (1 - in3)}px) scale(${1 + 0.35 * out3})`);
+  S($("s3a"), P(t, T.s3 + 0.05, 0.2), `translateY(${40 * (1 - P(t, T.s3 + 0.05, 0.25))}px)`);
+  S($("s3b"), P(t, T.s3 + 0.15, 0.2), `scale(${lerp(0.6, 1, P(t, T.s3 + 0.15, 0.3, eb))})`);
+  crowd.forEach((g, i) => {
+    const a = T.s3 + 0.2 + (i % 7) * 0.035 + Math.floor(i / 7) * 0.05;
+    const appear = P(t, a, 0.22, eb);
+    const rank = order.indexOf(i), dim = P(t, T.s3b + 0.1 + rank * 0.012, 0.18);
+    const col = dim > 0.5 ? "#55545c" : "#f4f3ee";
+    setPerson(g, appear * lerp(1, 0.86, dim), col, appear * lerp(1, 0.35, dim));
+  });
+  S($("s3c"), P(t, T.s3b, 0.18), `translateY(${30 * (1 - P(t, T.s3b, 0.22))}px)`);
+  S($("s3d"), P(t, T.s3b + 0.12, 0.18), `scale(${lerp(1.5, 1, P(t, T.s3b + 0.12, 0.28, eb))})`);
+
+  // ---- scene 4
+  const in4 = P(t, T.s4 - 0.05, 0.25), out4 = P(t, T.s5 - 0.12, 0.2, ei);
+  S($("sc4"), t > T.s4 - 0.1 && t < T.s5 + 0.1 ? in4 : 0, `scale(${lerp(0.7, 1, in4)}) translateX(${-1080 * out4}px)`);
+  S($("s4label"), P(t, T.s4, 0.18), `translateX(${-60 * (1 - P(t, T.s4, 0.25))}px)`);
+  S($("s4card"), P(t, T.s4 + 0.08, 0.15), `scale(${lerp(0.85, 1, P(t, T.s4 + 0.08, 0.3, eb))})`);
+  S($("s4badge"), P(t, T.s4 + 0.35, 0.1), `scale(${P(t, T.s4 + 0.35, 0.25, eb)}) rotate(${lerp(-90, 0, P(t, T.s4 + 0.35, 0.25))}deg)`);
+  $("s4strike").style.transform = `scaleX(${P(t, T.s4 + 0.4, 0.25)})`;
+
+  // ---- scene 5
+  const in5 = P(t, T.s5 - 0.08, 0.25), out5 = P(t, T.s6 - 0.12, 0.22, ei);
+  S($("sc5"), t > T.s5 - 0.1 && t < T.s6 + 0.12 ? 1 - out5 : 0, `translateX(${1080 * (1 - in5)}px) scale(${1 - 0.12 * out5})`);
+  S($("s5label"), P(t, T.s5, 0.18));
+  S($("s5card"), 1);
+  S($("s5badge"), P(t, T.s5 + 0.3, 0.1), `scale(${P(t, T.s5 + 0.3, 0.28, eb)})`);
+  $("m3").style.transform = `scaleX(${P(t, T.s5 + 0.7, 0.3)})`;
+  $("m4").style.transform = `scaleX(${P(t, T.s5 + 1.1, 0.3)})`;
+  crowd2.forEach((g, i) => {
+    const appear = P(t, T.s5 + 0.9 + (i % 7) * 0.03, 0.2, eb);
+    const on = lit.has(i) ? P(t, T.s5 + 1.6 + [...lit].indexOf(i) * 0.07, 0.25, eb) : 0;
+    setPerson(g, appear * (1 + 0.22 * on), on > 0.3 ? "#30d158" : "#55545c", appear * (on > 0.3 ? 1 : 0.4));
+  });
+  S($("s5bubble"), P(t, T.s5 + 2.0, 0.18), `scale(${lerp(0.7, 1, P(t, T.s5 + 2.0, 0.3, eb))})`);
+
+  // ---- scene 6
+  const in6 = P(t, T.s6 - 0.05, 0.3);
+  S($("sc6"), t > T.s6 - 0.1 ? in6 : 0, `scale(${lerp(1.15, 1, in6)})`);
+  S($("s6label"), P(t, T.s6, 0.18));
+  ["b1", "b2", "b3"].forEach((id, k) => {
+    const a = T.s6 + 0.5 + k * 0.4, p = P(t, a, 0.3, x => Math.sin(Math.PI * clamp(x)));
+    $(id).style.transform = `scale(${1 + 0.18 * p})`;
+    $(id).style.borderStyle = t > a ? "solid" : "dashed";
+    $(id).style.background = t > a + 0.15 ? "rgba(255,214,10,.12)" : "transparent";
+  });
+  S($("s6save"), P(t, T.s6 + 1.4, 0.2), `translateY(${50 * (1 - P(t, T.s6 + 1.4, 0.3))}px)`);
+  const bm = P(t, T.s6 + 1.45, 0.45, eb);
+  $("bookmark").style.transform = `translateY(${lerp(-80, 0, bm)}px) scale(${lerp(0.4, 1, bm)})`;
+  S($("s6next"), P(t, T.s6 + 2.4, 0.2), `translateY(${60 * (1 - P(t, T.s6 + 2.4, 0.3))}px)`);
+};
+window.seek(0);
+</script>
+</body>
+</html>
