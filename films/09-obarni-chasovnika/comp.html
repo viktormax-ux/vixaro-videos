@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="bg"><head><meta charset="utf-8">
+<title>09 · Тиха глава · Обърни часовника</title>
+<link rel="stylesheet" href="../../lib/brand.css">
+<style>
+  /* the same night as films 07 and 08: palette from the cover of „Тиха глава“ (Somvia) */
+  :root { --night: #181437; --cream: #f6ead3; --gold: #f0c878; --peach: #e8a27c; --muted: #a49cc4; --sans: 'Inter', sans-serif; }
+  body { width: 1080px; height: 1920px; position: relative; background: var(--night); color: var(--cream); font-family: var(--sans); }
+  #bg { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 48% at 50% 54%, #3b2e68 0%, #2b2254 34%, #1b163b 68%, #110e28 100%); }
+  #glow { position: absolute; left: 540px; top: 960px; width: 1500px; height: 1500px; margin: -750px 0 0 -750px; border-radius: 50%;
+          background: radial-gradient(circle, rgba(132,104,206,.34) 0%, rgba(96,74,170,.13) 38%, transparent 68%); }
+  /* cold light the clock throws on the room */
+  #cglow { position: absolute; left: 540px; top: 790px; width: 1700px; height: 1300px; margin: -650px 0 0 -850px; border-radius: 50%;
+           background: radial-gradient(ellipse, rgba(214,222,255,.30) 0%, rgba(150,160,240,.12) 34%, transparent 66%); }
+  #pglow { position: absolute; left: 540px; top: 1360px; width: 1400px; height: 1400px; margin: -700px 0 0 -700px; border-radius: 50%;
+           background: radial-gradient(circle, rgba(190,200,255,.30) 0%, rgba(140,150,240,.10) 36%, transparent 64%); opacity: 0; }
+  #stars { position: absolute; inset: 0; }
+  .star { position: absolute; border-radius: 50%; background: #fff4dc; }
+  #vig { position: absolute; inset: 0; background: radial-gradient(ellipse 72% 58% at 50% 52%, transparent 40%, rgba(6,4,18,.9) 100%); }
+  #grain { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; opacity: .06; mix-blend-mode: overlay; image-rendering: pixelated; }
+  #stage { position: absolute; inset: 0; transform-origin: 50% 50%; }
+
+  /* the bedside clock: a front with the time, a back with nothing on it */
+  #cwrap { position: absolute; left: 120px; top: 600px; width: 840px; height: 380px; perspective: 2200px; }
+  #cflip { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 50% 50%; }
+  .face { position: absolute; inset: 0; border-radius: 56px; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; }
+  #cfront { background: linear-gradient(180deg, #2a2256 0%, #1c1740 100%); border: 2px solid rgba(206,196,255,.22);
+            box-shadow: 0 40px 90px rgba(4,3,16,.55), inset 0 2px 0 rgba(255,255,255,.06); }
+  #clock { position: absolute; left: 0; top: 46px; width: 840px; text-align: center; font: 100 250px/1 var(--sans);
+           font-feature-settings: 'tnum' 1; letter-spacing: .02em; color: #eef0ff; white-space: nowrap;
+           text-shadow: 0 0 40px rgba(200,210,255,.55), 0 0 110px rgba(170,180,255,.35); }
+  #clock .col { display: inline-block; }
+  #alarm { position: absolute; left: 0; bottom: 34px; width: 840px; text-align: center; font: 600 26px/1 var(--sans); letter-spacing: .32em; color: #9d97c8; }
+  #alarm i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--peach); margin-right: 16px; vertical-align: 2px; }
+  #cback { transform: rotateY(180deg); background: linear-gradient(180deg, #1d183c 0%, #141030 100%); border: 2px solid rgba(206,196,255,.10);
+           box-shadow: 0 40px 90px rgba(4,3,16,.55); }
+  #cback .grille { position: absolute; left: 90px; top: 92px; right: 90px; bottom: 92px; border-radius: 26px;
+                   background-image: radial-gradient(circle, rgba(220,210,255,.13) 3.2px, transparent 4px); background-size: 28px 28px; background-position: 6px 6px; }
+  #cback .knob { position: absolute; left: 50%; top: 34px; width: 120px; height: 18px; margin-left: -60px; border-radius: 9px; background: rgba(220,210,255,.10); }
+
+  /* the phone: lock screen on one side, its back on the other */
+  #pwrap { position: absolute; left: 380px; top: 1040px; width: 320px; height: 650px; perspective: 1700px; }
+  #pflip { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 50% 50%; }
+  #pfront { border-radius: 52px; background: linear-gradient(165deg, #4a3f8c 0%, #2b2462 46%, #1a1642 100%); border: 6px solid #0c0a1e;
+            box-shadow: 0 0 0 2px rgba(255,255,255,.10), 0 0 140px rgba(170,170,255,.35); }
+  #pfront .notch { position: absolute; left: 50%; top: 16px; width: 92px; height: 26px; margin-left: -46px; border-radius: 13px; background: #0c0a1e; }
+  #ptime { position: absolute; left: 0; top: 96px; width: 308px; text-align: center; font: 200 96px/1 var(--sans); color: #f3f1ff; font-feature-settings: 'tnum' 1; }
+  #pday { position: absolute; left: 0; top: 66px; width: 308px; text-align: center; font: 500 22px/1 var(--sans); color: #c9c2ec; }
+  .note { position: absolute; left: 16px; width: 276px; border-radius: 22px; padding: 16px 18px; background: rgba(255,255,255,.13); }
+  .note b { display: block; font: 600 19px/1.2 var(--sans); color: #f3f1ff; }
+  .note span { display: block; margin-top: 5px; font: 400 18px/1.25 var(--sans); color: #d6d0f2; }
+  #pfront .bar { position: absolute; left: 50%; bottom: 14px; width: 110px; height: 5px; margin-left: -55px; border-radius: 3px; background: rgba(255,255,255,.55); }
+  #pback { transform: rotateX(180deg); border-radius: 52px; background: linear-gradient(165deg, #241e45 0%, #17132f 100%); border: 6px solid #0c0a1e;
+           box-shadow: 0 0 0 2px rgba(255,255,255,.06); }
+  #pback .cam { position: absolute; left: 26px; top: 26px; width: 118px; height: 118px; border-radius: 34px; background: rgba(255,255,255,.06); }
+  #pback .cam i { position: absolute; width: 40px; height: 40px; border-radius: 50%; background: #0e0c20; box-shadow: 0 0 0 4px rgba(255,255,255,.07); }
+
+  #caps { position: absolute; left: 0; top: 268px; width: 1080px; height: 200px; }
+  .cap { position: absolute; left: 0; top: 0; width: 1080px; text-align: center; font: 400 68px/1 var(--serif); color: var(--cream); white-space: nowrap; opacity: 0; }
+  .cap.g { color: var(--gold); }
+  .cap.it { font-style: italic; }
+  .cap.sm { font-size: 56px; }
+  .cap.big { font-size: 104px; font-weight: 600; }
+  .cap.lab { font: 600 30px/1 var(--sans); letter-spacing: .3em; color: var(--gold); }
+
+  .pill { position: absolute; left: 0; top: 0; width: 780px; height: 104px; border-radius: 52px; display: flex; align-items: center; gap: 26px;
+          padding: 0 40px 0 38px; overflow: hidden; transform-origin: 0 50%;
+          background: linear-gradient(180deg, rgba(78,65,130,.97), rgba(60,49,106,.97)); border: 2px solid rgba(196,182,244,.24);
+          box-shadow: 0 22px 46px rgba(6,4,22,.42), 0 3px 8px rgba(6,4,22,.25); }
+  .pill .dot { width: 24px; height: 24px; border-radius: 50%; background: var(--peach); flex: none; }
+  .pill .tx { font: 600 42px/1 var(--sans); color: #f4eeff; white-space: nowrap; font-feature-settings: 'tnum' 1; }
+  .pill .mt { margin-left: auto; font: 600 34px/1 var(--sans); color: var(--gold); white-space: nowrap; font-feature-settings: 'tnum' 1; }
+  .pill .sh { position: absolute; inset: 0; background: #0d0a22; opacity: 0; }
+
+  /* closed eye, drawn like the pictures in film 08 */
+  #eye { position: absolute; left: 330px; top: 520px; width: 420px; height: 420px; overflow: visible; }
+  #eye .ln { fill: none; stroke: var(--cream); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+  /* the sums that turn into stars */
+  .ghost { position: absolute; left: 0; top: 0; font: 300 58px/1 var(--sans); color: #d9d3f6; white-space: nowrap; font-feature-settings: 'tnum' 1; opacity: 0; }
+  .gstar { position: absolute; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: #fff6df;
+           box-shadow: 0 0 14px 4px rgba(255,236,190,.55); opacity: 0; }
+
+  #end { position: absolute; inset: 0; visibility: hidden; }
+  #cover { position: absolute; left: 310px; top: 230px; width: 460px; height: 652px; border-radius: 8px; background: url(korica.jpg) center/cover;
+           box-shadow: 0 56px 120px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.07); transform-origin: 50% 50%; }
+  #prices { position: absolute; left: 0; top: 1170px; width: 1080px; display: flex; justify-content: center; align-items: center; gap: 38px; }
+  #old { position: relative; font: 500 52px/1 var(--sans); color: var(--muted); }
+  #old i { position: absolute; left: -6px; right: -6px; top: 50%; height: 4px; margin-top: -2px; background: var(--peach); transform-origin: 0 50%; border-radius: 2px; }
+  #new { font: 700 96px/1 var(--serif); color: var(--gold); transform-origin: 50% 60%; }
+  .line { position: absolute; left: 0; width: 1080px; text-align: center; white-space: nowrap; }
+  #code { top: 1300px; font: 500 38px/1 var(--sans); color: #ddd4f0; }
+  #code b { display: inline-block; border: 2px dashed rgba(240,200,120,.75); padding: 8px 18px; border-radius: 12px; color: var(--gold); font-weight: 700; letter-spacing: .06em; margin: 0 6px; }
+  #cta { top: 948px; }
+  #cta .bt { display: inline-block; padding: 30px 54px; border-radius: 60px; background: var(--cream); color: var(--night); font: 700 44px/1 var(--sans);
+             box-shadow: 0 22px 60px rgba(240,200,120,.28); transform-origin: 50% 50%; }
+  #cta2 { top: 1085px; font: 500 36px/1 var(--sans); color: var(--muted); }
+  #disc { top: 1398px; font: 400 27px/1 var(--sans); color: #8a82ab; }
+</style></head>
+<body>
+<div id="bg"></div><div id="glow"></div><div id="cglow"></div><div id="pglow"></div><div id="stars"></div>
+<div id="stage">
+  <div id="cwrap"><div id="cflip">
+    <div class="face" id="cfront">
+      <div id="clock"><span id="hh">03</span><span class="col">:</span><span id="mm">12</span></div>
+      <div id="alarm"><i></i>АЛАРМА 07:00</div>
+    </div>
+    <div class="face" id="cback"><div class="knob"></div><div class="grille"></div></div>
+  </div></div>
+
+  <div id="pills"></div>
+
+  <div id="pwrap"><div id="pflip">
+    <div class="face" id="pfront">
+      <div class="notch"></div>
+      <div id="pday">понеделник</div>
+      <div id="ptime">03:14</div>
+      <div class="note" style="top:250px"><b>Имейл · 22:47</b><span>За утре: не забравяй презентацията…</span></div>
+      <div class="note" style="top:370px"><b>Аларма</b><span>07:00 · след 3 ч 46 мин</span></div>
+      <div class="bar"></div>
+    </div>
+    <div class="face" id="pback"><div class="cam"><i style="left:14px;top:14px"></i><i style="left:64px;top:14px"></i><i style="left:14px;top:64px"></i></div></div>
+  </div></div>
+
+  <svg id="eye" viewBox="0 0 300 300">
+    <path class="ln" d="M40 140 Q150 222 260 140"/>
+    <path class="ln" d="M78 168 L62 196"/>
+    <path class="ln" d="M112 184 L104 216"/>
+    <path class="ln" d="M150 190 L150 224"/>
+    <path class="ln" d="M188 184 L196 216"/>
+    <path class="ln" d="M222 168 L238 196"/>
+  </svg>
+  <div id="ghosts"></div>
+
+  <div id="caps">
+    <div class="cap" id="c0">Три и дванайсет.</div>
+    <div class="cap g it" id="c1">Пак.</div>
+    <div class="cap sm" id="c2">Ако заспя сега, ще имам</div>
+    <div class="cap g big" id="c3">3 ч 48 мин</div>
+    <div class="cap" id="c4">До 4:00? Само 3 часа.</div>
+    <div class="cap" id="c5">Точно тези сметки</div>
+    <div class="cap g it" id="c6">държат главата будна.</div>
+    <div class="cap lab" id="c7">НОЩ 4 · ОБЪРНИ ЧАСОВНИКА</div>
+    <div class="cap sm" id="c8">Обърни часовника към стената.</div>
+    <div class="cap sm" id="c9">Телефона — с екрана надолу.</div>
+    <div class="cap sm" id="c10">А ако се събудиш,</div>
+    <div class="cap sm g it" id="c11">не проверявай колко е часът.</div>
+    <div class="cap" id="c12">Без часовник</div>
+    <div class="cap g it" id="c13">няма какво да смяташ.</div>
+  </div>
+</div>
+<div id="end">
+  <div id="cover"></div>
+  <div class="line" id="cta"><span class="bt">Първите 3 вечери: безплатно</span></div>
+  <div class="line" id="cta2">линк в профила</div>
+  <div id="prices"><div id="old">7,90 €<i></i></div><div id="new">6,32 €</div></div>
+  <div class="line" id="code">−20% с код<b>TIHA20</b>до 20 декември</div>
+  <div class="line" id="disc">Не е лечение и не замества лекар.</div>
+</div>
+<div id="vig"></div>
+<canvas id="grain" width="540" height="960"></canvas>
+<script src="timeline.js"></script>
+<script src="../../lib/engine.js"></script>
+<script>
+const { tw, prog, clamp, lerp, ease, sp, kick, tf, $ } = E;
+const P = TL;
+
+// the sums, one after another, faster and faster
+const PILLS = [['Алармата', '07:00'], ['07:00 − 03:12', '= 3:48'], ['Ако заспя до 3:30', '3 ч 30 мин'], ['До 4:00?', 'само 3 ч'],
+  ['А трябват ми 7 часа', ''], ['Утре съм на работа', 'в 9:00'], ['Пак 3:14', '']];
+const SLOT = [[70, 1090, 0], [200, 1200, 0], [40, 1310, -2], [170, 1420, -2.5], [120, 1150, -3.5], [225, 1510, 2.5], [20, 1260, 3]];
+PILLS.forEach(([tx, mt], i) => {
+  const d = document.createElement('div'); d.className = 'pill';
+  d.innerHTML = `<div class="dot" style="opacity:${[1, .85, .7, .55][i % 4]}"></div><div class="tx">${tx}</div><div class="mt">${mt}</div><div class="sh"></div>`;
+  $('#pills').appendChild(d);
+});
+const pills = [...document.querySelectorAll('.pill')], shades = pills.map(p => p.querySelector('.sh'));
+const caps = P.cap.map((_, i) => $('#c' + i));
+const CAPY = [0, 92, 0, 78, 60, 0, 90, 0, 60, 60, 60, 136, 0, 90];
+
+// numbers that become stars
+const GH = [['3:48', 380, 150], ['07:00', 720, 80], ['3:30', 840, 560], ['4 ч', 110, 620], ['3:14', 780, 990], ['6 ч?', 150, 1010], ['−20 мин', 470, 1170], ['3:12', 110, 110]];
+const ghosts = GH.map(([tx, x, y]) => {
+  const g = document.createElement('div'); g.className = 'ghost'; g.textContent = tx; g.style.left = x + 'px'; g.style.top = y + 'px';
+  const s = document.createElement('div'); s.className = 'gstar';
+  $('#ghosts').appendChild(g); $('#ghosts').appendChild(s);
+  return [g, s, x, y];
+});
+
+// stars, deterministic
+const R = E.rng(11), STARS = [];
+for (let i = 0; i < 46; i++) {
+  const s = document.createElement('div'); s.className = 'star';
+  const z = 2 + R() * 3.2, y = R() < .7 ? R() * 520 + 60 : R() * 1920;
+  s.style.cssText = `left:${(R() * 1060).toFixed(1)}px;top:${y.toFixed(1)}px;width:${z.toFixed(1)}px;height:${z.toFixed(1)}px`;
+  $('#stars').appendChild(s); STARS.push([s, R() * 6.28, .6 + R() * 1.6, R() * 2.5]);
+}
+
+const anx = t => ease.sineInOut(prog(t, P.pills[0] - .3, P.pills[P.pills.length - 1] + .3)) * (1 - ease.cubicInOut(prog(t, P.calm[0], P.calm[1])));
+function nervous(t) {
+  let acc = 0; const n = 80, dt = Math.min(t, P.calm[1] + .5) / n;
+  for (let i = 0; i < n; i++) acc += anx((i + .5) * dt) * dt;
+  return t + 3 * acc;
+}
+function beat(t) {
+  let b = -1; for (const h of P.hb) if (h <= t) b = h;
+  if (b < 0) return 0;
+  const d = t - b;
+  return Math.exp(-d * 11) + (d > .17 ? .55 * Math.exp(-(d - .17) * 11) : 0);
+}
+
+window.COMP = {
+  dur: P.dur,
+  init() {
+    const c = $('#grain').getContext('2d'), im = c.createImageData(540, 960), r = E.rng(5);
+    for (let i = 0; i < im.data.length; i += 4) { const v = r() * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; }
+    c.putImageData(im, 0, 0);
+    document.querySelectorAll('#eye .ln').forEach(el => { const L = el.getTotalLength(); el.dataset.len = L; el.style.strokeDasharray = L; });
+  },
+  draw(t) { scene(t); }
+};
+window.__blur = t => (t > P.pills[0] - .2 && t < P.hb[0] + 9) || (t > P.flip[0] - .1 && t < P.cwall[1] + .2) ||
+                     (t > P.phoneIn[0] - .1 && t < P.phoneAway[1] + .1) || (t > P.ghosts[0] && t < P.ghosts[1]) || (t > P.coverIn[0] - .1 && t < P.coverIn[1] + .5);
+
+function caption(i, t) {
+  const [a, b] = P.cap[i];
+  const pin = ease.sineInOut(prog(t, a, a + .55)), pout = ease.cubicIn(prog(t, b - .4, b));
+  const el = caps[i];
+  tf(el, { y: CAPY[i] + (1 - pin) * 26 - pout * 14, o: Math.min(pin, 1 - pout) });
+  el.style.filter = `blur(${((1 - pin) * 10 + pout * 6).toFixed(2)}px)`;
+}
+
+function scene(t) {
+  const A = anx(t), PH = nervous(t), hb = beat(t) * clamp((t - P.hb[0]) / .6) * (1 - prog(t, P.calm[0], P.calm[0] + .5));
+  const fp = ease.cubicInOut(prog(t, P.flip[0], P.flip[1]));            // 0 → the clock faces the wall
+
+  // --- room ---
+  const calmGlow = prog(t, P.calm[1], P.calm[1] + 4);
+  const breath = Math.sin(2 * Math.PI * t / 5.2);
+  $('#glow').style.opacity = ((.45 + .3 * calmGlow) + .25 * breath * (.3 + .7 * calmGlow) + .2 * hb).toFixed(3);
+  tf($('#glow'), { s: 1 + .05 * breath * calmGlow + .03 * hb - .08 * A });
+  const ci = ease.sineInOut(prog(t, P.clockIn[0], P.clockIn[1]));
+  $('#cglow').style.opacity = ((.55 + .45 * ci) * (1 - fp) * (1 + .12 * hb)).toFixed(3);
+  $('#vig').style.opacity = (.35 + .55 * A).toFixed(3);
+  $('#stage').style.transform = `scale(${1 + .006 * hb})`;
+  const starOn = .25 * ease.sineInOut(prog(t, P.calm[1], P.calm[1] + 3)) + .75 * ease.sineInOut(prog(t, P.ghosts[0], P.ghosts[1]));
+  STARS.forEach(([s, ph, w, d]) => { s.style.opacity = (starOn * (.25 + .75 * (.5 + .5 * Math.sin(t * w + ph)))).toFixed(3); });
+
+  // --- the clock: 03:12, a minute goes by while he counts, then it turns to the wall ---
+  const m = t < P.mins[0][0] ? 12 : t < P.mins[1][0] ? 13 : 14, mm = String(m).padStart(2, '0');
+  if ($('#mm').textContent !== mm) $('#mm').textContent = mm;
+  const mk = P.mins.reduce((k, [tm]) => k + kick(t, tm, 3, 9), 0);
+  $('#clock .col').style.opacity = (.25 + .75 * (Math.cos(2 * Math.PI * t) > 0 ? 1 : 0)).toFixed(3);
+  $('#clock').style.letterSpacing = (.02 + .04 * (1 - ease.cubicOut(prog(t, 0, 1.6)))).toFixed(4) + 'em';
+  const cw = ease.sineInOut(prog(t, P.cwall[0], P.cwall[1])), co = ease.sineInOut(prog(t, P.clockOut[0], P.clockOut[1]));
+  const lift = Math.sin(Math.PI * fp);                                   // picked up a little while it turns
+  tf($('#cflip'), { x: E.float(PH, 3 * A, 3), y: E.float(PH * 1.1, 3 * A, 7) - 30 * lift - 70 * cw - 40 * co,
+                    s: (.4 * ci + .6) ** .3 * (1 + .012 * hb + .02 * mk) * (1 - .08 * lift) * (1 - .14 * cw) * (1 - .1 * co), ry: 180 * fp,
+                  });
+  $('#cwrap').style.opacity = ((.8 + .2 * ci) * (1 - .45 * cw) * (1 - co)).toFixed(3);   // opacity on the 3D box itself would flatten it
+  $('#cwrap').style.filter = `blur(${((1 - ci) * 1.5 + co * 10).toFixed(2)}px)`;
+  $('#cfront').style.filter = `brightness(${(1 - .5 * Math.sin(Math.PI * Math.min(fp, .5))).toFixed(3)})`;
+
+  // --- captions ---
+  for (let i = 0; i < caps.length; i++) caption(i, t);
+
+  // --- the sums: pile up, freeze on „Точно тези сметки“, go when the clock turns ---
+  pills.forEach((el, i) => {
+    const a = P.pills[i], s = SLOT[i];
+    if (t < a) { el.style.opacity = 0; return; }
+    const pin = E.spring(t - a, 1.6, .8);
+    let x = s[0], y = s[1] - (1 - pin) * 80, r = s[2] * pin, sc = .94 + .06 * pin, o = clamp((t - a) / .22), buried = 0;
+    for (let j = i + 1; j < PILLS.length; j++) {
+      const k = kick(t, P.pills[j], 2.3, 5.5), d = ((j * 37 + i * 13) % 11 - 5) / 5;
+      x += k * 16 * d; y += k * 11; r += k * 1.4 * d; buried += clamp((t - P.pills[j]) / .4);
+    }
+    const amp = 2 + 10 * A;
+    x += E.float(PH, amp, i * 1.7 + 1); y += E.float(PH * 1.17, amp * .8, i * 2.3 + 4); r += E.float(PH * .9, .4 + 1.5 * A, i + 9);
+    const back = ease.sineInOut(prog(t, P.cap[7][0], P.cap[7][0] + .8));  // the night's title pushes them back
+    sc *= 1 - .08 * back; y += 40 * back;
+    const d = P.dissolve[i], p = ease.sineInOut(prog(t, d, d + .9));
+    y += 120 * p; sc *= 1 - .06 * p; o *= (1 - .45 * back) * (1 - p);
+    tf(el, { x, y, r, s: sc, o });
+    el.style.filter = (p + .3 * back) > .01 ? `blur(${(12 * p + 3 * back).toFixed(2)}px)` : 'none';
+    el.style.zIndex = i;
+    shades[i].style.opacity = Math.min(.55, .075 * buried + .2 * prog(t, P.cap[5][0], P.cap[5][0] + .3)).toFixed(3);
+  });
+
+  // --- the phone: comes up lit, goes face down, goes away ---
+  const pi = ease.cubicOut(prog(t, P.phoneIn[0], P.phoneIn[1])), pf = ease.cubicInOut(prog(t, P.phoneFlip[0], P.phoneFlip[1]));
+  const pa = ease.cubicIn(prog(t, P.phoneAway[0], P.phoneAway[1]));
+  const lit = pi * (1 - ease.sineInOut(prog(t, P.phoneFlip[0], P.phoneFlip[0] + .55)));
+  $('#pwrap').style.visibility = t < P.phoneIn[0] || t > P.phoneAway[1] ? 'hidden' : 'visible';
+  tf($('#pflip'), { y: (1 - pi) * 760 + 860 * pa - 40 * Math.sin(Math.PI * pf) + E.float(t, 3, 4), s: 1 - .1 * Math.sin(Math.PI * pf),
+                    rx: 180 * pf, r: (1 - pi) * 6 + E.float(t * .7, .5, 2) });
+  $('#pwrap').style.opacity = (pi * (1 - pa)).toFixed(3);
+  $('#pfront').style.filter = `brightness(${(1 - .55 * Math.sin(Math.PI * Math.min(pf, .5))).toFixed(3)})`;
+  $('#pglow').style.opacity = (lit * .95).toFixed(3);
+
+  // --- the closed eye ---
+  const ef = ease.sineInOut(prog(t, P.eye[0], P.eye[1]));
+  document.querySelectorAll('#eye .ln').forEach((ln, k) => {
+    const L = +ln.dataset.len, q = k === 0 ? ef : ease.sineInOut(prog(t, P.eye[0] + .55 + k * .1, P.eye[0] + 1.0 + k * .1));
+    ln.style.strokeDashoffset = (L * (1 - q)).toFixed(1);
+    ln.style.opacity = q > .002 ? 1 : 0;                                 // round caps would leave a dot
+  });
+  const eo = clamp((t - P.eye[0]) / .2) * (1 - ease.sineInOut(prog(t, P.coverIn[0] - .2, P.coverIn[0] + .5)));
+  tf($('#eye'), { y: E.float(t * .5, 6, 3) + 10 * Math.sin(2 * Math.PI * t / 5.2), s: 1 + .03 * Math.sin(2 * Math.PI * t / 5.2), o: eo });
+
+  // --- the numbers drift up and turn into stars ---
+  const [g0, g1] = P.ghosts;
+  ghosts.forEach(([g, s, x, y], i) => {
+    const a = g0 + i * .14, b = a + .7 + (g1 - g0 - 1.7) * (i / ghosts.length), c = b + .8;
+    const gin = ease.sineInOut(prog(t, a, a + .6)), gm = ease.cubicInOut(prog(t, b, c));
+    const w = g.offsetWidth, h = g.offsetHeight;
+    tf(g, { x: E.float(t * .6, 6, i + 1), y: (1 - gin) * 30 - 40 * gm, s: 1 - .9 * gm, o: .55 * gin * (1 - gm) });
+    g.style.filter = `blur(${(2.5 + 4 * gm + (1 - gin) * 6).toFixed(2)}px)`;
+    const so = ease.cubicOut(prog(t, b + .35, c + .2)) * (.6 + .4 * (.5 + .5 * Math.sin(t * (1.3 + i * .21) + i)));
+    s.style.left = (x + w / 2) + 'px'; s.style.top = (y + h / 2 - 40) + 'px';
+    tf(s, { s: .6 + .7 * ease.backOut(prog(t, b + .35, c + .1)), o: so * (1 - .3 * prog(t, P.coverIn[0], P.coverIn[1])) });
+  });
+
+  // --- end card ---
+  $('#end').style.visibility = t >= P.coverIn[0] ? 'visible' : 'hidden';
+  const vi = ease.cubicOut(prog(t, P.coverIn[0], P.coverIn[1]));
+  tf($('#cover'), { y: (1 - vi) * 90 + E.float(t, 4, 2), s: .95 + .05 * vi, r: E.float(t * .7, .4, 5), o: ease.sineInOut(prog(t, P.coverIn[0], P.coverIn[0] + .7)) });
+  $('#cover').style.filter = `blur(${((1 - vi) * 8).toFixed(2)}px)`;
+  const up = (t0, d = 40) => { const p = ease.cubicOut(prog(t, t0, t0 + .6)); return { y: (1 - p) * d, o: p }; };
+  const bs = t < P.cta ? 0 : sp(t, P.cta, .85, 1, 1.6, .7);
+  tf($('#cta'), { o: clamp((t - P.cta) / .2) });
+  tf($('#cta .bt'), { s: bs * (1 + .012 * Math.sin(Math.max(0, t - P.cta - 1) * 2.4)) });
+  tf($('#cta2'), up(P.cta2, 24));
+  tf($('#old'), up(P.oldP, 24));
+  $('#old i').style.transform = `scaleX(${ease.cubicInOut(prog(t, P.strike, P.strike + .3))})`;
+  const ns = t < P.newP ? 0 : sp(t, P.newP, .6, 1, 1.8, .62);
+  tf($('#new'), { s: ns, o: clamp((t - P.newP) / .15) });
+  tf($('#code'), up(P.code));
+  tf($('#disc'), { o: ease.sineInOut(prog(t, P.disc, P.disc + .8)) * .9 });
+}
+</script>
+</body></html>
