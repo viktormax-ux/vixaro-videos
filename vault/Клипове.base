@@ -1,0 +1,107 @@
+filters:
+  and:
+    - file.inFolder("Клипове")
+    - 'type == "clip"'
+
+formulas:
+  watch_pct: 'if(views && duration_sec, (avg_watch_sec / duration_sec * 100).round(0), "")'
+  engagement: 'if(views, ((likes + comments + shares + saves) / views * 100).round(1), "")'
+  diagnosis: 'if(!views, "", if(hold_3s < 60, "Слаб хук: смени типа хук", if(formula.watch_pct < 50, "Губим средата: по-бързи смени", if(completion_pct < 30, "Слаб финал: loop или CTA", if(formula.watch_pct > 100, "Loop работи: повтори структурата", "Работи: мащабирай")))))'
+
+properties:
+  note.status:
+    displayName: Статус
+  note.hook:
+    displayName: Хук
+  note.platform:
+    displayName: Платформа
+  note.publish_date:
+    displayName: Публикуван
+  note.views:
+    displayName: Гледания
+  note.hold_3s:
+    displayName: "Задържане 3 сек %"
+  note.completion_pct:
+    displayName: "До края %"
+  formula.watch_pct:
+    displayName: "Изгледано %"
+  formula.engagement:
+    displayName: "Ангажираност %"
+  formula.diagnosis:
+    displayName: Диагноза
+
+views:
+  - type: kanban
+    name: Поток
+    groupBy:
+      property: note.status
+      direction: ASC
+    groupOrder:
+      - Идея
+      - Сценарий
+      - Заснемане
+      - Монтаж
+      - Публикуван
+      - Анализиран
+    order:
+      - file.name
+      - hook
+      - platform
+
+  - type: table
+    name: Представяне
+    filters:
+      or:
+        - 'status == "Публикуван"'
+        - 'status == "Анализиран"'
+    sort:
+      - property: publish_date
+        direction: DESC
+    order:
+      - file.name
+      - publish_date
+      - hook
+      - views
+      - hold_3s
+      - formula.watch_pct
+      - completion_pct
+      - formula.engagement
+      - formula.diagnosis
+    summaries:
+      views: Average
+      hold_3s: Average
+      formula.watch_pct: Average
+      completion_pct: Average
+
+  - type: table
+    name: По тип хук
+    filters:
+      and:
+        - views > 0
+    groupBy:
+      property: note.hook
+      direction: ASC
+    order:
+      - file.name
+      - views
+      - hold_3s
+      - formula.watch_pct
+      - completion_pct
+    summaries:
+      views: Average
+      hold_3s: Average
+      formula.watch_pct: Average
+
+  - type: table
+    name: Последни 5
+    limit: 5
+    sort:
+      - property: publish_date
+        direction: DESC
+      - property: file.mtime
+        direction: DESC
+    order:
+      - file.name
+      - status
+      - hook
+      - publish_date

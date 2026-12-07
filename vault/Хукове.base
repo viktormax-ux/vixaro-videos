@@ -1,0 +1,21 @@
+filters:
+  and:
+    - file.inFolder("Хукове")
+    - 'type == "hook"'
+
+properties:
+  note.best_for:
+    displayName: Най-добре за
+  note.risk:
+    displayName: Риск
+
+views:
+  - type: table
+    name: Библиотека
+    sort:
+      - property: file.name
+        direction: ASC
+    order:
+      - file.name
+      - best_for
+      - risk
