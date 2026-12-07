@@ -1,7 +1,7 @@
 {
   "nodes": [
     {
-      "id": "a34a2a073e409a03",
+      "id": "da697ee34e1c8e24",
       "type": "group",
       "x": -40,
       "y": -60,
@@ -11,7 +11,7 @@
       "color": "5"
     },
     {
-      "id": "3a89a05ff5c5df7e",
+      "id": "8fdedd281d11fec3",
       "type": "group",
       "x": 1400,
       "y": -60,
@@ -21,7 +21,7 @@
       "color": "6"
     },
     {
-      "id": "a1631513d6dc98fc",
+      "id": "c2e91e7d9341968b",
       "type": "text",
       "x": 0,
       "y": 0,
@@ -30,7 +30,7 @@
       "text": "### 1. Идея\nЕдно изречение: какво получава зрителят"
     },
     {
-      "id": "3699bce3a206354b",
+      "id": "3e73204c259bb55b",
       "type": "text",
       "x": 340,
       "y": 0,
@@ -39,7 +39,7 @@
       "text": "### 2. Хук\nТип, различен от последните 3 клипа"
     },
     {
-      "id": "5ca119a56b8d7f8d",
+      "id": "93855e9113d2a053",
       "type": "text",
       "x": 680,
       "y": 0,
@@ -48,7 +48,7 @@
       "text": "### 3. Сценарий\nКадър по кадър: секунда, ъгъл, текст, SFX"
     },
     {
-      "id": "626a296f24865da6",
+      "id": "d63f7bf0217534b4",
       "type": "text",
       "x": 1020,
       "y": 0,
@@ -57,7 +57,7 @@
       "text": "### 4. Заснемане\n3+ ъгъла, B-roll, чист звук"
     },
     {
-      "id": "00df1ba8ce57e95f",
+      "id": "c2848f6a8f5f0391",
       "type": "text",
       "x": 1020,
       "y": 240,
@@ -66,7 +66,7 @@
       "text": "### 5. Монтаж\nСмяна на 1–2 сек, SFX, субтитри, loop"
     },
     {
-      "id": "fac8a2a574495529",
+      "id": "99155185968b28f9",
       "type": "text",
       "x": 680,
       "y": 240,
@@ -75,7 +75,7 @@
       "text": "### 6. Публикуване\nКорица, описание, най-добър час"
     },
     {
-      "id": "f682351f4cc50297",
+      "id": "188fab60239dc3b2",
       "type": "text",
       "x": 340,
       "y": 240,
@@ -84,7 +84,7 @@
       "text": "### 7. Данни след 48 ч\nПопълни свойствата в бележката"
     },
     {
-      "id": "37fb36f1cebb0428",
+      "id": "1567f069a7a9f10f",
       "type": "text",
       "x": 0,
       "y": 240,
@@ -93,17 +93,17 @@
       "text": "### 8. Анализ\nКъде губим хората и защо"
     },
     {
-      "id": "1913bc49dbfdc928",
+      "id": "297010ac8948fcfa",
       "type": "text",
       "x": 0,
       "y": 460,
       "width": 620,
       "height": 220,
-      "text": "## Диагноза по данните\n\n- **Задържане 3 сек < 60%** → слаб хук: смени типа\n- **Изгледано < 50%** → губим средата: по-бързи смени\n- **До края < 30%** → слаб финал: loop или CTA\n- **Изгледано > 100%** → loop работи: повтори структурата",
+      "text": "## Диагноза по данните\n\n- **Задържане 3 сек < 30%** → слаб хук: смени типа\n- **Изгледано < 20%** → губим средата: по-кратко, по-бързо\n- **До края < 3%** → слаб финал: loop или CTA\n- **Изгледано > 100%** → loop работи: повтори структурата",
       "color": "1"
     },
     {
-      "id": "3ae4ac2f4127b983",
+      "id": "b448a27898380f69",
       "type": "file",
       "x": 0,
       "y": -340,
@@ -112,7 +112,7 @@
       "file": "Правила.md"
     },
     {
-      "id": "ef94610a8b39b472",
+      "id": "8fd36a42a073b000",
       "type": "file",
       "x": 600,
       "y": -340,
@@ -121,7 +121,7 @@
       "file": "Шаблони/Клип.md"
     },
     {
-      "id": "a2042e34bec0ace9",
+      "id": "ee4eeea5053847ab",
       "type": "text",
       "x": 1440,
       "y": 0,
@@ -130,7 +130,7 @@
       "text": "**ElevenLabs**: глас, SFX, музика"
     },
     {
-      "id": "b6d09c66be982411",
+      "id": "5df01ec54b486216",
       "type": "text",
       "x": 1440,
       "y": 90,
@@ -139,7 +139,7 @@
       "text": "**Canva**: графики, корици, текст"
     },
     {
-      "id": "a12a8707bd9d9bde",
+      "id": "afd3fbf42ae0f28b",
       "type": "text",
       "x": 1440,
       "y": 180,
@@ -148,7 +148,7 @@
       "text": "**onetake / HyperFrames**: моушън клипове"
     },
     {
-      "id": "c8e39a071e8acb9a",
+      "id": "233e9a5a90228126",
       "type": "text",
       "x": 1440,
       "y": 270,
@@ -157,7 +157,7 @@
       "text": "**unslop**: преди/след видео на екран"
     },
     {
-      "id": "31a275796a071ca8",
+      "id": "380a4f49448e0089",
       "type": "text",
       "x": 1440,
       "y": 360,
@@ -166,7 +166,7 @@
       "text": "**Metricool / Windsor**: статистика"
     },
     {
-      "id": "3f4fed1bb7342fc4",
+      "id": "1ab958b0db480962",
       "type": "text",
       "x": 1440,
       "y": 450,
@@ -177,102 +177,102 @@
   ],
   "edges": [
     {
-      "id": "4620d1fabb946be5",
-      "fromNode": "a1631513d6dc98fc",
+      "id": "ad445e2279240121",
+      "fromNode": "c2e91e7d9341968b",
       "fromSide": "right",
-      "toNode": "3699bce3a206354b",
+      "toNode": "3e73204c259bb55b",
       "toSide": "left",
       "toEnd": "arrow"
     },
     {
-      "id": "ef6bde873ccdcbac",
-      "fromNode": "3699bce3a206354b",
+      "id": "2ff2ae6cb487cd6e",
+      "fromNode": "3e73204c259bb55b",
       "fromSide": "right",
-      "toNode": "5ca119a56b8d7f8d",
+      "toNode": "93855e9113d2a053",
       "toSide": "left",
       "toEnd": "arrow"
     },
     {
-      "id": "a1345d8cb45073d0",
-      "fromNode": "5ca119a56b8d7f8d",
+      "id": "161a2d775d1f207d",
+      "fromNode": "93855e9113d2a053",
       "fromSide": "right",
-      "toNode": "626a296f24865da6",
+      "toNode": "d63f7bf0217534b4",
       "toSide": "left",
       "toEnd": "arrow"
     },
     {
-      "id": "634c08e957aba780",
-      "fromNode": "626a296f24865da6",
+      "id": "1daea9ff257fbc2a",
+      "fromNode": "d63f7bf0217534b4",
       "fromSide": "bottom",
-      "toNode": "00df1ba8ce57e95f",
+      "toNode": "c2848f6a8f5f0391",
       "toSide": "top",
       "toEnd": "arrow"
     },
     {
-      "id": "5b37f1bc1344be3c",
-      "fromNode": "00df1ba8ce57e95f",
+      "id": "4468ddb168f0d6f9",
+      "fromNode": "c2848f6a8f5f0391",
       "fromSide": "left",
-      "toNode": "fac8a2a574495529",
+      "toNode": "99155185968b28f9",
       "toSide": "right",
       "toEnd": "arrow"
     },
     {
-      "id": "6e1491a3e1e04856",
-      "fromNode": "fac8a2a574495529",
+      "id": "f842aa30ea739748",
+      "fromNode": "99155185968b28f9",
       "fromSide": "left",
-      "toNode": "f682351f4cc50297",
+      "toNode": "188fab60239dc3b2",
       "toSide": "right",
       "toEnd": "arrow"
     },
     {
-      "id": "1804972fb7b49823",
-      "fromNode": "f682351f4cc50297",
+      "id": "c8377fca2363515a",
+      "fromNode": "188fab60239dc3b2",
       "fromSide": "left",
-      "toNode": "37fb36f1cebb0428",
+      "toNode": "1567f069a7a9f10f",
       "toSide": "right",
       "toEnd": "arrow"
     },
     {
-      "id": "20d9f60329d096ad",
-      "fromNode": "37fb36f1cebb0428",
+      "id": "753ef0664abff546",
+      "fromNode": "1567f069a7a9f10f",
       "fromSide": "top",
-      "toNode": "3699bce3a206354b",
+      "toNode": "3e73204c259bb55b",
       "toSide": "bottom",
       "toEnd": "arrow",
       "label": "Нов тест: смени 1 променлива",
       "color": "1"
     },
     {
-      "id": "cfd00c0ca262c67b",
-      "fromNode": "37fb36f1cebb0428",
+      "id": "14804555f5d7d8b8",
+      "fromNode": "1567f069a7a9f10f",
       "fromSide": "bottom",
-      "toNode": "1913bc49dbfdc928",
+      "toNode": "297010ac8948fcfa",
       "toSide": "top",
       "toEnd": "arrow"
     },
     {
-      "id": "7c75d81856db7aae",
-      "fromNode": "3ae4ac2f4127b983",
+      "id": "57a24baa29b0097f",
+      "fromNode": "b448a27898380f69",
       "fromSide": "bottom",
-      "toNode": "a1631513d6dc98fc",
+      "toNode": "c2e91e7d9341968b",
       "toSide": "top",
       "toEnd": "arrow",
       "label": "Важат винаги"
     },
     {
-      "id": "19c8fd63df5eb6b8",
-      "fromNode": "ef94610a8b39b472",
+      "id": "73347a3c63286bd7",
+      "fromNode": "8fd36a42a073b000",
       "fromSide": "bottom",
-      "toNode": "5ca119a56b8d7f8d",
+      "toNode": "93855e9113d2a053",
       "toSide": "top",
       "toEnd": "arrow",
       "label": "Използвай"
     },
     {
-      "id": "29c65ef0de2b86a0",
-      "fromNode": "a2042e34bec0ace9",
+      "id": "eada7e640645afba",
+      "fromNode": "ee4eeea5053847ab",
       "fromSide": "left",
-      "toNode": "00df1ba8ce57e95f",
+      "toNode": "c2848f6a8f5f0391",
       "toSide": "right",
       "toEnd": "arrow",
       "label": "Звук"

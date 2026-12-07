@@ -6,7 +6,7 @@ filters:
 formulas:
   watch_pct: 'if(views && duration_sec, (avg_watch_sec / duration_sec * 100).round(0), "")'
   engagement: 'if(views, ((likes + comments + shares + saves) / views * 100).round(1), "")'
-  diagnosis: 'if(!views, "", if(hold_3s < 60, "Слаб хук: смени типа хук", if(formula.watch_pct < 50, "Губим средата: по-бързи смени", if(completion_pct < 30, "Слаб финал: loop или CTA", if(formula.watch_pct > 100, "Loop работи: повтори структурата", "Работи: мащабирай")))))'
+  diagnosis: 'if(!views, "", if(hold_3s && hold_3s < 30, "Слаб хук: смени типа хук", if(formula.watch_pct < 20, "Губим средата: по-бързи смени", if(completion_pct < 3, "Слаб финал: loop или CTA", if(formula.watch_pct > 100, "Loop работи: повтори структурата", "Работи: мащабирай")))))'
 
 properties:
   note.status:
@@ -19,8 +19,12 @@ properties:
     displayName: Публикуван
   note.views:
     displayName: Гледания
+  note.hold_1s:
+    displayName: "Задържане 1 сек %"
   note.hold_3s:
     displayName: "Задържане 3 сек %"
+  note.format:
+    displayName: Формат
   note.completion_pct:
     displayName: "До края %"
   formula.watch_pct:
@@ -61,7 +65,9 @@ views:
       - file.name
       - publish_date
       - hook
+      - format
       - views
+      - hold_1s
       - hold_3s
       - formula.watch_pct
       - completion_pct
@@ -69,6 +75,7 @@ views:
       - formula.diagnosis
     summaries:
       views: Average
+      hold_1s: Average
       hold_3s: Average
       formula.watch_pct: Average
       completion_pct: Average
