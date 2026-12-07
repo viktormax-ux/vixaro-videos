@@ -27,6 +27,10 @@ properties:
     displayName: Формат
   note.completion_pct:
     displayName: "До края %"
+  note.planned:
+    displayName: План
+  note.based_on:
+    displayName: Заменя
   formula.watch_pct:
     displayName: "Изгледано %"
   formula.engagement:
@@ -112,3 +116,19 @@ views:
       - status
       - hook
       - publish_date
+
+  - type: table
+    name: План
+    filters:
+      and:
+        - 'status == "Сценарий"'
+    sort:
+      - property: planned
+        direction: ASC
+    order:
+      - planned
+      - file.name
+      - hook
+      - format
+      - duration_sec
+      - based_on
