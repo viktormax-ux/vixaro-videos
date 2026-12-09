@@ -841,17 +841,17 @@
 
   // ---------- SHOT 6: product mockup + sticker stamp ----------
   const FAN = [-0.42, -0.16, 0.1, 0.36], FANC = [C.blue, C.red, C.yellow, C.navy];
-  function stickerAt(g, t, x, y, R) {
-    if (t < TL.stampStart) return;
-    const p = prog(t, TL.stampStart, TL.stamp), e = eInC(p), dl = t - TL.stamp;
+  function stickerAt(g, t, x, y, R, t0 = TL.stampStart, t1 = TL.stamp) {
+    if (t < t0) return;
+    const p = prog(t, t0, t1), e = eInC(p), dl = t - t1;
     let sc = lerp(2.5, 1, e), elev = lerp(80, 5, e), rot = lerp(-0.7, -0.14, eOutC(p));
     if (dl > 0) sc = 1 - 0.09 * Math.exp(-dl * 13) * Math.cos(dl * 36);
     g.save(); g.translate(x, y);
     if (dl > 0) {
-      const rp = prog(t, TL.stamp, TL.stamp + 0.45);
+      const rp = prog(t, t1, t1 + 0.45);
       g.save(); g.globalAlpha = 0.5 * (1 - rp); g.lineWidth = 12 * (1 - rp) + 2; g.strokeStyle = C.red;
       g.beginPath(); g.arc(0, 0, R * (1.02 + 0.6 * eOutC(rp)), 0, TAU); g.stroke(); g.restore();
-      burst(g, 0, 0, R * 1.2, R * 2.05, 10, prog(t, TL.stamp, TL.stamp + 0.36), C.yellow, 12, 0.15);
+      burst(g, 0, 0, R * 1.2, R * 2.05, 10, prog(t, t1, t1 + 0.36), C.yellow, 12, 0.15);
     }
     g.rotate(rot); g.scale(sc, sc); g.globalAlpha = clamp(p * 5);
     drawSticker(g, R, elev);
@@ -884,10 +884,56 @@
     leafShadow(g, t, 1.0, 360, -200);
   }
 
-  // ---------- SHOT 7: calm hero ----------
+  // ---------- SHOT 7: bundle — everything in the offer lands on the desk ----------
+  function landing(t, tb) { // tb = moment of contact
+    const p = prog(t, tb - 0.17, tb + 0.17);
+    return { p, a: clamp(p * 3.5), s: lerp(1.16, 1, eOutBack(p, 1.7)), dy: lerp(-80, 0, eOutC(p)) };
+  }
+  function shotBundle(g, t, lt) {
+    const D = TL.hero - TL.shots[6].s, B = TL.bundle;
+    const z = lerp(1.0, 1.06, eIOC(lt / D)) * punch(lt);
+    const [sx, sy] = shake(t, TL.bundleStamp, 12, 0.3);
+    g.save(); cam(g, { fx: 540, fy: 975, z, rot: lerp(-0.008, 0.006, lt / D), sx, sy });
+    drawDesk(g);
+    g.save(); g.translate(1010, 170); g.rotate(0.5); drawMug(g, 125); g.restore();
+    g.save(); g.translate(-10, 300); g.rotate(1.25); drawSprig(g, 0.9, 51); g.restore();
+    let L = landing(t, B[1]);
+    if (L.p > 0) {
+      g.save(); g.globalAlpha = L.a; g.translate(820, 1000 + L.dy); g.scale(L.s, L.s);
+      [[-0.22, C.red], [0.0, C.blue], [0.2, C.yellow]].forEach(([a, col], i) => { g.save(); g.rotate(a); g.translate(0, -40); drawSheet(g, 380, 540, col, 70 + i); g.restore(); });
+      g.restore();
+    }
+    L = landing(t, B[0]);
+    if (L.p > 0) {
+      g.save(); g.globalAlpha = L.a; g.translate(420, 800 + L.dy); g.rotate(-0.05); g.scale(L.s, L.s);
+      drawTablet(g, 560, 760, (sg, sw, sh) => coverScreen(sg, sw, sh, 0), 18 + (1 - L.p) * 30); g.restore();
+    }
+    L = landing(t, B[2]);
+    if (L.p > 0) {
+      g.save(); g.globalAlpha = L.a; g.translate(290, 1500 + L.dy); g.rotate(-0.07); g.scale(0.52 * L.s, 0.52 * L.s);
+      drawCalendar(g, 99, (cg) => { cg.save(); strokeSetup(cg, C.yellow, 17); for (let k = 0; k < 30; k++) polyStroke(cg, checkPts(k), 1); cg.restore(); });
+      g.restore();
+    }
+    L = landing(t, B[3]);
+    if (L.p > 0) {
+      g.save(); g.globalAlpha = L.a; g.translate(815, 1470 + L.dy); g.rotate(0.12); g.scale(0.42 * L.s, 0.42 * L.s);
+      drawPhone(g, (sg) => screen2(sg, 5.0, true), 24); g.restore();
+    }
+    stickerAt(g, t, 655, 455, 104, TL.bundleStampStart, TL.bundleStamp);
+    const sparks = [[800, 380, 30], [500, 330, 22], [960, 700, 20], [140, 1180, 18]];
+    TL.bundleSparkles.forEach((ts, i) => {
+      const u = prog(t, ts, ts + 0.6); if (u <= 0 || u >= 1) return;
+      const [x, y, s] = sparks[i]; sparkle(g, x, y, s * Math.sin(Math.PI * u), C.yellow);
+    });
+    g.restore();
+    leafShadow(g, t, 1.0, 380, -220);
+  }
+
+  // ---------- SHOT 8: calm hero ----------
   function shot7(g, t, lt) {
-    const z = lerp(1.0, 1.075, eIOC(lt / 3));
-    g.save(); cam(g, { fx: 540, fy: 960, z, rot: lerp(0, -0.008, lt / 3) });
+    const D = TL.duration - TL.hero;
+    const z = lerp(1.0, 1.085, eIOC(lt / D));
+    g.save(); cam(g, { fx: 540, fy: 960, z, rot: lerp(0, -0.01, lt / D) });
     drawDesk(g);
     g.save(); g.translate(1120, 1010); g.rotate(0.22); drawSheet(g, 420, 590, C.yellow, 40); g.restore();
     g.save(); g.translate(1150, 1110); g.rotate(0.05); drawSheet(g, 420, 590, C.blue, 41); g.restore();
@@ -906,7 +952,7 @@
   }
 
   // ---------- frame assembly ----------
-  const SHOTS = [shot1, shot2, shot3, shot4, shot5, shot6, shot7].map((f, i) => ({ f, s: TL.shots[i].s, e: TL.shots[i].e }));
+  const SHOTS = [shot1, shot2, shot3, shot4, shot5, shot6, shotBundle, shot7].map((f, i) => ({ f, s: TL.shots[i].s, e: TL.shots[i].e }));
   function drawScene(t, shot) {
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
     ctx.fillStyle = C.cream; ctx.fillRect(0, 0, W, H);

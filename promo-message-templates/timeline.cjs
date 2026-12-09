@@ -6,7 +6,9 @@ const r3 = (x) => Math.round(x * 1000) / 1000;
 
 const TL = {
   bpm: 120,
-  duration: 20,
+  duration: 26,
+  // Bulgarian voiceover (ElevenLabs, Milena). Offset puts its phrases on the cuts.
+  vo: { file: 'voiceover.mp3', offset: 0.3 },
   fps: 30,
   shots: [
     { id: 1, s: 0, e: 3 },   // thumb types, hesitates, deletes, taps table
@@ -15,7 +17,8 @@ const TL = {
     { id: 4, s: 8, e: 11 },  // 3 striped cards slide in
     { id: 5, s: 11, e: 13 }, // 30-day calendar time-lapse
     { id: 6, s: 13, e: 17 }, // product mockup + discount sticker stamp
-    { id: 7, s: 17, e: 20 }, // calm hero shot, empty centre
+    { id: 7, s: 17, e: 21.5 }, // bundle: everything in the offer lands on the desk
+    { id: 8, s: 21.5, e: 26 }, // calm hero shot, empty centre (CTA)
   ],
 
   // Shot 1
@@ -58,8 +61,14 @@ const TL = {
   sparkles: [15.0, 15.375, 15.75, 16.125],
   shine: 15.5,
 
-  // Shot 7
-  hero: 17.0,
+  // Shot 7 (landing moments, on the beat)
+  bundle: [17.0, 17.5, 18.0, 18.5],
+  bundleStampStart: 18.75,
+  bundleStamp: 19.0,
+  bundleSparkles: [19.5, 19.875, 20.25, 20.625],
+
+  // Shot 8
+  hero: 21.5,
 };
 
 module.exports = TL;

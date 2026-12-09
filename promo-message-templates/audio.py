@@ -4,8 +4,11 @@ Every sound is generated here (no samples, royalty-free) and placed from timelin
 so hits land exactly on the visual events.
 
 usage: python3 audio.py timeline.json out.wav
+The Bulgarian voiceover named in timeline.json (vo.file, vo.offset) is mixed on top,
+with music and SFX ducked under the voice.
 """
 import json
+import os
 import re
 import subprocess
 import sys
@@ -251,35 +254,38 @@ send.add(r, 2.0, 0.08)
 rc = crash(1.0)[::-1] * np.linspace(0, 1, SR)
 drums.add(rc, 2.0, 0.12)
 
-# Main groove 3-17s
-kicks = [3.0 + 0.5 * i for i in range(28)]
+# Main groove 3s -> hero
+HERO = TL['hero']
+kicks = [3.0 + 0.5 * i for i in range(int((HERO - 3.0) / 0.5))]
 for t in kicks:
     drums.add(kick(), t, 0.95)
-for k in range(14):
+for k in range(int(HERO - 3.5) + 1):
     t = 3.5 + k
+    if t >= HERO:
+        break
     c = clap()
     drums.add(c, t, 0.34)
     send.add(c, t, 0.12)
-for i in range(int((17 - 3) / 0.125)):
+for i in range(int((HERO - 3) / 0.125)):
     t = 3 + i * 0.125
     pos = i % 4
     vel = (0.07, 0.035, 0.11, 0.045)[pos]
     drums.add(hat(0.05, 100), t, vel, pan=0.22)
     if pos == 2:
         drums.add(hat(0.28, 15), t, 0.07, pan=-0.15)
-for t0 in (3.0, 8.0, 13.0):
+for t0 in (3.0, 8.0, 13.0, 17.0):
     cr = crash()
     drums.add(cr, t0, 0.15)
     send.add(cr, t0, 0.05)
-for t0, t1 in ((7.5, 8.0), (12.5, 13.0)):
+for t0, t1 in ((7.5, 8.0), (12.5, 13.0), (16.5, 17.0), (HERO - 0.5, HERO)):
     steps = int((t1 - t0) / 0.0625)
     for i in range(steps):
         c = clap(0.12)
         drums.add(c, t0 + i * 0.0625, 0.08 + 0.2 * i / steps, pan=0.1 * (-1) ** i)
 rc = crash(1.0)[::-1] * np.linspace(0, 1, SR)
-drums.add(rc, 16.0, 0.13)
+drums.add(rc, HERO - 1.0, 0.13)
 
-for k in range(14):
+for k in range(int(HERO - 3)):
     t0 = 3.0 + k
     name = MAIN[k % 4]
     for off in (0.0, 0.375, 0.75):
@@ -299,18 +305,20 @@ for k in range(14):
             send.add(pl, t0 + i * 0.125, 0.05)
             music.add(pl, t0 + i * 0.125 + 0.375, 0.025, pan=-pan)
 
-# Hero 17-20s: calm, no drums, warm resolve
-music.add(pad([58, 62, 65, 69, 74], 1.75, att=0.05, rel=0.5, fc=2200), 17.0, 0.48)
-music.add(pad([53, 57, 60, 67, 72], 1.6, att=0.12, rel=0.9, fc=1800), 18.4, 0.48)
-music.add(bass(midi(34), 1.4), 17.0, 0.22)
-music.add(bass(midi(41), 1.4), 18.5, 0.2)
-for i, m in enumerate((77, 81, 84, 86, 84, 81, 77, 76, 77, 81, 84, 88)):
-    t = 17.0 + i * 0.25
+# Hero: calm, no drums, warm resolve (Bbmaj7 -> Fadd9)
+music.add(pad([58, 62, 65, 69, 74], 2.2, att=0.05, rel=0.6, fc=2200), HERO, 0.48)
+music.add(pad([53, 57, 60, 67, 72], DUR - HERO - 1.9, att=0.12, rel=1.2, fc=1800), HERO + 1.9, 0.48)
+music.add(bass(midi(34), 1.9), HERO, 0.22)
+music.add(bass(midi(41), DUR - HERO - 2.0), HERO + 2.0, 0.2)
+for i, m in enumerate((77, 81, 84, 86, 84, 81, 77, 76, 77, 81, 84, 88, 86, 84, 81, 77, 81, 84)):
+    t = HERO + i * 0.25
+    if t > DUR - 0.5:
+        break
     pl = pluck(m, 0.45, 1.2)
-    music.add(pl, t, 0.1 * (1 - i / 16), pan=0.35 * (-1) ** i)
+    music.add(pl, t, 0.1 * (1 - i / 24), pan=0.35 * (-1) ** i)
     send.add(pl, t, 0.07)
-drums.add(kick(0.6, 40, 120), 17.0, 0.5)
-for t, f in ((17.0, midi(89)), (18.5, midi(84))):
+drums.add(kick(0.6, 40, 120), HERO, 0.5)
+for t, f in ((HERO, midi(89)), (HERO + 2.0, midi(84))):
     b = bell(f, 1.6, 0.8)
     sfx.add(b, t, 0.16)
     send.add(b, t, 0.14)
@@ -390,6 +398,19 @@ for t, m in zip(TL['sparkles'], (96, 100, 98, 103)):
     send.add(b, t, 0.05)
 sfx.add(sweep(0.6, 4000, 11000, 'hump', 0.3), TL['shine'], 0.05)
 
+for i, t in enumerate(TL['bundle']):
+    sfx.add(sweep(0.2, 1800, 500, 'hump', 0.5), t - 0.17, 0.08)
+    sfx.add(thud(0.25), t, 0.3)
+    sfx.add(paper(0.1), t, 0.12, pan=0.2 * (-1) ** i)
+sfx.add(sweep(0.26, 3000, 500, 'rise', 0.5), TL['bundleStampStart'], 0.12)
+sfx.add(st, TL['bundleStamp'], 0.6)
+sfx.add(snap(), TL['bundleStamp'], 0.24)
+send.add(st, TL['bundleStamp'], 0.1)
+for t, m in zip(TL['bundleSparkles'], (96, 100, 98, 103)):
+    b = bell(midi(m), 0.5, 0.4)
+    sfx.add(b, t, 0.05, pan=0.4 * rng.uniform(-1, 1))
+    send.add(b, t, 0.05)
+
 # ---------------------------------------------------------------- reverb + master
 def make_ir(d=1.5, decay=3.4):
     t = ts(d)
@@ -406,9 +427,53 @@ ir = make_ir()
 wet = np.vstack([signal.fftconvolve(send.x[c], ir[c])[:N] for c in range(2)])
 wet = hp(wet, 250)
 
-mix = drums.x + music.x * duck + sfx.x + 0.55 * wet
-mix = hp(mix, 28)
-mix = mix + 0.06 * hp(mix, 3000)  # a touch of air
+# ---------------------------------------------------------------- voiceover
+vo_path = os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])), TL['vo']['file'])
+raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', vo_path, '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'],
+                     capture_output=True, check=True).stdout
+vo = hp(np.frombuffer(raw, dtype=np.float32).astype(np.float64), 85)
+vo = norm(vo, 0.9)
+# gentle 2.5:1 compression above -26 dBFS RMS to even out the read
+rms = np.sqrt(uniform_filter1d(vo ** 2, int(0.03 * SR))) + 1e-9
+thr = 10 ** (-26 / 20)
+vo = vo * np.where(rms > thr, (rms / thr) ** (1 / 2.5 - 1), 1.0)
+vo = vo + 0.08 * hp(vo, 4000)  # a little presence
+vobus = Bus()
+vobus.add(vo, TL['vo']['offset'], 1.0)
+
+# Ducking envelope: fast attack, ~300 ms release, follows the voice
+lvl = maximum_filter1d(np.abs(vobus.x[0]), int(0.03 * SR))
+lvl = uniform_filter1d(lvl, int(0.12 * SR))
+lvl = np.clip(lvl / (np.percentile(lvl[lvl > 1e-4], 60) + 1e-9), 0, 1)
+vduck = lambda depth: 1 - depth * lvl
+
+bed = drums.x * vduck(0.45) + music.x * duck * vduck(0.6) + sfx.x * vduck(0.3) + 0.55 * wet * vduck(0.6)
+bed = hp(bed, 28)
+bed = bed + 0.06 * hp(bed, 3000)  # a touch of air
+
+
+def write(path, x):
+    from scipy.io import wavfile
+    wavfile.write(path, SR, x.T.astype(np.float32))
+
+
+def lufs(path):
+    r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', path, '-af', 'ebur128=peak=true', '-f', 'null', '-'],
+                       capture_output=True, text=True).stderr
+    i = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', r)[-1])
+    tp = float(re.findall(r'Peak:\s+(-?[\d.]+) dBFS', r)[-1])
+    return i, tp
+
+
+# Balance stems: voice ~8.5 dB above the (ducked) bed
+tmp = OUT + '.stem.wav'
+write(tmp, vobus.x)
+vo_i, _ = lufs(tmp)
+write(tmp, bed)
+bed_i, _ = lufs(tmp)
+os.remove(tmp)
+print(f'stems: voice {vo_i:.1f} LUFS, bed {bed_i:.1f} LUFS')
+mix = vobus.x * 10 ** ((-15.5 - vo_i) / 20) + bed * 10 ** ((-24.0 - bed_i) / 20)
 fade = np.ones(N)
 fl = int(0.5 * SR)
 fade[-fl:] = np.linspace(1, 0, fl) ** 1.5
@@ -423,19 +488,6 @@ def limiter(x, ceiling):
     g = uniform_filter1d(g, size=look)
     g = minimum_filter1d(g, size=3)
     return np.clip(x * g, -ceiling, ceiling)
-
-
-def lufs(path):
-    r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', path, '-af', 'ebur128=peak=true', '-f', 'null', '-'],
-                       capture_output=True, text=True).stderr
-    i = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', r)[-1])
-    tp = float(re.findall(r'Peak:\s+(-?[\d.]+) dBFS', r)[-1])
-    return i, tp
-
-
-def write(path, x):
-    from scipy.io import wavfile
-    wavfile.write(path, SR, x.T.astype(np.float32))
 
 
 TARGET = -14.0
