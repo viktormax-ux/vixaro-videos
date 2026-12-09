@@ -1,7 +1,7 @@
 """Тиха глава · Таблетът — film 11, from the user's own prompt.
 Sound as the prompt asks: a soft "whoomp" as the screen lights up, a tense low drone and quick clock ticks while
 the notes swirl, a rising whoosh, then everything cuts to silence for a beat as the cover lifts off; then one warm
-electric-piano note, slow breathing and a warm pad. The voice (vo.mp3, ElevenLabs „Boris“) is placed in two parts
+electric-piano note, slow breathing and a warm pad. The voice (vo.mp3, ElevenLabs „Milena“) is placed in two parts
 around that silence (timeline.js: split, shift)."""
 import sys, os, subprocess
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '../../lib'))
@@ -102,7 +102,7 @@ else:
     print('no vo.mp3 yet: music and effects only')
 S.bus *= db(-2); S.fx *= db(-2)
 
-mk = [(0, -11), (DUR - 1.4, -11), (DUR, -22)]
+mk = [(0, -9), (DUR - 1.4, -9), (DUR, -20)]
 if os.path.exists(vo_mp3):
     rms = lambda x: 20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-12)
     spoken = np.zeros(S.n, bool)
