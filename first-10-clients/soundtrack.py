@@ -281,27 +281,73 @@ def paper(dur=0.45, seed=5):
     return out * 0.6
 
 
-# ------------------------------------------------------------------ timeline constants (from render.py)
+# ------------------------------------------------------------------ timeline (from timeline.py)
 FPS = 24
-fr = lambda f: f / FPS  # noqa: E731
-T_MATCH = fr(72)          # bell -> clock match cut
-T_WHIP = fr(116)          # whip pan centre
-T_D = fr(192)             # over-shoulder phone
-T_E = fr(228)             # into the void
-T_TYPE = (fr(228 + 4), fr(228 + 28))
-T_MORPH = (fr(228 + 35), fr(228 + 53))
-T_FOLD = fr(228 + 70)
-T_FLY = fr(228 + 78)
-T_F = fr(318)             # rooftops
-T_G = fr(422)             # cafe
-T_LAND = T_G + (1.9 - 0.7) / 1.2
-T_PICK = T_G + 1.25 + (3.3 - 2.2) / 1.708
-T_PING = T_G + 1.25 + (3.95 - 2.2) / 1.708
-T_H = fr(504)
-T_RING = T_H + (2.50 - 1.55) / 1.127
-CUTS = [fr(x) for x in (557, 573, 585, 595, 604, 612)]
-HALF = [fr(579), fr(600)]
-T_J = fr(619)
+EDIT = None
+VOICE = None  # (mono np.array at SR, start seconds, speech end seconds)
+DUCK = dict(music=0.86, sfx=0.72, amb=0.6, voice=0.95)  # gain reduction under the voice
+
+
+def set_times(e):
+    """Set module-level event times from a timeline.get() edit."""
+    global DUR, N, EDIT, T_MATCH, T_WHIP, T_D, T_E, T_TYPE, T_MORPH, T_FOLD, T_FLY, T_F, T_G
+    global T_LAND, T_PICK, T_PING, T_H, T_RING, CUTS, HALF, T_J
+    fr = lambda f: f / FPS  # noqa: E731
+    EDIT = e
+    seg = e["seg"]
+    DUR = e["total"] / FPS
+    N = int(SR * DUR)
+    e0 = seg["E"][0]
+    v = e["void"]
+    T_MATCH = fr(seg["A"][1])                 # bell -> clock match cut
+    T_WHIP = fr(seg["C"][0])                  # whip pan centre
+    T_D = fr(seg["D"][0])                     # over-shoulder phone
+    T_E = fr(e0)                              # into the void
+    T_TYPE = (fr(e0 + v["type"][0]), fr(e0 + v["type"][1]))
+    T_MORPH = (fr(e0 + v["morph"][0]), fr(e0 + v["morph"][1]))
+    T_FOLD = fr(e0 + v["fold"][0])
+    T_FLY = fr(e0 + v["fold"][1] + 1)
+    T_F = fr(seg["F"][0])                     # rooftops
+    T_G = fr(seg["G"][0])                     # cafe
+    T_LAND = e["G_t_of"](1.9)
+    T_PICK = e["G_t_of"](3.3)
+    T_PING = e["G_t_of"](3.95)
+    T_H = fr(seg["H"][0])
+    T_RING = e["t_ring"]
+    CUTS = [fr(m[0]) for m in e["montage"]]
+    HALF = [fr(x) for x in e["half"]]
+    T_J = fr(seg["J"][0])
+
+
+def _init_default():
+    import timeline as TL
+    set_times(TL.get("short"))
+
+
+_init_default()
+
+
+def duck_envelope(v, n_out, start, hold=0.25, att=0.05, rel=0.45):
+    """0..1 envelope that is 1 while the voice speaks (smoothed), aligned to the mix."""
+    hop = int(0.01 * SR)
+    nb = len(v) // hop
+    r = np.sqrt((v[: nb * hop].reshape(nb, hop) ** 2).mean(1))
+    gate = (r > r.max() * 10 ** (-32 / 20)).astype(float)
+    k = int(hold / 0.01)
+    gate = np.convolve(gate, np.ones(2 * k + 1), mode="same") > 0
+    out = np.zeros(nb)
+    g = 0.0
+    ka, kr = 1 - np.exp(-0.01 / att), 1 - np.exp(-0.01 / rel)
+    for i in range(nb):
+        x = float(gate[i])
+        g += (ka if x > g else kr) * (x - g)
+        out[i] = g
+    env = np.zeros(n_out)
+    i0 = int(start * SR)
+    e = np.repeat(out, hop)
+    n = min(len(e), n_out - i0)
+    env[i0:i0 + n] = e[:n]
+    return env
 
 
 def build(clipaudio):
@@ -382,14 +428,16 @@ def build(clipaudio):
     rb = rb[-int((T_RING - T_PING - 0.35) * SR):]
     sfx.add(rb * np.linspace(0, 1, len(rb)) ** 2, T_RING - len(rb) / SR, 0.55)
     # HERO: slow-motion bell
-    sfx.add(shop_bell(780, 1.0, 2.6, strikes=((0, 1.0), (0.32, 0.45), (0.62, 0.25))), T_RING, 0.95)
+    sfx.add(shop_bell(780, 1.0, 2.6, strikes=((0, 1.0), (0.32, 0.45), (0.62, 0.25))), T_RING,
+            0.95 if VOICE is None else 0.75)
     sfx.add(boom(0.6, 2.6), T_RING)
     sfx.add(bell(midi(nm("C6")), 0.14, 0.6, 0.3), T_RING + 0.03, pan=0.6)  # counter "1"
     # montage: bell on every cut, accelerating, slightly different pitches
     pitches = [1040, 1110, 990, 1170, 1060, 1240]
     for k, (tm, f0) in enumerate(zip(CUTS, pitches)):
-        sfx.add(shop_bell(f0, 0.62, 0.7 - 0.06 * k, strikes=((0, 1.0), (0.1, 0.4))), tm, pan=(-0.3 if k % 2 else 0.3))
-        sfx.add(filt(kick(0.45), "highpass", 50), tm)
+        vo = 0.62 if VOICE is not None else 1.0  # leave room for the narration
+        sfx.add(shop_bell(f0, 0.62 * vo, 0.7 - 0.06 * k, strikes=((0, 1.0), (0.1, 0.4))), tm, pan=(-0.3 if k % 2 else 0.3))
+        sfx.add(filt(kick(0.45 * vo), "highpass", 50), tm)
     for tm in HALF:
         sfx.add(bell(midi(nm("G6")), 0.15, 0.4, 0.3), tm, pan=0.6)
     # tenth customer: final warm bell as the last shot starts
@@ -468,18 +516,40 @@ def build(clipaudio):
     for k, m in enumerate(["G6", "E6", "D7", "B6", "G6", "C7"]):
         music.add(glass(nm(m), 0.05, 0.6), T_J + 0.9 + k * 0.42, pan=0.6 * np.sin(k * 1.7))
 
+    if VOICE is not None:
+        # musical button once the narration has finished
+        t_end = VOICE[1] + VOICE[2]
+        for n_ in ("C4", "E4", "G4", "C5"):
+            music.add(piano(nm(n_), 2.5, 0.38), t_end + 0.15, 0.7)
+        sfx.add(shop_bell(1040, 0.22, 1.2, strikes=((0, 1.0), (0.25, 0.4))), t_end + 0.2, pan=-0.2)
+
     # ---------------- mix
     m = reverb(music.x, IR_HALL, 0.28)
     s = reverb(sfx.x, IR_ROOM, 0.18) * 0.82 + reverb(sfx.x, IR_HALL, 1.0) * 0.12
     a = amb.x
-    mix = m * 0.95 + s * 1.0 + a * 1.0
+    if VOICE is None:
+        mix = m * 0.95 + s * 1.0 + a * 1.0
+    else:
+        v, start, _ = VOICE
+        v = filt(v, "highpass", 80)
+        hop = int(0.01 * SR)
+        nb = len(v) // hop
+        r = np.sqrt((v[: nb * hop].reshape(nb, hop) ** 2).mean(1))
+        active = r[r > r.max() * 10 ** (-32 / 20)]
+        v = v * (0.13 / np.sqrt((active ** 2).mean()))
+        env = duck_envelope(v, N, start)[:, None]
+        vb = Bus()
+        vb.add(v, start, 1.0, pan=0.0)
+        mix = m * 0.95 * (1 - DUCK["music"] * env) + s * (1 - DUCK["sfx"] * env) + a * (1 - DUCK["amb"] * env) \
+            + vb.x * DUCK["voice"]
     # gentle master: low cut + low shelf, soft clip, fade
     mix = filt(mix, "highpass", 38, order=4)
     low = filt(mix, "lowpass", 120)
     mix = mix - 0.35 * low
     peak = np.abs(mix).max()
     mix = mix / peak * 0.9
-    mix = np.tanh(mix * 1.3) / np.tanh(1.3)
+    drive = 1.3 if VOICE is None else 1.08
+    mix = np.tanh(mix * drive) / np.tanh(drive)
     fade = int(0.6 * SR)
     mix[-fade:] *= np.linspace(1, 0, fade)[:, None] ** 1.5
     mix[: int(0.02 * SR)] *= np.linspace(0, 1, int(0.02 * SR))[:, None]
@@ -487,8 +557,30 @@ def build(clipaudio):
 
 
 if __name__ == "__main__":
-    mix, m, s, a = build(sys.argv[1])
-    sf.write(sys.argv[2], mix.astype(np.float32), SR, subtype="FLOAT")
+    import argparse
+
+    import timeline as TL
+
+    ap = argparse.ArgumentParser()
+    ap.add_argument("clipaudio")
+    ap.add_argument("out")
+    ap.add_argument("--edit", default="short", choices=sorted(TL.EDITS))
+    ap.add_argument("--voice", help="mono/stereo WAV at 48 kHz with the narration")
+    args = ap.parse_args()
+    ed = TL.get(args.edit)
+    set_times(ed)
+    if args.voice:
+        vx, vsr = sf.read(args.voice)
+        assert vsr == SR, "resample the voice to 48 kHz first"
+        if vx.ndim > 1:
+            vx = vx.mean(1)
+        hop = int(0.01 * SR)
+        nb = len(vx) // hop
+        rr = np.sqrt((vx[: nb * hop].reshape(nb, hop) ** 2).mean(1))
+        speech_end = np.where(rr > rr.max() * 10 ** (-40 / 20))[0][-1] * 0.01
+        VOICE = (vx, ed["voice"]["start"], speech_end)
+    mix, m, s, a = build(args.clipaudio)
+    sf.write(args.out, mix.astype(np.float32), SR, subtype="FLOAT")
     for name, x in (("music", m), ("sfx", s), ("amb", a)):
         r = 20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-12)
         print(name, f"rms {r:.1f} dBFS (pre-master)")

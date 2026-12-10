@@ -1,7 +1,8 @@
-"""Edit, grade and render the 30 s vertical reel "Първите 10 клиента".
+"""Edit, grade and render the vertical reel "Първите 10 клиента".
 
-Usage: python3 render.py RAW_DIR OUT.mp4 [--from F --to F] [--still F ...]
-Video only (audio is built by soundtrack.py and muxed afterwards).
+Usage: python3 render.py RAW_DIR OUT.mp4 [--edit short|long] [--from F --to F] [--still F ...]
+Video only (audio is built by soundtrack.py and muxed afterwards). The cut lists
+live in timeline.py: "short" is the 30 s cut, "long" the 43.5 s voiceover cut.
 """
 import argparse
 import math
@@ -13,29 +14,11 @@ import cv2
 import numpy as np
 
 import mograph as M
+import timeline as TL
 
 FPS = 24
 W, H = 1080, 1920
-TOTAL = 720
-
-# segment boundaries in frames
-SEG = {
-    "A": (0, 72), "B": (72, 116), "C": (116, 192), "D": (192, 228), "E": (228, 318),
-    "F": (318, 422), "G": (422, 504), "H": (504, 557), "I": (557, 619), "J": (619, 720),
-}
-MONTAGE = [  # (start, end, clip, src_start)
-    (557, 573, "08_door", 0.15),
-    (573, 585, "09_bag", 1.15),
-    (585, 595, "10_handshake", 1.00),
-    (595, 604, "11_parcel", 2.00),
-    (604, 612, "06_cafe", 4.60),
-    (612, 619, "08_door", 1.70),
-]
-WHIP = (112, 120)  # frames of the clock -> counter whip pan
-# customer counter: (frame, value)
-COUNTER_STEPS = [(525, 1), (557, 2), (573, 3), (579, 4), (585, 5), (595, 6), (600, 7),
-                 (604, 8), (612, 9), (619, 10)]
-CUT_FLASH = [557, 573, 585, 595, 604, 612, 619]
+E = TL.get("short")  # replaced in main()
 
 RAW = "raw"
 
@@ -85,85 +68,99 @@ def ease_in(u, p=3):
 
 
 # ------------------------------------------------------------------ shots
+def seg_t(f, k):
+    return (f - E["seg"][k][0]) / FPS
+
+
+def in_seg(f, k):
+    a, b = E["seg"][k]
+    return a <= f < b
+
+
 def shot(f):
     """Return (rgb float image, warmth) for global frame f, before grading."""
-    if SEG["A"][0] <= f < SEG["A"][1]:
-        t = (f - SEG["A"][0]) / FPS
-        img = sample("01_bell", 0.2 + t)
+    if in_seg(f, "A"):
+        p = E["A"]
+        img = sample("01_bell", p["src0"] + seg_t(f, "A") * p["speed"])
         # accelerate the push-in for the match cut: bell lands where the clock will be
-        u = ease_in((f - 58) / 14, 2.2) if f >= 58 else 0.0
-        img = zoom(img, 1 + 0.36 * u, 0, 912)
-        return img, -0.7
-    if WHIP[0] <= f < WHIP[1]:
+        z0 = E["seg"]["A"][1] - p["zoom_frames"]
+        u = ease_in((f - z0) / p["zoom_frames"], 2.2) if f >= z0 else 0.0
+        return zoom(img, 1 + p["zmax"] * u, 0, 912), -0.7
+    if E["whip"][0] <= f < E["whip"][1]:
         return whip(f), -0.68
-    if SEG["B"][0] <= f < SEG["B"][1]:
+    if in_seg(f, "B"):
         return clock(f), -0.75
-    if SEG["C"][0] <= f < SEG["C"][1]:
+    if in_seg(f, "C"):
         return counter_phone(f), -0.6
-    if SEG["D"][0] <= f < SEG["D"][1]:
-        t = (f - SEG["D"][0]) / FPS
-        img = sample("04_phone_push", 0.5 + t * 1.633)
-        k = f - (SEG["D"][1] - 12)
+    if in_seg(f, "D"):
+        p = E["D"]
+        img = sample("04_phone_push", p["src0"] + seg_t(f, "D") * p["speed"])
+        k = f - (E["seg"]["D"][1] - p["zoom_frames"])
         if k >= 0:
-            img = zoom(img, 1 + 0.75 * ease_in(k / 12, 2.5), 540, 980)
+            img = zoom(img, 1 + 0.75 * ease_in(k / p["zoom_frames"], 2.5), 540, 980)
             bright = [0, 0, 0, 0, 0, 0, 0, 0.05, 0.15, 0.35, 0.6, 0.85][k]
             img = img * (1 - bright) + np.array([0.93, 0.98, 1.0], np.float32) * bright
         return img, -0.5
-    if SEG["E"][0] <= f < SEG["E"][1]:
-        return VOID.render(f - SEG["E"][0]), None
-    if SEG["F"][0] <= f < SEG["F"][1]:
-        t = (f - SEG["F"][0]) / FPS
-        img = sample("05_airplane_fpv", 0.15 + t * 1.327)
-        k = f - SEG["F"][0]
+    if in_seg(f, "E"):
+        return VOID.render(f - E["seg"]["E"][0]), None
+    if in_seg(f, "F"):
+        p = E["F"]
+        img = sample("05_airplane_fpv", p["src0"] + seg_t(f, "F") * p["speed"])
+        k = f - E["seg"]["F"][0]
         if k < 4:
             a = [0.85, 0.5, 0.22, 0.07][k]
             img = img * (1 - a) + np.array([1.0, 0.95, 0.86], np.float32) * a
         return img, 0.45
-    if SEG["G"][0] <= f < SEG["G"][1]:
-        t = (f - SEG["G"][0]) / FPS
-        src = 0.7 + t * 1.2 if t < 1.25 else 2.2 + (t - 1.25) * 1.708
-        img = sample("06_cafe", src)
-        k = f - (SEG["G"][1] - 26)
+    if in_seg(f, "G"):
+        img = sample("06_cafe", TL.g_src(E, seg_t(f, "G")))
+        n = E["G"]["push_frames"]
+        k = f - (E["seg"]["G"][1] - n)
         if k >= 0:
-            img = zoom(img, 1 + 0.24 * ease_io(k / 26), 400, 930)
+            img = zoom(img, 1 + 0.24 * ease_io(k / n), 400, 930)
         return img * (1 - 0.18 * LEAK[..., None]) + LEAK[..., None] * np.array([0.32, 0.17, 0.05], np.float32), 1.1
-    if SEG["H"][0] <= f < SEG["H"][1]:
-        t = (f - SEG["H"][0]) / FPS
-        img = sample("07_bell_ring", 1.55 + t * 1.127)
-        w = -0.35 + 1.0 * ease_io((t - 0.75) / 0.6)
+    if in_seg(f, "H"):
+        p = E["H"]
+        t = seg_t(f, "H")
+        img = sample("07_bell_ring", p["src0"] + t * p["speed"])
+        w = -0.35 + 1.0 * ease_io((t - p["warm_t0"]) / 0.6)
         return img, w
-    if SEG["I"][0] <= f < SEG["I"][1]:
-        for (a, b, name, s0) in MONTAGE:
+    if in_seg(f, "I"):
+        for (a, b, name, s0) in E["montage"]:
             if a <= f < b:
-                t = (f - a) / FPS
-                img = sample(name, s0 + t)
+                img = sample(name, s0 + (f - a) / FPS)
                 if name == "06_cafe":
                     img = zoom(img, 1.18, 400, 930)
                 else:
                     img = zoom(img, 1.0 + 0.06 * (f - a) / (b - a), W / 2, H / 2)
                 return img, 0.6
-    if SEG["J"][0] <= f < SEG["J"][1]:
-        t = (f - SEG["J"][0]) / FPS
-        img = sample("12_final", 1.2 + t * 1.129)
+    if in_seg(f, "J"):
+        p = E["J"]
+        t = seg_t(f, "J")
+        src = p["src0"] + t * p["speed"]
+        img = sample("12_final", min(src, p["src_end"]))
+        if p["push"] and src > p["src_end"]:
+            t_hold = (src - p["src_end"]) / p["speed"]
+            hold_len = (E["seg"]["J"][1] - E["seg"]["J"][0]) / FPS - (p["src_end"] - p["src0"]) / p["speed"]
+            img = zoom(img, 1 + p["push"] * ease_io(t_hold / hold_len * 1.0) , 530, 1150)
         return img, 0.65
     raise ValueError(f)
 
 
 def clock(f):
-    t = (f - SEG["B"][0]) / FPS
-    img = sample("02_clock", 0.4 + t)
+    t = seg_t(f, "B")
+    img = sample("02_clock", E["B"]["src0"] + t * E["B"]["speed"])
     u = ease_io(t / 0.9)
     z = 1.18 + (1.0 - 1.18) * u
     return zoom(img, z, 1080, 902)
 
 
 def counter_phone(f):
-    t = (f - SEG["C"][0]) / FPS
-    return sample("03_counter_phone", 0.4 + t)
+    return sample("03_counter_phone", E["C"]["src0"] + seg_t(f, "C") * E["C"]["speed"])
 
 
 def whip(f):
-    p = (f - (WHIP[0] - 0.5)) / (WHIP[1] - WHIP[0])
+    w0, w1 = E["whip"]
+    p = (f - (w0 - 0.5)) / (w1 - w0)
     a = clock(f)
     b = counter_phone(f)
     off = ease_io(p) * W
@@ -228,13 +225,13 @@ def finish(img, f):
 
 def counter_state(f):
     val, since = 0, 0
-    for (fr, v) in COUNTER_STEPS:
+    for (fr, v) in E["counter"]:
         if f >= fr:
             val, since = v, f - fr
     if val == 0:
         return 0, 0, 0.0
     alpha = 1.0
-    j0 = SEG["J"][0]
+    j0 = E["seg"]["J"][0]
     if f >= j0 + 16:
         alpha = max(0.0, 1 - (f - j0 - 16) / 12)
     return val, since, alpha
@@ -243,7 +240,7 @@ def counter_state(f):
 def frame(f):
     img, w = shot(f)
     img = grade(img, w)
-    if f in CUT_FLASH:
+    if f in E["cut_flash"]:
         img = img * 1.12 + 0.02
     val, since, alpha = counter_state(f)
     if val:
@@ -256,16 +253,21 @@ CTR = None
 
 
 def main():
-    global RAW, VOID, CTR
+    global RAW, VOID, CTR, E
     ap = argparse.ArgumentParser()
     ap.add_argument("raw")
     ap.add_argument("out")
+    ap.add_argument("--edit", default="short", choices=sorted(TL.EDITS))
     ap.add_argument("--from", dest="f0", type=int, default=0)
-    ap.add_argument("--to", dest="f1", type=int, default=TOTAL)
+    ap.add_argument("--to", dest="f1", type=int, default=None)
     ap.add_argument("--still", type=int, nargs="*")
     a = ap.parse_args()
     RAW = a.raw
-    VOID = M.Void()
+    E = TL.get(a.edit)
+    if a.f1 is None:
+        a.f1 = E["total"]
+    v = E["void"]
+    VOID = M.Void(n=v["n"], type=v["type"], morph=v["morph"], fold=v["fold"])
     CTR = M.Counter()
     if a.still:
         for f in a.still:

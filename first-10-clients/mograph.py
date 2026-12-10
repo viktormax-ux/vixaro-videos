@@ -114,7 +114,8 @@ def paste_glyph(canvas, g, x, y_base, asc, alpha, scale=1.0):
 
 # ---------------------------------------------------------------- void scene
 class Void:
-    def __init__(self, seed=7):
+    def __init__(self, seed=7, n=E_FRAMES, type=(4, 28), morph=(35, 53), fold=(70, 77)):
+        self.n, self.k_type, self.k_morph, self.k_fold = n, type, morph, fold
         rnd = random.Random(seed)
         self.small = 50
         self.big = 94
@@ -173,7 +174,7 @@ class Void:
         return polys, crease
 
     def render(self, i):
-        """Return float32 RGB frame for void frame index i (0..E_FRAMES-1)."""
+        """Return float32 RGB frame for void frame index i (0..self.n-1)."""
         t = i / 24.0
         img = self.bg.copy()
         text = np.zeros((H, W), np.float32)
@@ -181,7 +182,7 @@ class Void:
         lines = np.zeros((H, W), np.float32)
 
         # slow camera drift: everything scales about centre
-        drift = 1.0 + 0.035 * (i / E_FRAMES)
+        drift = 1.0 + 0.035 * (i / self.n)
 
         def D(x, y):
             return (W / 2 + (x - W / 2) * drift, H * 0.45 + (y - H * 0.45) * drift)
@@ -194,9 +195,10 @@ class Void:
         dl = cv2.GaussianBlur(dl, (0, 0), 1.6)
 
         n = len(self.long)
-        TYPE_START, TYPE_END = 4, 28
-        MORPH_START, MORPH_END = 35, 53
-        FOLD_START, FOLD_END = 70, 77
+        TYPE_START, TYPE_END = self.k_type
+        MORPH_START, MORPH_END = self.k_morph
+        FOLD_START, FOLD_END = self.k_fold
+        fly_len = max(8, self.n - FOLD_START - 9)
         typed = int(np.clip((i - TYPE_START) / (TYPE_END - TYPE_START), 0, 1) * n)
 
         # ---- long generic text (typing, then dim, then dissolve)
@@ -266,7 +268,7 @@ class Void:
         if i >= FOLD_START + 4:  # plane emerges as the sentence collapses
             v = (i - FOLD_START - 4)
             grow = ease_out(v / 5)
-            fly = min(1.0, max(0, v - 4) / 11) ** 2
+            fly = min(1.0, max(0, v - 4) / fly_len) ** 2
             cx = W / 2 + fly * 620
             cy = H * 0.47 - fly * 760 + math.sin(fly * math.pi) * 60
             s = (40 + 150 * grow) * (1 - 0.65 * fly)
@@ -313,8 +315,8 @@ class Void:
             a = 1 - ease_out(i / 7)
             img = img * (1 - a) + np.array([0.93, 0.98, 1.0], np.float32) * a
         # exit flash into the rooftops shot
-        if i >= E_FRAMES - 3:
-            a = [0.3, 0.65, 0.95][i - (E_FRAMES - 3)]
+        if i >= self.n - 3:
+            a = [0.3, 0.65, 0.95][i - (self.n - 3)]
             img = img * (1 - a) + np.array([1.0, 0.95, 0.86], np.float32) * a
         return np.clip(img, 0, 1.4)
 
