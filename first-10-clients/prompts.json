@@ -1,0 +1,54 @@
+{
+ "style": "Cinematic vertical 9:16 premium commercial shot, high-end digital cinema look, anamorphic 35mm lens, shallow depth of field, soft film grain, warm amber practical lights against cold teal shadows. Small independent shop in an old European city. No faces visible: only hands, silhouettes from behind, objects. Smooth precise camera movement, no jitter, no morphing, photorealistic textures. No signs, no brand names, no logos, no captions.",
+ "clips": {
+  "01_bell": {
+   "dur": 5,
+   "p": "Extreme macro close-up of a small brass shop door bell hanging perfectly still on a curled bracket above a glass shop door. One single sunbeam cuts diagonally through the dark interior, dust particles floating slowly inside it. A tiny delicate spider web stretches from the bell to the wooden door frame, its silk threads catching the light. Very slow, steady push-in toward the bell. Absolute stillness. Quiet, melancholic mood. Mostly cold teal shadows with the amber sunbeam."
+  },
+  "02_clock": {
+   "dur": 3,
+   "p": "Close-up of a round vintage brass wall clock centered in the frame, inside an empty quiet shop. The thin second hand ticks forward. Very slow push-in. Cold teal ambient light with a faint amber rim on the brass. Melancholic, still, lonely."
+  },
+  "03_counter_phone": {
+   "dur": 5,
+   "p": "A wooden shop counter with a beautifully arranged product display: handmade ceramics, candles, kraft-wrapped gifts, all under perfect warm spotlights, while the aisles behind are empty and dim. In the foreground a hand holds a smartphone with an empty, almost blank messaging inbox and swipes down to refresh; nothing arrives. The thumb hesitates and taps again nervously. Cold teal light from the screen on the fingers. Slow dolly toward the phone."
+  },
+  "04_phone_push": {
+   "dur": 3,
+   "p": "Seen from behind over a shoulder, in a dim shop, a hand holds a smartphone with a softly glowing white screen. The camera pushes smoothly and continuously straight into the phone screen until the cold white-blue glow completely fills the entire frame. Teal shadows around the edges."
+  },
+  "05_airplane_fpv": {
+   "dur": 6,
+   "p": "A folded white paper airplane glides out of an open old wooden shop window and flies over terracotta rooftops of a European city at golden hour. FPV drone camera follows close behind it in one continuous fast shot, swooping low between chimneys, church towers and narrow streets, banking with the airplane. Warm amber sunlight and lens flares, cool teal shadows in the streets below. Energetic, breathtaking, perfectly stabilized motion."
+  },
+  "06_cafe": {
+   "dur": 6,
+   "p": "A folded white paper airplane glides into frame and lands softly on a small round marble cafe table on a sunny terrace, right next to a cup of espresso on a saucer. A hand with no face visible reaches in and picks up a smartphone lying face-down on the table; the screen lights up with a bright new message notification, casting a soft glow onto the ceramic cup. Warm amber golden-hour light, very shallow depth of field, macro detail."
+  },
+  "07_bell_ring": {
+   "dur": 4,
+   "p": "Extreme macro, dramatic slow motion: the thin spider web between a brass shop door bell and the wooden door frame stretches and snaps as the glass door swings open. The brass bell swings and rings, light glinting across the metal, dust particles swirling in a warm sunbeam. High frame rate slow-motion look. Warm amber light floods in and the teal shadows recede."
+  },
+  "08_door": {
+   "dur": 3,
+   "p": "A glass shop door with a small brass bell swings open, a customer seen only as a silhouette from behind steps inside, warm amber light spilling in from the street. Quick energetic handheld-smooth push forward."
+  },
+  "09_bag": {
+   "dur": 3,
+   "p": "Close-up of two pairs of hands over a wooden shop counter: one hand passes a kraft paper shopping bag with tissue paper to the other hand. No faces. Warm amber light, quick confident motion."
+  },
+  "10_handshake": {
+   "dur": 3,
+   "p": "Close-up of two hands meeting in a warm firm handshake over a wooden shop counter. No faces, only hands and sleeves. Warm amber light, shallow depth of field, a subtle push-in."
+  },
+  "11_parcel": {
+   "dur": 3,
+   "p": "Top-down close-up of hands quickly packing a kraft cardboard parcel on a wooden workbench: folding tissue paper, closing the box and tying it with twine. Warm amber lamp light, efficient energetic motion."
+  },
+  "12_final": {
+   "dur": 6,
+   "p": "Starts on a close-up of a small brass bell gently swaying above a shop door, then the camera slowly pulls back and tilts down to reveal the shop counter. On the counter a tablet stands upright displaying a book cover titled \"Първите 10 клиента\". In front of it lies a small handwritten paper price tag on a string that reads \"BOOK15\". Warm golden light now fills the cozy room. Calm, confident ending, the bell still gently swaying in soft focus."
+  }
+ },
+ "style_final": "Cinematic vertical 9:16 premium commercial shot, high-end digital cinema look, anamorphic 35mm lens, shallow depth of field, soft film grain, warm amber practical lights against cold teal shadows. Small independent shop in an old European city. No faces visible: only hands, silhouettes from behind, objects. Smooth precise camera movement, no jitter, no morphing, photorealistic textures. No brand names, no logos, no captions."
+}
