@@ -1,0 +1,219 @@
+/* LOCKED IN — print styles (A4, Chromium) */
+@font-face{font-family:'Inter';font-weight:400;src:url(../fonts/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:400;font-style:italic;src:url(../fonts/inter-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:500;src:url(../fonts/inter-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:600;src:url(../fonts/inter-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:700;src:url(../fonts/inter-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'BC';font-weight:600;src:url(../fonts/barlow-condensed-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'BC';font-weight:700;src:url(../fonts/barlow-condensed-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'BC';font-weight:800;src:url(../fonts/barlow-condensed-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'JM';font-weight:500;src:url(../fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'JM';font-weight:700;src:url(../fonts/jetbrains-mono-latin-700-normal.woff2) format('woff2')}
+
+:root{--ink:#0B0D10;--ink2:#151a20;--text:#1c2128;--muted:#5d6672;--line:#dfe4e8;--panel:#f2f5f7;
+--cy:#00E5FF;--teal:#06879a;--tealbg:#e9fbfe;--bad:#d92347;--badbg:#fff0f3;}
+
+@page{size:A4;margin:17mm 17mm 19mm 17mm;
+  @bottom-left{content:"LOCKED IN  ·  THE FULL PLAN FOR YOUNG FOOTBALLERS";font:500 6.6pt 'JM';letter-spacing:.14em;color:#8a939d}
+  @bottom-right{content:counter(page);font:700 8pt 'JM';color:#0B0D10}}
+@page full{margin:0;@bottom-left{content:none}@bottom-right{content:none}}
+@page sheet{margin:12mm 13mm 15mm 13mm;
+  @bottom-left{content:"LOCKED IN  ·  PRINT ME";font:500 6.6pt 'JM';letter-spacing:.14em;color:#8a939d}
+  @bottom-right{content:counter(page);font:700 8pt 'JM';color:#0B0D10}}
+
+*{box-sizing:border-box}
+html{font:400 9.8pt/1.56 'Inter',sans-serif;color:var(--text);-webkit-print-color-adjust:exact;print-color-adjust:exact;hyphens:manual}
+body{margin:0}
+b,strong{font-weight:600;color:var(--ink)}
+em{font-style:italic}
+
+/* ---------- full-bleed pages ---------- */
+.full{page:full;width:210mm;height:297mm;position:relative;overflow:hidden;break-after:page;background:var(--ink);color:#eef2f5}
+.full .bgfx{position:absolute;inset:0}
+.full .in{position:absolute;inset:0;padding:22mm 20mm}
+
+/* cover */
+.cover .brand{font:700 8pt/1 'JM';letter-spacing:.2em;color:var(--cy)}
+.cover .title{font:800 158pt/.8 'BC';text-transform:uppercase;letter-spacing:-.01em;margin:24mm 0 0;color:#fff}
+.cover .title span{display:block}
+.cover .title .in2{color:var(--cy)}
+.cover .sub{font:700 23pt/1.05 'BC';text-transform:uppercase;letter-spacing:.02em;color:#fff;margin-top:8mm;max-width:120mm}
+.cover .feat{list-style:none;margin:7mm 0 0;padding:0;font:500 10pt/1.32 'Inter';color:#c9d3db}
+.cover .feat li{padding:1.9mm 0 1.9mm 9mm;border-top:.25mm solid #26303a;position:relative;max-width:112mm}
+.cover .feat li:last-child{border-bottom:.25mm solid #26303a}
+.cover .feat li b{color:#fff;font-weight:600}
+.cover .feat li i{position:absolute;left:0;top:2.6mm;font:700 7.5pt 'JM';color:var(--cy);font-style:normal}
+.cover .author{position:absolute;left:20mm;bottom:22mm;font:700 15pt/1 'BC';letter-spacing:.12em;text-transform:uppercase;color:#fff}
+.cover .handle{position:absolute;right:20mm;bottom:22mm;text-align:right;font:500 7.5pt/1.6 'JM';letter-spacing:.14em;color:#8f9aa5;text-transform:uppercase}
+.cover .handle b{color:var(--cy);font-weight:700}
+
+/* part openers */
+.opener .kick{font:700 8pt/1 'JM';letter-spacing:.2em;color:var(--cy)}
+.opener .num{position:absolute;right:14mm;top:6mm;font:800 270pt/1 'BC';color:transparent;-webkit-text-stroke:.6mm #1f6f7c;opacity:.9}
+.opener h1{font:800 70pt/.86 'BC';text-transform:uppercase;color:#fff;margin:72mm 0 0;max-width:150mm}
+.opener h1 em{font-style:normal;color:var(--cy)}
+.opener .deck{font:400 12.5pt/1.5 'Inter';color:#c3cdd6;max-width:130mm;margin-top:8mm}
+.opener .inpart{position:absolute;left:20mm;right:20mm;bottom:24mm}
+.opener .inpart .lab{font:700 7.5pt 'JM';letter-spacing:.18em;color:#8f9aa5;margin-bottom:3mm}
+.opener .inpart ol{list-style:none;margin:0;padding:0;columns:2;column-gap:10mm}
+.opener .inpart li{font:600 10pt/1.3 'Inter';color:#e6ecf0;padding:2.2mm 0;border-top:.25mm solid #26303a;break-inside:avoid}
+.opener .inpart li span{font:700 7.5pt 'JM';color:var(--cy);margin-right:3mm}
+
+/* ---------- running text ---------- */
+.chapter{break-before:page}
+.kicker{font:700 7.2pt/1 'JM';letter-spacing:.16em;text-transform:uppercase;color:var(--teal);margin:0 0 2.4mm}
+h2{font:800 27pt/.95 'BC';text-transform:uppercase;color:var(--ink);margin:0 0 4.5mm;letter-spacing:.003em}
+h2 em{font-style:normal;color:var(--teal)}
+h3{font:700 11pt/1.3 'Inter';color:var(--ink);margin:5.5mm 0 1.6mm;break-after:avoid}
+h3 .tag{font:700 6.8pt 'JM';letter-spacing:.12em;color:var(--teal);margin-right:2mm;vertical-align:1pt}
+h4{font:800 14pt/1 'BC';text-transform:uppercase;color:var(--ink);margin:4mm 0 1.5mm;break-after:avoid}
+p{margin:0 0 2.5mm;orphans:3;widows:3}
+.lead{font:500 11.6pt/1.5 'Inter';color:var(--ink);margin-bottom:4mm}
+ul,ol{margin:0 0 3mm;padding-left:5mm}
+li{margin-bottom:1.1mm}
+li::marker{color:var(--teal);font-weight:700}
+.small{font-size:8.4pt;line-height:1.45;color:var(--muted)}
+.muted{color:var(--muted)}
+.pb{break-before:page}
+.avoid{break-inside:avoid}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5mm}
+hr.rule{border:0;border-top:.3mm solid var(--line);margin:5mm 0}
+
+/* boxes */
+.lockit{background:var(--ink);color:#dfe6eb;border-radius:3mm;padding:5mm 6mm 3.5mm;margin:4.5mm 0;break-inside:avoid}
+.lockit .lab{font:700 7.2pt/1 'JM';letter-spacing:.18em;color:var(--cy);margin-bottom:2.6mm}
+.lockit b{color:#fff}
+.lockit ul{padding-left:4.5mm}.lockit li::marker{color:var(--cy)}
+.stop,.tip,.why{border-radius:0 2mm 2mm 0;padding:3.4mm 5mm 1.4mm;margin:3.5mm 0 4mm;break-inside:avoid}
+.stop{border-left:1.2mm solid var(--bad);background:var(--badbg)}
+.tip{border-left:1.2mm solid var(--teal);background:var(--tealbg)}
+.why{border-left:1.2mm solid var(--ink);background:var(--panel)}
+.stop .lab,.tip .lab,.why .lab{font:700 7pt/1 'JM';letter-spacing:.16em;margin-bottom:2mm;display:block}
+.stop .lab{color:var(--bad)}.tip .lab{color:var(--teal)}.why .lab{color:var(--ink)}
+.big{font:800 21pt/1.02 'BC';text-transform:uppercase;color:var(--ink);margin:5mm 0;letter-spacing:.005em}
+.big em{font-style:normal;color:var(--teal)}
+
+/* tables */
+table.t{width:100%;border-collapse:collapse;font-size:8.7pt;line-height:1.4;margin:2mm 0 4.5mm;break-inside:avoid}
+table.t th{font:700 6.6pt/1.2 'JM';letter-spacing:.1em;text-transform:uppercase;text-align:left;background:var(--ink);color:#fff;padding:2.1mm 2.4mm}
+table.t td{padding:2mm 2.4mm;border-bottom:.3mm solid var(--line);vertical-align:top}
+table.t tr:nth-child(even) td{background:#f7f9fa}
+table.t td.ex{font-weight:600;color:var(--ink)}
+table.t td.mono,table.t .mono{font:700 8pt 'JM';color:var(--ink);white-space:nowrap}
+table.t .ref{font:500 7pt 'JM';color:var(--teal)}
+table.week td{height:13mm}
+table.week td:first-child{font:700 7.5pt 'JM';color:var(--ink);width:15mm}
+.sess{display:inline-block;font:700 6.6pt/1 'JM';letter-spacing:.06em;text-transform:uppercase;border-radius:1mm;padding:1.1mm 1.6mm;margin:0 1mm 1mm 0;color:#fff;background:var(--ink)}
+.sess.s{background:#0b5f6c}.sess.p{background:#06879a}.sess.b{background:#3a4652}.sess.r{background:#8a96a2}.sess.t{background:#d92347}.sess.m{background:#0B0D10;color:var(--cy)}
+
+/* exercise cards */
+.card{display:grid;grid-template-columns:50mm 1fr;gap:5mm;border:.3mm solid var(--line);border-radius:3mm;padding:4mm;margin:0 0 4mm;break-inside:avoid;background:#fff}
+.card .fig{background:var(--panel);border-radius:2mm;display:flex;align-items:center;justify-content:center;padding:2mm;min-height:42mm}
+.card .fig svg{width:100%;height:auto;display:block}
+.card h4{margin:0 0 1.6mm}
+.pills{display:flex;gap:1.4mm;flex-wrap:wrap;margin:0 0 2.4mm}
+.pill{font:700 6.4pt/1 'JM';letter-spacing:.08em;padding:1.2mm 2mm;border:.3mm solid var(--teal);color:var(--teal);border-radius:5mm;text-transform:uppercase}
+.pill.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.card .row{display:grid;grid-template-columns:19mm 1fr;gap:2mm;margin-bottom:1.3mm;font-size:8.8pt;line-height:1.45}
+.card .row .k{font:700 6.6pt/1.9 'JM';letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.card .row.warn .k{color:var(--bad)}
+.card ol{margin:0;padding-left:4mm}.card li{margin-bottom:.6mm}
+
+/* contents */
+.toc{list-style:none;padding:0;margin:4mm 0 0}
+.toc li{display:flex;align-items:baseline;gap:3mm;padding:2.1mm 0;border-bottom:.25mm solid var(--line);margin:0}
+.toc li .t{flex:1}
+.toc li .p{font:700 8.5pt 'JM';color:var(--ink)}
+.toc li.part{border-bottom:.4mm solid var(--ink);padding-top:5mm}
+.toc li.part .t{font:800 15pt/1 'BC';text-transform:uppercase;color:var(--ink)}
+.toc li.part .n{font:700 7.5pt 'JM';color:var(--teal);width:14mm}
+.toc li.sub .t{padding-left:17mm;color:var(--text)}
+
+/* checklists + write-in lines */
+ul.check{list-style:none;padding-left:0}
+ul.check li{position:relative;padding-left:6.5mm}
+ul.check li::before{content:"";position:absolute;left:0;top:1mm;width:3.2mm;height:3.2mm;border:.35mm solid var(--ink);border-radius:.7mm}
+.lines{margin:1mm 0 3mm}
+.lines div{border-bottom:.3mm solid #c9d0d6;height:8.5mm}
+.field{font:700 6.6pt/1 'JM';letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:3mm}
+
+/* tracker sheets */
+.sheet{page:sheet;break-before:page}
+.sheet h2{font-size:23pt;margin-bottom:3mm}
+table.log{width:100%;border-collapse:collapse;font-size:8pt;break-inside:avoid}
+table.log th{font:700 6.2pt/1.2 'JM';letter-spacing:.08em;text-transform:uppercase;text-align:left;background:var(--ink);color:#fff;padding:1.8mm 2mm}
+table.log td{border:.3mm solid #c9d0d6;height:11mm;padding:1.2mm 2mm;vertical-align:top}
+table.log td.day{font:700 7.5pt 'JM';color:var(--ink);width:13mm;background:var(--panel)}
+table.log.tall td{height:15mm}
+.boxes{display:grid;grid-template-columns:1fr 1fr;gap:5mm;margin-top:4mm}
+.box{border:.3mm solid #c9d0d6;border-radius:2mm;padding:3mm 4mm;min-height:34mm}
+.box .lab{font:700 6.6pt/1 'JM';letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+
+/* figures */
+figure.wide{margin:3mm 0 4mm;background:var(--panel);border-radius:3mm;padding:4mm;break-inside:avoid}
+figure.wide figcaption{font:500 7.5pt/1.4 'JM';color:var(--muted);margin-top:2mm}
+
+/* phase bars */
+.phases{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3mm;margin:4mm 0 5mm}
+.phase{border-radius:3mm;padding:4mm 4.5mm;color:#fff;break-inside:avoid}
+.phase .w{font:700 7pt/1 'JM';letter-spacing:.14em;opacity:.8}
+.phase .n{font:800 24pt/1 'BC';text-transform:uppercase;margin:2mm 0 1.5mm}
+.phase p{font-size:8.6pt;line-height:1.45;margin:0;color:#e9f3f5}
+.phase.p1{background:#0b5f6c}.phase.p2{background:#06879a}.phase.p3{background:#0B0D10}
+.phase.p3 .n{color:var(--cy)}
+
+.endnote{font:500 7.4pt/1.45 'JM';color:var(--muted)}
+
+/* tighter session pages */
+.compact .lead{margin-bottom:2.5mm}
+.compact h3{margin:3.6mm 0 1.2mm}
+.compact table.t{margin:1mm 0 3mm}
+.compact table.t td{padding:1.45mm 2.3mm}
+.compact table.t th{padding:1.7mm 2.3mm}
+
+/* part 6 trackers */
+table.log.res td{height:11.4mm}
+table.log.res th{font-size:5.8pt}
+table.log td.hand{font:italic 400 8.4pt/1.35 'Inter';color:var(--teal)}
+.lines div{font:500 7.5pt/8.5mm 'JM';color:var(--muted)}
+ul.check.lines-check{margin:2mm 0 3mm}
+ul.check.lines-check li{border-bottom:.3mm solid #c9d0d6;height:8.5mm;margin:0;padding-top:3.4mm}
+ul.check.lines-check li::before{top:4.1mm}
+.wkbar{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin:0 0 4mm}
+.wkbar>div{background:var(--panel);border-radius:2mm;padding:2.6mm 3.6mm;font:600 9pt/1.35 'Inter';color:var(--ink)}
+.wkbar .lab{display:block;font:700 6.4pt/1 'JM';letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:1.6mm}
+.wk table.log.tall td{height:19.5mm}
+.wk table.log tr.tot td{height:9mm;background:var(--panel);font:600 7.4pt/1.3 'Inter';color:var(--muted);vertical-align:middle}
+.wk .box{min-height:47mm}
+.wkfoot{display:flex;gap:4mm;align-items:center;justify-content:flex-end;margin-top:4mm;font:700 7pt 'JM';letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+.wkfoot .tick{border:.35mm solid var(--ink);border-radius:1mm;padding:1.4mm 3mm;color:var(--muted)}
+.match{margin:3mm 0 7mm;break-inside:avoid}
+table.log.mhead td{height:9mm}
+.mrow{display:flex;justify-content:space-between;font:600 8pt/1 'Inter';color:var(--ink);margin:4mm 0 3mm}
+.mboxes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm}
+.mboxes .box{min-height:72mm}
+.diary h2{margin-bottom:2mm}
+
+/* end + back cover */
+.next{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin:3mm 0 5mm}
+.next>div{border:.3mm solid var(--line);border-radius:3mm;padding:4mm 4.5mm;break-inside:avoid}
+.next .n{font:800 30pt/1 'BC';color:var(--teal)}
+.next h4{margin:1mm 0 1.5mm}
+.next p{font-size:8.8pt;line-height:1.45;margin:0}
+.cta{background:var(--ink);color:#dfe6eb;border-radius:3mm;padding:7mm 8mm;margin-top:6mm;break-inside:avoid}
+.cta .h{font:800 26pt/.95 'BC';text-transform:uppercase;color:#fff}
+.cta .h em{font-style:normal;color:var(--cy)}
+.cta p{margin:3mm 0 0;font-size:10pt;line-height:1.5}
+.cta .handle{font:700 11pt 'JM';color:var(--cy);letter-spacing:.06em}
+.back .in{display:flex;flex-direction:column;justify-content:center}
+.back .t{font:800 64pt/.86 'BC';text-transform:uppercase;color:#fff;position:relative}
+.back .t em{font-style:normal;color:var(--cy)}
+.back .s{font:500 12pt/1.5 'Inter';color:#c3cdd6;margin-top:8mm;max-width:120mm;position:relative}
+.back .h{position:absolute;left:22mm;bottom:22mm;font:700 8pt/1.6 'JM';letter-spacing:.16em;color:#8f9aa5;text-transform:uppercase}
+.back .h b{color:var(--cy)}
+table.t tr{break-inside:avoid}
+table.t.split{break-inside:auto}
+.goals .lines div{height:10mm}
+.goals table.log td{height:13mm}
+.goals .field{margin-top:4.5mm}
