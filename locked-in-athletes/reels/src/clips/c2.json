@@ -1,0 +1,27 @@
+{
+  "id": "c2",
+  "title": "Hamstrings · Part 1",
+  "file": "02-hamstrings",
+  "footnote": "Not medical advice · if it hurts, stop",
+  "ticks": [["speed", "Speed + strength"], ["injury", "The injury-smart four"], ["match", "Match day"], ["mental", "The mental game"], ["seen", "Get seen"]],
+  "beats": [
+    {"id": "hook", "tag": "Hamstrings · Part 1",
+     "text": "Your hamstring doesn't *pull* at random. | It pulls at *top speed.*"},
+    {"id": "problem", "tag": "The problem", "bad": true,
+     "text": "At full speed, your hamstring | *brakes* your leg | on every single stride. | If it's never been trained *long and strong,* | that's where it *gives up.*"},
+    {"id": "fix1", "tag": "The fix · 01/03",
+     "text": "_One._ Nordics. | Kneel, get your feet held, | and lower yourself | _as slowly as you can._ | Two sets of five, twice a week."},
+    {"id": "fix2", "tag": "The fix · 02/03",
+     "text": "_Two._ Single-leg RDLs.{R-D-Ls.} | Hinge on one leg | until you feel the _stretch,_ | then squeeze back up. | Three sets of eight each side."},
+    {"id": "teaser", "tag": "The fix · 03/03", "lock": true,
+     "text": "Number three | is the one _almost every player skips._"},
+    {"id": "pitch", "tag": "Locked In · E-book",
+     "text": "It's all in _Locked In,_ | my 12-week{twelve-week} plan for young footballers. | Speed, strength, | the injury-smart four, | match day, the mental game, | and how to get seen."},
+    {"id": "fix3", "tag": "The fix · 03/03",
+     "text": "_Three._ Sprint at _top speed_ every week. | Short flying sprints, | fully rested. | Get your hamstrings used to | the exact speed | where they used to _give up._"},
+    {"id": "payoff", "tag": "Hamstrings · Part 1",
+     "text": "Same sprint. | This time, _you're ready for it._"},
+    {"id": "cta", "tag": "Comment LOCKED",
+     "text": "Comment _locked_ | and I'll send you the link."}
+  ]
+}

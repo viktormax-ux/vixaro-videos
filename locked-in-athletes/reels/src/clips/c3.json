@@ -1,0 +1,26 @@
+{
+  "id": "c3",
+  "title": "Speed · Part 1",
+  "file": "03-first-step",
+  "ticks": [["speed", "Speed + strength"], ["match", "Match day"], ["mental", "The mental game"], ["seen", "Get seen"]],
+  "beats": [
+    {"id": "hook", "tag": "Speed · Part 1", "after": 0.45,
+     "text": "You're not *slow.* | Your *first step* is."},
+    {"id": "problem", "tag": "The problem", "bad": true,
+     "text": "You stand up *straight,* | *reach* forward with your foot, | and *brake* on every step. | By the time you're moving, | they're gone."},
+    {"id": "fix1", "tag": "The fix · 01/03",
+     "text": "_One._ Lean. | Fall forward from your ankles, | _head to heel_ in one straight line, | then go. | Four falling starts over ten metres."},
+    {"id": "fix2", "tag": "The fix · 02/03",
+     "text": "_Two._ Push the ground _back._ | Don't reach. | Hands on a wall, | drive your knee, | punch your foot down _behind you._ | Three sets of three switches."},
+    {"id": "teaser", "tag": "The fix · 03/03", "lock": true,
+     "text": "Number three | has _nothing to do_ with your legs."},
+    {"id": "pitch", "tag": "Locked In · E-book",
+     "text": "It's in _Locked In,_ | my full 12-week{twelve-week} plan for young footballers. | Speed, strength, match day, | the mental game, | and how to get seen."},
+    {"id": "fix3", "tag": "The fix · 03/03",
+     "text": "_Three._ Start _earlier._ | Scan before the pass is played, | read where it's going, | and you're moving | while they're still _watching._"},
+    {"id": "payoff", "tag": "Speed · Part 1",
+     "text": "Same race. | This time, _you get there first._"},
+    {"id": "cta", "tag": "Comment LOCKED",
+     "text": "Comment _locked_ | and I'll send you the link."}
+  ]
+}

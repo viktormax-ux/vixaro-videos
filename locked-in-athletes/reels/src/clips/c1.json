@@ -1,0 +1,26 @@
+{
+  "id": "c1",
+  "title": "First touch · Part 1",
+  "file": "01-first-touch",
+  "ticks": [["training", "Training plan"], ["strength", "Strength + speed"], ["match", "Match day"], ["mental", "The mental side"], ["seen", "Get seen"]],
+  "beats": [
+    {"id": "hook", "tag": "First touch · Part 1",
+     "text": "Your first touch isn't *bad.* | Your body is facing the *wrong way.*"},
+    {"id": "problem", "tag": "The problem", "bad": true,
+     "text": "You receive *square* to the passer. | The ball arrives, | your hips *can't turn,* | and the defender is already there."},
+    {"id": "fix1", "tag": "The fix · 01/03",
+     "text": "_One._ Check your shoulder. | Look over it _twice_ | before the ball comes, | so you know where the pressure is."},
+    {"id": "fix2", "tag": "The fix · 02/03",
+     "text": "_Two._ Open your body. | Half turn, _side on,_ | so the ball travels across you. | Ten reps each side, on a wall."},
+    {"id": "teaser", "tag": "The fix · 03/03", "lock": true,
+     "text": "Number three is what buys you | the _extra second._"},
+    {"id": "pitch", "tag": "Locked In · E-book",
+     "text": "It's in _Locked In,_ | my full 12-week{twelve-week} plan | for young footballers. | Training, strength, match day, | the mental side, | and how to get seen."},
+    {"id": "fix3", "tag": "The fix · 03/03",
+     "text": "_Three._ Take it with your _back foot,_ | the one furthest from the ball. | Now your first touch | already moves you _forward._"},
+    {"id": "payoff", "tag": "First touch · Part 1",
+     "text": "Same defender. | This time, _you're gone._"},
+    {"id": "cta", "tag": "Comment LOCKED",
+     "text": "Comment _locked_ | and I'll send you the link."}
+  ]
+}
