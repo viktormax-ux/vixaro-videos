@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="und">
+<head>
+<meta charset="utf-8">
+<title>Клип 3 · Тиха глава · „Разбъркай мислите“</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+  :root { --night: #181437; --cream: #F8ECD2; --gold: #F0C878; --lav: #BDB9E3; }
+  body { background: var(--night); color: var(--cream); font-family: 'Lora', serif; }
+  .sky { position: absolute; inset: 0; background:
+      radial-gradient(900px 700px at 70% 12%, rgba(189,185,227,.16), transparent 65%),
+      radial-gradient(1200px 900px at 20% 100%, rgba(8,6,24,.75), transparent 70%),
+      linear-gradient(180deg, #1d1842 0%, #181437 45%, #120f2b 100%); }
+  .moon { position: absolute; right: 120px; top: 300px; width: 120px; height: 120px; border-radius: 50%;
+      box-shadow: -26px 18px 0 0 var(--gold); filter: drop-shadow(0 0 40px rgba(240,200,120,.35)); }
+  .star { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: var(--cream); }
+  .label { position: absolute; top: 236px; left: 90px; font: 500 26px/1 'Lora'; letter-spacing: .32em; color: var(--lav); }
+  section { position: absolute; left: 90px; width: 880px; visibility: hidden; }
+  #a { top: 460px; visibility: visible; }
+  #b { top: 600px; }
+  #c { top: 430px; }
+  #d { top: 380px; }
+
+  .clock { font: 500 230px/1 'Lora'; color: var(--gold); letter-spacing: -.01em; text-shadow: 0 0 60px rgba(240,200,120,.35); font-variant-numeric: lining-nums tabular-nums; }
+  .clock i { font-style: normal; }
+  .q { margin: 56px 0 0; font: 500 84px/1.16 'Lora'; color: var(--cream); }
+  .film { position: absolute; left: 0; top: 1250px; width: 1080px; height: 170px; overflow: visible; }
+  .frame { position: absolute; top: 0; width: 230px; height: 150px; border-radius: 18px; border: 3px solid rgba(189,185,227,.35); background: rgba(189,185,227,.06); }
+  .frame::before, .frame::after { content: ''; position: absolute; left: 12px; right: 12px; height: 8px; background: repeating-linear-gradient(90deg, rgba(189,185,227,.35) 0 14px, transparent 14px 28px); }
+  .frame::before { top: -20px; } .frame::after { bottom: -20px; }
+
+  .tag { font: 500 28px/1 'Lora'; letter-spacing: .26em; color: var(--lav); margin-bottom: 44px; }
+  .b1 { margin: 0; font: 500 96px/1.1 'Lora'; }
+  .b2 { margin: 30px 0 0; font: italic 400 118px/1.1 'Lora'; color: var(--gold); }
+
+  .step { font: italic 400 50px/1.2 'Lora'; color: var(--lav); }
+  .step b { font-style: normal; font-weight: 600; color: var(--gold); margin-right: 10px; }
+  .word { display: flex; gap: 6px; margin: 26px 0 0; font: 600 150px/1 'Lora'; letter-spacing: .02em; }
+  .word span { display: inline-block; width: 118px; text-align: center; color: var(--cream); }
+  .word span.on { color: var(--gold); text-shadow: 0 0 40px rgba(240,200,120,.5); }
+  #s2 { position: absolute; top: 330px; left: 0; width: 880px; }
+  .list { margin-top: 30px; }
+  .list div { font: 500 104px/1.28 'Lora'; color: var(--cream); }
+  #s3 { position: absolute; top: 330px; left: 0; width: 880px; }
+  .s3t { font: 500 84px/1.16 'Lora'; }
+  .s4t { margin-top: 60px; font: italic 400 92px/1.14 'Lora'; color: var(--gold); }
+
+  .cover { display: block; width: 360px; margin: 0 auto; border-radius: 10px; box-shadow: 0 40px 90px rgba(0,0,0,.55), 0 0 0 1px rgba(248,236,210,.12); transform-origin: 50% 60%; }
+  .d1 { margin: 56px 0 0; text-align: center; font: 600 76px/1.14 'Lora'; }
+  .d2 { margin: 18px 0 0; text-align: center; font: italic 400 58px/1.2 'Lora'; color: var(--lav); }
+  .pill { display: table; margin: 40px auto 0; padding: 18px 34px 16px; border-radius: 999px; border: 2px solid rgba(240,200,120,.6); font: 500 40px/1 'Lora'; color: var(--gold); letter-spacing: .02em; }
+  .disc { margin: 34px 0 0; text-align: center; font: 400 30px/1.3 'Lora'; color: rgba(189,185,227,.8); }
+</style>
+</head>
+<body>
+<div class="sky"></div>
+<div id="stars"></div>
+<div class="moon"></div>
+<div class="label">SOMVIA · ТИХА ГЛАВА</div>
+<div class="film" id="film"></div>
+
+<!-- A · кука (видима от кадър 0) -->
+<section id="a">
+  <div class="clock" id="clock">02<i id="colon">:</i>47</div>
+  <p class="q" id="q">Събуждаш се и главата пак пуска филма от&nbsp;деня?</p>
+</section>
+
+<!-- B · потвърждение -->
+<section id="b">
+  <div class="tag">ТЕХНИКА · ВЕЧЕР 3</div>
+  <h2 class="b1" id="b1">Не се бори с&nbsp;мислите.</h2>
+  <h2 class="b2" id="b2">Разбъркай ги.</h2>
+</section>
+
+<!-- C · техниката (от „Първите 3 вечери“, вечер 3) -->
+<section id="c">
+  <div class="step" id="s1"><b>1</b>Избери спокойна дума</div>
+  <div class="word" id="word"><span>П</span><span>Л</span><span>А</span><span>Н</span><span>И</span><span>Н</span><span>А</span></div>
+  <div id="s2">
+    <div class="step"><b>2</b>Дума с „П“. Представи си&nbsp;я.</div>
+    <div class="list"><div id="w1">портокал…</div><div id="w2">пиано…</div><div id="w3">пясък…</div></div>
+  </div>
+  <div id="s3">
+    <div class="step"><b>3</b>Свършат ли думите</div>
+    <div class="s3t" id="s3t">мини на следващата буква: „Л“.</div>
+    <div class="s4t" id="s4t">Объркаш ли се, значи работи.</div>
+  </div>
+</section>
+
+<!-- D · призив -->
+<section id="d">
+  <img class="cover" id="cover" src="assets/tiha-glava-cover.jpg" alt="Корица на „Тиха глава“">
+  <p class="d1" id="d1">Първите 3 вечери са&nbsp;безплатни.</p>
+  <p class="d2" id="d2">Линкът е в профила.</p>
+  <div class="pill" id="pill">С код TIHA20: −20% до 20 декември</div>
+  <p class="disc" id="disc">Не е лечение и не замества лекар.</p>
+</section>
+
+<script src="lib.js"></script>
+<script>
+const B = {
+  b: 3.4,        // „Не се бори с мислите. Разбъркай ги.“
+  b2: 4.6,
+  c: 6.2,        // стъпка 1: ПЛАНИНА
+  p: 7.4,        // светва „П“
+  s2: 8.3,       // стъпка 2: портокал / пиано / пясък
+  w: [8.9, 10.2, 11.5],
+  s3: 13.0,      // стъпка 3: мини на „Л“
+  s4: 14.6,      // „Объркаш ли се, значи работи.“
+  d: 16.6,       // призив
+  end: 21.0,
+};
+window.DURATION = B.end;
+const { prog, vis, set, rise, splitWords, words, ease, $, $$ } = TL;
+
+// звезди с фиксирано разположение (детерминистично)
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const stars = [];
+for (let i = 0; i < 80; i++) {
+  const s = document.createElement('div'); s.className = 'star';
+  const x = rnd() * 1080, y = rnd() * 1500, r = 2 + rnd() * 3.5;
+  Object.assign(s.style, { left: x + 'px', top: y + 'px', width: r + 'px', height: r + 'px' });
+  $('#stars').appendChild(s); stars.push({ el: s, ph: rnd() * 6.28, sp: 0.6 + rnd() * 1.6, base: 0.15 + rnd() * 0.45 });
+}
+// лента от „кадри от деня“
+const frames = [];
+for (let i = 0; i < 7; i++) {
+  const f = document.createElement('div'); f.className = 'frame'; $('#film').appendChild(f);
+  frames.push({ el: f, dx: (rnd() - 0.5) * 600, dy: (rnd() - 0.5) * 500, rot: (rnd() - 0.5) * 70 });
+}
+const letters = [...$$('#word span')];
+let wQ, wB1;
+window.READY = () => { wQ = splitWords('#q'); wB1 = splitWords('#b1'); };
+
+window.renderAt = (t) => {
+  stars.forEach((s) => { s.el.style.opacity = (s.base * (0.55 + 0.45 * Math.sin(t * s.sp + s.ph))).toFixed(3); });
+
+  // лентата се движи, а в B се разбърква и изчезва
+  const shuffle = prog(t, B.b + 0.2, 1.6, ease.inOut);
+  const filmO = 1 - prog(t, B.b + 0.8, 1.2);
+  frames.forEach((f, i) => {
+    const x = ((i * 260 - t * 90) % 1820 + 1820) % 1820 - 260;
+    f.el.style.left = x.toFixed(1) + 'px';
+    f.el.style.opacity = filmO.toFixed(3);
+    f.el.style.transform = `translate(${(f.dx * shuffle).toFixed(1)}px, ${(f.dy * shuffle).toFixed(1)}px) rotate(${(f.rot * shuffle).toFixed(1)}deg)`;
+  });
+  $('#film').style.visibility = filmO <= 0 ? 'hidden' : 'visible';
+  $('.moon').style.opacity = (0.9 - 0.5 * prog(t, B.c, 0.6) + 0.5 * prog(t, B.d, 0.6)).toFixed(3);
+
+  // A
+  const aOut = prog(t, B.b - 0.3, 0.4, ease.inOut);
+  set('#a', 1 - aOut, -aOut * 40);
+  $('#colon').style.opacity = (Math.floor(t * 1.6) % 2 === 0 ? 1 : 0.25).toFixed(2);
+  set('#clock', 1, 0, 1 + (1 - prog(t, 0, 1.2)) * 0.04, '');
+  $('#clock').style.transformOrigin = 'left center';
+  wQ.forEach((w) => { w.style.opacity = '1'; w.style.display = 'inline-block'; });
+
+  // B
+  set('#b', vis(t, B.b, B.c - 0.4, 0.01, 0.35), -prog(t, B.c - 0.4, 0.35) * 40);
+  words(wB1, t, B.b, 0.08);
+  rise('#b2', t, B.b2, B.c - 0.4, 30);
+  $('#b .tag').style.opacity = prog(t, B.b, 0.5).toFixed(3);
+
+  // C
+  set('#c', vis(t, B.c, B.d - 0.45, 0.01, 0.4), -prog(t, B.d - 0.45, 0.4) * 40);
+  set('#s1', prog(t, B.c, 0.4), (1 - prog(t, B.c, 0.5)) * 24);
+  letters.forEach((l, i) => {
+    const p = prog(t, B.c + 0.25 + i * 0.11, 0.4);
+    l.style.opacity = p.toFixed(3);
+    l.style.transform = `translateY(${((1 - p) * 30).toFixed(1)}px)`;
+    const target = t >= B.s3 + 0.3 ? 1 : 0;           // след стъпка 3 светва „Л“
+    const on = t >= B.p && i === target;
+    l.classList.toggle('on', on);
+    if (t >= B.p && !on) l.style.opacity = (p * (1 - 0.55 * prog(t, B.p, 0.4))).toFixed(3);
+  });
+  // стъпка 2
+  const s2out = prog(t, B.s3 - 0.35, 0.35, ease.inOut);
+  set('#s2', vis(t, B.s2, B.s3 - 0.35, 0.4, 0.35), (1 - prog(t, B.s2, 0.5)) * 24 - s2out * 30);
+  ['#w1', '#w2', '#w3'].forEach((w, i) => {
+    const a = B.w[i];
+    const p = prog(t, a, 0.6);
+    const dim = i < 2 ? prog(t, B.w[i + 1], 0.5) : 0;
+    $(w).style.opacity = (p * (1 - 0.6 * dim)).toFixed(3);
+    $(w).style.filter = `blur(${((1 - p) * 10).toFixed(1)}px)`;
+    $(w).style.transform = `translateX(${((1 - p) * 30).toFixed(1)}px)`;
+  });
+  // стъпки 3 и 4
+  set('#s3', vis(t, B.s3, B.d, 0.4, 0.01), (1 - prog(t, B.s3, 0.5)) * 24);
+  set('#s4t', prog(t, B.s4, 0.5), (1 - prog(t, B.s4, 0.6)) * 26);
+
+  // D
+  const dIn = prog(t, B.d, 0.7);
+  set('#d', vis(t, B.d, B.end + 1, 0.01), 0);
+  const cp = prog(t, B.d, 0.9, ease.out);
+  set('#cover', cp, (1 - cp) * 60, 0.92 + 0.08 * cp, `rotate(${(-3 + Math.sin(t * 0.9) * 1.2).toFixed(2)}deg)`);
+  set('#d1', prog(t, B.d + 0.35, 0.4), (1 - prog(t, B.d + 0.35, 0.5)) * 26);
+  set('#d2', prog(t, B.d + 1.4, 0.4), (1 - prog(t, B.d + 1.4, 0.5)) * 26);
+  set('#pill', prog(t, B.d + 2.2, 0.4), (1 - prog(t, B.d + 2.2, 0.5)) * 20);
+  set('#disc', prog(t, B.d + 2.6, 0.4), 0);
+};
+</script>
+</body>
+</html>
