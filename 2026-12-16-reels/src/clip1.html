@@ -50,16 +50,17 @@
 <script>
 // Времена в секунди. При идване на гласа се сменят само тези числа.
 const B = {
-  strike: 0.45,   // червената черта минава през съобщението
-  b: 2.3,         // „Защото оставяш…“
-  busy: 3.6,      // „А той е зает.“
-  c: 5.4,         // „Пиши така“ + пишене
-  type: 5.8,
-  chips: 9.6,     // „Ясен ден / Ясен час / Лесно да“
-  chipStep: 0.75,
-  d: 12.9,        // призив
-  loop: 15.1,     // зачеркнатото съобщение се връща за цикъл
-  end: 16.0,
+  // по гласа clip1.mp3 (20.7 s)
+  strike: 1.55,   // „Ако решите, пишете ми.“ е изречено → черта
+  b: 4.6,         // „Защото оставяш цялата работа на клиента.“ 4.73
+  busy: 7.4,      // „А той е зает.“ 7.49
+  c: 8.6,         // „Пиши така:“ 8.77
+  type: 9.75,     // цитатът 9.82–13.01
+  cps: 22,        // скорост на изписване (знака в секунда)
+  chip: [13.4, 14.3, 15.35], // „Ясен ден.“ „Ясен час.“ „Лесно да.“
+  d: 16.5,        // призив 16.61–20.46
+  loop: 20.2,     // зачеркнатото съобщение се връща за цикъл
+  end: 21.0,
 };
 window.DURATION = B.end;
 const { prog, vis, set, rise, splitWords, words, typeText, ease, $ } = TL;
@@ -92,14 +93,14 @@ window.renderAt = (t) => {
   // C
   const cO = vis(t, B.c, B.d - 0.35, 0.3, 0.3);
   set('#c', cO, (1 - prog(t, B.c, 0.45)) * 40 - prog(t, B.d - 0.35, 0.3) * 40);
-  const done = typeText($('#typing'), GOOD, t, B.type, 26);
+  const done = typeText($('#typing'), GOOD, t, B.type, B.cps);
   $('#typing').classList.toggle('caret', !done);
   $('#typing').style.visibility = done || cO === 0 ? 'hidden' : 'visible';
   $('#final').style.visibility = done && cO > 0 ? 'visible' : 'hidden';
-  ['#m1', '#m2'].forEach((m, i) => { $(m).style.setProperty('--hl', (prog(t, B.type + GOOD.length / 26 + 0.15 + i * 0.25, 0.45)).toFixed(3)); });
+  ['#m1', '#m2'].forEach((m, i) => { $(m).style.setProperty('--hl', (prog(t, B.type + GOOD.length / B.cps + 0.15 + i * 0.25, 0.45)).toFixed(3)); });
   ['#ch1', '#ch2', '#ch3'].forEach((c, i) => {
-    const p = prog(t, B.chips + i * B.chipStep, 0.45, ease.back);
-    set(c, prog(t, B.chips + i * B.chipStep, 0.25), (1 - p) * 30, 0.85 + 0.15 * p);
+    const p = prog(t, B.chip[i], 0.45, ease.back);
+    set(c, prog(t, B.chip[i], 0.25), (1 - p) * 30, 0.85 + 0.15 * p);
   });
 
   // D

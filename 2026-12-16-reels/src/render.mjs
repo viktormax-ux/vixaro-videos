@@ -41,6 +41,7 @@ const frames = Math.round(duration * fps);
 const ff = ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-i', '-'];
 if (audio) ff.push('-i', path.resolve(audio));
 else ff.push('-f', 'lavfi', '-i', 'anullsrc=channel_layout=stereo:sample_rate=48000');
+if (audio) ff.push('-af', 'loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000,apad');
 ff.push('-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p',
   '-profile:v', 'high', '-r', String(fps), '-c:a', 'aac', '-b:a', '192k', '-t', String(duration),
   '-movflags', '+faststart', out);

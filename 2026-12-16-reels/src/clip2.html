@@ -63,15 +63,16 @@
 <script src="lib.js"></script>
 <script>
 const B = {
-  adx: 0.55,     // „Пусни реклама“ се зачерква
-  b: 2.3,        // „Пиши на един човек…“
-  dot: 3.3,      // светва една точка
-  c: 5.4,        // съобщението
-  p1: 6.0, step: 1.75,
-  d: 11.7,       // „Утре пиши на още един.“
-  dot2: 12.5,
-  cta: 13.1,
-  end: 16.0,
+  // по гласа clip2.mp3 (20.4 s)
+  adx: 1.55,     // „Не пускай реклама днес.“ 1.37–2.82 → зачерква се
+  b: 3.05,       // „Пиши на един човек…“ 3.12
+  dot: 3.7,      // „…един…“ → светва една точка
+  c: 6.5,        // „Съобщението има три части.“ 6.61
+  p: [8.7, 10.4, 12.4], // „Личен първи ред.“ „Проблем, не продукт.“ „И една малка молба.“
+  d: 13.95,      // „Утре пиши на още един.“ 14.05
+  dot2: 14.9,
+  cta: 15.95,    // призив 16.08–20.23
+  end: 21.0,
 };
 window.DURATION = B.end;
 const { prog, vis, set, rise, splitWords, words, ease, $, $$ } = TL;
@@ -109,10 +110,12 @@ window.renderAt = (t) => {
   // C
   set('#c2', vis(t, B.c, B.d - 0.35, 0.3, 0.3), (1 - prog(t, B.c, 0.45)) * 40 - prog(t, B.d - 0.35, 0.3) * 40);
   ['#p1', '#p2', '#p3'].forEach((p, i) => {
-    const a = B.p1 + i * B.step;
+    const a = B.p[i];
     const k = prog(t, a, 0.45);
-    set(p, prog(t, a, 0.3), (1 - k) * 26);
-    $(p + ' .part__bar').style.transform = `scaleX(${prog(t, a + 0.2, 0.6).toFixed(3)})`;
+    const sk = prog(t, B.c + 0.35 + i * 0.25, 0.4);              // празен ред
+    set(p, Math.max(0.32 * sk, prog(t, a, 0.3)), 0);
+    set(p + ' .part__t', prog(t, a, 0.3), (1 - k) * 26);
+    $(p + ' .part__bar').style.transform = `scaleX(${(0.35 * sk + 0.65 * prog(t, a + 0.2, 0.6)).toFixed(3)})`;
     $(p + ' .part__n').style.background = t >= a ? `rgba(63,185,122,${(0.9 * (1 - prog(t, a + 0.6, 0.6)) + 0.0).toFixed(3)})` : '#232838';
     if (t >= a + 1.2) $(p + ' .part__n').style.background = '#232838';
   });

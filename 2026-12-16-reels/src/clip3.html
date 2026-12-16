@@ -37,6 +37,8 @@
   .step b { font-style: normal; font-weight: 600; color: var(--gold); margin-right: 10px; }
   .word { display: flex; gap: 6px; margin: 26px 0 0; font: 600 150px/1 'Lora'; letter-spacing: .02em; }
   .word span { display: inline-block; width: 118px; text-align: center; color: var(--cream); }
+  .slots { display: flex; gap: 6px; margin-top: 14px; }
+  .slots i { display: block; width: 118px; height: 6px; border-radius: 3px; background: var(--lav); transform: scaleX(.62); opacity: 0; }
   .word span.on { color: var(--gold); text-shadow: 0 0 40px rgba(240,200,120,.5); }
   #s2 { position: absolute; top: 330px; left: 0; width: 880px; }
   .list { margin-top: 30px; }
@@ -76,6 +78,7 @@
 <section id="c">
   <div class="step" id="s1"><b>1</b>Избери спокойна дума</div>
   <div class="word" id="word"><span>П</span><span>Л</span><span>А</span><span>Н</span><span>И</span><span>Н</span><span>А</span></div>
+  <div class="slots" id="slots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div id="s2">
     <div class="step"><b>2</b>Дума с „П“. Представи си&nbsp;я.</div>
     <div class="list"><div id="w1">портокал…</div><div id="w2">пиано…</div><div id="w3">пясък…</div></div>
@@ -99,16 +102,21 @@
 <script src="lib.js"></script>
 <script>
 const B = {
-  b: 3.4,        // „Не се бори с мислите. Разбъркай ги.“
-  b2: 4.6,
-  c: 6.2,        // стъпка 1: ПЛАНИНА
-  p: 7.4,        // светва „П“
-  s2: 8.3,       // стъпка 2: портокал / пиано / пясък
-  w: [8.9, 10.2, 11.5],
-  s3: 13.0,      // стъпка 3: мини на „Л“
-  s4: 14.6,      // „Объркаш ли се, значи работи.“
-  d: 16.6,       // призив
-  end: 21.0,
+  // по гласа clip3.mp3 (25.2 s)
+  b: 4.05,       // „Не се бори с мислите.“ 4.18
+  b2: 5.6,       // „Разбъркай ги.“ 5.68
+  c: 6.75,       // „Избери спокойна дума.“ 6.87
+  word: 8.4,     // „Например „планина““ 8.42–9.68 → ПЛАНИНА буква по буква
+  p: 10.0,       // „Дума с „П““ 10.08 → светва „П“
+  s2: 10.0,      // стъпка 2
+  w: [12.55, 13.65, 14.55], // портокал… пиано… пясък…
+  s3: 15.5,      // „Свършат ли думите, мини на следващата буква.“ 15.60
+  l: 16.9,       // светва „Л“
+  s4: 18.55,     // „Объркаш ли се, значи работи.“ 18.62
+  d: 20.8,       // „Първите три вечери…“ 20.93
+  d2: 23.65,     // „Линкът е в профила.“ 23.77
+  pill: 24.2, disc: 24.6,
+  end: 26.8,
 };
 window.DURATION = B.end;
 const { prog, vis, set, rise, splitWords, words, ease, $, $$ } = TL;
@@ -129,6 +137,7 @@ for (let i = 0; i < 7; i++) {
   frames.push({ el: f, dx: (rnd() - 0.5) * 600, dy: (rnd() - 0.5) * 500, rot: (rnd() - 0.5) * 70 });
 }
 const letters = [...$$('#word span')];
+const slots = [...$$('#slots i')];
 let wQ, wB1;
 window.READY = () => { wQ = splitWords('#q'); wB1 = splitWords('#b1'); };
 
@@ -164,11 +173,15 @@ window.renderAt = (t) => {
   // C
   set('#c', vis(t, B.c, B.d - 0.45, 0.01, 0.4), -prog(t, B.d - 0.45, 0.4) * 40);
   set('#s1', prog(t, B.c, 0.4), (1 - prog(t, B.c, 0.5)) * 24);
+  slots.forEach((sl, i) => {
+    const sp = prog(t, B.c + 0.3 + i * 0.07, 0.4);
+    sl.style.opacity = (0.55 * sp * (1 - 0.75 * prog(t, B.word + i * 0.12, 0.4))).toFixed(3);
+  });
   letters.forEach((l, i) => {
-    const p = prog(t, B.c + 0.25 + i * 0.11, 0.4);
+    const p = prog(t, B.word + i * 0.12, 0.4);
     l.style.opacity = p.toFixed(3);
     l.style.transform = `translateY(${((1 - p) * 30).toFixed(1)}px)`;
-    const target = t >= B.s3 + 0.3 ? 1 : 0;           // след стъпка 3 светва „Л“
+    const target = t >= B.l ? 1 : 0;           // след стъпка 3 светва „Л“
     const on = t >= B.p && i === target;
     l.classList.toggle('on', on);
     if (t >= B.p && !on) l.style.opacity = (p * (1 - 0.55 * prog(t, B.p, 0.4))).toFixed(3);
@@ -194,9 +207,9 @@ window.renderAt = (t) => {
   const cp = prog(t, B.d, 0.9, ease.out);
   set('#cover', cp, (1 - cp) * 60, 0.92 + 0.08 * cp, `rotate(${(-3 + Math.sin(t * 0.9) * 1.2).toFixed(2)}deg)`);
   set('#d1', prog(t, B.d + 0.35, 0.4), (1 - prog(t, B.d + 0.35, 0.5)) * 26);
-  set('#d2', prog(t, B.d + 1.4, 0.4), (1 - prog(t, B.d + 1.4, 0.5)) * 26);
-  set('#pill', prog(t, B.d + 2.2, 0.4), (1 - prog(t, B.d + 2.2, 0.5)) * 20);
-  set('#disc', prog(t, B.d + 2.6, 0.4), 0);
+  set('#d2', prog(t, B.d2, 0.4), (1 - prog(t, B.d2, 0.5)) * 26);
+  set('#pill', prog(t, B.pill, 0.4), (1 - prog(t, B.pill, 0.5)) * 20);
+  set('#disc', prog(t, B.disc, 0.4), 0);
 };
 </script>
 </body>
