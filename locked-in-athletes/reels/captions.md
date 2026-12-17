@@ -6,10 +6,10 @@ the comment-to-DM reply before the first one goes live (keyword `LOCKED`, the DM
 ## DM reply for the keyword LOCKED
 
 > Here you go! LOCKED IN: the full 12-week plan for young footballers. Training, strength, match day, the
-> mental game and how to get seen: [LINK]
+> mental game and how to get seen: https://ucn97m-ef.myshopify.com/products/locked-in-football-plan
 > Start with the first Test Day this week and tag @lockedin.athletes when you do.
 
-Replace [LINK] with the shop link for the e-book.
+The link is the e-book's page on the shop. If the shop gets its own domain, swap the link here.
 
 ---
 
