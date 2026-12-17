@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="bg"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#111a33}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Montserrat,sans-serif;color:#fff}
+.abs{position:absolute}
+#bg{inset:-40px;background:linear-gradient(160deg,#18264a 0%,#131d3a 45%,#0e1630 100%)}
+#triA{right:-160px;top:-160px;width:520px;height:520px;background:#f0a500;transform:rotate(30deg)}
+#triB{left:-260px;bottom:-200px;width:700px;height:520px;background:linear-gradient(90deg,#f0a500,#e08a00);transform:rotate(18deg)}
+#brand{left:80px;top:178px;font-weight:700;font-size:28px;letter-spacing:6px;color:rgba(255,255,255,.55)}
+.big{left:70px;right:70px;font-weight:900;line-height:1.05;letter-spacing:-1px}
+.am{color:#f0a500}
+#h1{top:270px;font-size:100px}
+#why1{top:250px;font-size:78px}
+#why2{top:440px;font-size:42px;font-weight:600;line-height:1.3;color:rgba(255,255,255,.8)}
+#better{top:250px;font-size:70px}
+#phone{left:100px;top:560px;width:880px;height:920px;border-radius:52px;background:#eef1f6;box-shadow:0 40px 100px rgba(0,0,0,.5);overflow:hidden}
+#ph-head{height:120px;background:#fff;display:flex;align-items:center;padding:0 36px;border-bottom:1px solid #dde2ea}
+#ph-av{width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,#7aa2ff,#4766d6);color:#fff;font-weight:800;font-size:34px;display:flex;align-items:center;justify-content:center;margin-right:22px}
+#ph-name{font-weight:700;font-size:34px;color:#141b2e}
+#ph-sub{font-weight:500;font-size:24px;color:#2fb36d;margin-top:2px}
+#msgs{position:absolute;left:0;right:0;top:120px;bottom:0;padding:30px 34px}
+.b{position:absolute;max-width:600px;padding:22px 30px;border-radius:34px;font-family:Inter,sans-serif;font-size:36px;line-height:1.32}
+.in{left:34px;background:#fff;color:#141b2e;border-bottom-left-radius:10px;box-shadow:0 4px 14px rgba(20,27,46,.08)}
+.out{right:34px;background:#1d2b55;color:#fff;border-bottom-right-radius:10px}
+.meta{position:absolute;right:40px;font-family:Inter,sans-serif;font-size:24px;color:#7b8499}
+.typing{position:absolute;right:34px;padding:24px 30px;border-radius:34px;background:#1d2b55;display:flex;gap:10px}
+.typing i{width:14px;height:14px;border-radius:50%;background:#fff;display:block}
+.badge{position:absolute;width:62px;height:62px;border-radius:50%;background:#f0a500;color:#131d3a;font-weight:900;font-size:34px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(240,165,0,.5)}
+#stamp{left:170px;top:960px;padding:18px 40px;border:10px solid #e5484d;color:#e5484d;font-weight:900;font-size:88px;letter-spacing:2px;border-radius:24px;background:rgba(255,255,255,.85)}
+#later{left:0;right:0;top:1160px;text-align:center}
+#later span{display:inline-block;padding:14px 30px;border-radius:40px;background:#141b2e;color:#fff;font-weight:700;font-size:30px}
+#formTitle{left:70px;right:70px;top:350px;font-weight:800;font-size:44px;letter-spacing:6px;color:#f0a500}
+.frow{position:absolute;left:70px;right:70px;height:170px;display:flex;align-items:center;gap:36px;border-radius:36px;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.12);padding:0 40px}
+.frow .n{flex:none;width:96px;height:96px;border-radius:50%;background:#f0a500;color:#131d3a;font-weight:900;font-size:52px;display:flex;align-items:center;justify-content:center}
+.frow .tx{font-weight:800;font-size:58px;line-height:1.05}
+.frow .sx{font-family:Inter,sans-serif;font-size:30px;color:rgba(255,255,255,.7);margin-top:8px;font-weight:500}
+#saveLine{left:70px;right:70px;top:1330px;text-align:center;font-weight:700;font-size:38px;color:#fff}
+#endTop{top:250px;font-size:80px}
+#bookWrap{left:60px;top:540px;width:960px;height:640px;overflow:hidden;border-radius:28px;background:#16213d}
+#bookImg{position:absolute;left:0;top:0;width:1792px;height:1008px;transform-origin:0 0}
+#pill{left:0;right:0;top:1230px;text-align:center}
+#pill span{display:inline-block;background:#f0a500;color:#131d3a;font-weight:900;font-size:46px;padding:24px 54px;border-radius:70px}
+#send{left:80px;right:80px;top:1370px;text-align:center;font-family:Inter,sans-serif;font-size:34px;line-height:1.35;color:rgba(255,255,255,.72)}
+.caret{color:#f0a500}
+</style></head>
+<body><div id="stage">
+  <div id="bg" class="abs"></div>
+  <div id="triA" class="abs"></div>
+  <div id="triB" class="abs"></div>
+  <div id="brand" class="abs">VIXARO</div>
+
+  <div id="h1" class="abs big">Този отговор<br><span class="am">губи клиенти.</span></div>
+  <div id="why1" class="abs big">Само цена =<br><span class="am">само сравнение.</span></div>
+  <div id="why2" class="abs big">Човекът не знае какво получава за 150 €.<br>Един от 8-те страха на купувача: „Не знам какво ще получа“.</div>
+  <div id="better" class="abs big">Ето отговор, който<br>води към <span class="am">разговор:</span></div>
+
+  <div id="phone" class="abs">
+    <div id="ph-head"><div id="ph-av">М</div><div><div id="ph-name">Мария</div><div id="ph-sub">активна сега</div></div></div>
+    <div id="msgs">
+      <div id="q1" class="b in" style="top:30px">Здравейте! Колко струва?</div>
+      <div id="ty1" class="typing" style="top:150px"><i></i><i></i><i></i></div>
+      <div id="a1" class="b out" style="top:150px">Здравейте, 150 €.</div>
+      <div id="seen" class="meta" style="top:250px">Видяно 14:32</div>
+
+      <div id="q2" class="b in" style="top:30px">Здравейте! Колко струва?</div>
+      <div id="ty2" class="typing" style="top:150px"><i></i><i></i><i></i></div>
+      <div id="o1" class="b out" style="top:150px"><span id="o1t"></span></div>
+      <div id="o2" class="b out" style="top:330px"><span id="o2t"></span></div>
+      <div id="o3" class="b out" style="top:450px"><span id="o3t"></span></div>
+      <div id="q3" class="b in" style="top:640px">Да, утре в 11 е супер!</div>
+    </div>
+  </div>
+  <div id="bd1" class="badge">1</div><div id="bd2" class="badge">2</div><div id="bd3" class="badge">3</div>
+  <div id="stamp" class="abs">БЕЗ ОТГОВОР</div>
+  <div id="later" class="abs"><span>3 дни по-късно…</span></div>
+
+  <div id="formTitle" class="abs">ФОРМУЛАТА</div>
+  <div id="f1" class="frow" style="top:470px"><div class="n">1</div><div><div class="tx">Въпрос</div><div class="sx">Разбери какво точно му трябва.</div></div></div>
+  <div id="f2" class="frow" style="top:680px"><div class="n">2</div><div><div class="tx">Рамка на цената</div><div class="sx">Диапазон, не голо число.</div></div></div>
+  <div id="f3" class="frow" style="top:890px"><div class="n">3</div><div><div class="tx">Следваща стъпка</div><div class="sx">Конкретен ден и час.</div></div></div>
+  <div id="saveLine" class="abs" style="top:1130px">Запази го за следващото<br>„Колко струва?“</div>
+
+  <div id="endTop" class="abs big">Още <span class="am">7 готови шаблона</span><br>за съобщения:</div>
+  <div id="bookWrap" class="abs"><img id="bookImg" src="../assets/covers/klienti-1.png"></div>
+  <div id="pill" class="abs"><span>„Първите 10 клиента“</span></div>
+  <div id="send" class="abs">Линк в профила.<br>Изпрати го на приятел, който тепърва започва.</div>
+</div>
+<script src="../engine.js"></script>
+<script>
+window.DURATION = 23.2; window.MUSIC = 'lofi'; window.BPM = 96;
+const T_A1 = 1.5, T_SEEN = 2.2, T_LATER = 2.9, T_STAMP = 3.5, T_WHY = 4.6, T_WHY2 = 5.8, T_B = 9.0;
+const T_Q2 = T_B + 0.5, T_TY2 = T_B + 1.0;
+const O = ['Здравейте! Зависи от 2 неща: за какво ви трябва и до кога?', 'Обикновено е между 120 и 250 €.', 'Удобно ли ви е утре в 11:00 за 10 минути? Ще ви кажа точна цена.'];
+const CPS = 38;
+const T_O1 = T_B + 1.6, T_O2 = T_O1 + O[0].length / CPS + 0.35, T_O3 = T_O2 + O[1].length / CPS + 0.35, T_Q3 = T_O3 + O[2].length / CPS + 0.45;
+const T_FORM = T_Q3 + 1.5, T_END = T_FORM + 3.6;
+window.DURATION = T_END + 4.6;
+
+// stack the three answer bubbles by their final height
+(function layout() {
+  let y = 150;
+  ['o1', 'o2', 'o3'].forEach((id, i) => { $(id + 't').textContent = O[i]; $(id).style.top = y + 'px'; y += $(id).offsetHeight + 14; $(id + 't').textContent = ''; });
+  $('q3').style.top = (y + 16) + 'px';
+})();
+cue(0.02, 'receive');
+cue(T_A1, 'send'); cue(T_SEEN, 'tick'); cue(T_LATER, 'whoosh', { dur: 0.4 }); cue(T_STAMP, 'stamp');
+cue(T_WHY - 0.05, 'whoosh'); cue(T_B - 0.1, 'whoosh'); cue(T_Q2, 'receive');
+[[T_O1, O[0]], [T_O2, O[1]], [T_O3, O[2]]].forEach(([t, s], i) => { cue(t, 'type', { dur: s.length / CPS }); cue(t + s.length / CPS + 0.05, 'send'); cue(t + s.length / CPS + 0.1, 'pop', { pitch: 1.3 + i * 0.1, gain: 0.6 }); });
+cue(T_Q3, 'receive'); cue(T_Q3 + 0.3, 'chime');
+cue(T_FORM - 0.1, 'whoosh'); [0, 1, 2].forEach(i => cue(T_FORM + 0.4 + i * 0.5, 'tick', { pitch: 1 + i * 0.15 }));
+cue(T_END - 0.1, 'whoosh');
+
+function dots(id, t, t0, t1) {
+  const el = $(id); const on = t >= t0 && t < t1;
+  setS(el, { o: on ? 1 : 0, s: on ? lerp(.6, 1, prog(t, t0, .2, 'outBack')) : 1 });
+  el.querySelectorAll('i').forEach((d, k) => d.style.opacity = 0.35 + 0.65 * Math.max(0, Math.sin(t * 9 - k * 0.9)));
+}
+function bub(id, t, t0, tout, from = 'right') {
+  anim(id, t, t0, tout, { from: { y: 30, s: .85, x: from === 'right' ? 40 : -40, blur: 0 }, out: { y: -60, o: 0, blur: 0 }, dIn: .35, eIn: 'outBack', dOut: .3 });
+}
+window.render = function (t) {
+  setS('bg', { s: 1.02 + t * 0.002 });
+  setS('triA', { r: 30 + Math.sin(t * .4) * 2, x: Math.sin(t * .3) * 10 });
+  setS('triB', { r: 18 + Math.sin(t * .35) * 2, y: Math.sin(t * .5) * 8 });
+  // titles
+  anim('h1', t, -1, T_WHY - 0.15, { from: { o: 1, y: 0, blur: 0 } });
+  if (t < T_WHY - 0.15) setS('h1', { s: 1 + 0.05 * (1 - prog(t, 0, 0.5, 'outCubic')) });
+  anim('why1', t, T_WHY, T_B - 0.2, { from: { s: 1.1, y: 0, blur: 12 } });
+  anim('why2', t, T_WHY2, T_B - 0.2);
+  $('why2').style.top = '520px';
+  anim('better', t, T_B, T_FORM - 0.2, { from: { s: 1.1, y: 0, blur: 12 } });
+  // phone
+  const st = anim('phone', t, -1, T_FORM - 0.3, { from: { o: 1, y: 0, blur: 0 }, out: { y: 200, o: 0, s: .9 } });
+  const kw = prog(t, T_WHY - 0.1, 0.5, 'inOutCubic') * (1 - prog(t, T_B - 0.2, 0.5, 'inOutCubic'));
+  if (t < T_FORM - 0.3) setS('phone', { o: st.o, y: st.y + kw * 300, s: st.s * (1 - kw * 0.22) });
+  const shake = t > T_STAMP && t < T_STAMP + .3 ? Math.sin((t - T_STAMP) * 90) * 10 * (1 - (t - T_STAMP) / .3) : 0;
+  $('phone').style.marginLeft = shake + 'px';
+  // phase A
+  bub('q1', t, -1, T_B - 0.3, 'left'); if (t < 0.3) setS('q1', { o: 1 });
+  dots('ty1', t, 0.55, T_A1);
+  bub('a1', t, T_A1, T_B - 0.3);
+  anim('seen', t, T_SEEN, T_B - 0.3, { from: { y: 10 } });
+  anim('later', t, T_LATER, T_WHY - 0.1, { from: { s: .7, y: 0 }, eIn: 'outBack' });
+  anim('stamp', t, T_STAMP, T_B - 0.3, { from: { s: 2.2, r: -14, blur: 0 }, to: { r: -9 }, dIn: .22, eIn: 'inCubic' });
+  // phase B
+  bub('q2', t, T_Q2, T_FORM - 0.35, 'left');
+  dots('ty2', t, T_TY2, T_O1);
+  [['o1', T_O1, 0], ['o2', T_O2, 1], ['o3', T_O3, 2]].forEach(([id, t0, i]) => {
+    bub(id, t, t0, T_FORM - 0.35);
+    typeText(id + 't', O[i], t, t0, CPS, true);
+    // badge pinned to bubble's left edge
+    const el = $(id), b = $('bd' + (i + 1));
+    const r = el.getBoundingClientRect();
+    b.style.left = (r.left - 44) + 'px'; b.style.top = (r.top + r.height / 2 - 31) + 'px';
+    const tb = t0 + O[i].length / CPS + 0.1;
+    anim(b, t, tb, T_FORM - 0.35, { from: { s: 0, y: 0, blur: 0 }, eIn: 'outBack', dIn: .4 });
+  });
+  bub('q3', t, T_Q3, T_FORM - 0.35, 'left');
+  // formula
+  anim('formTitle', t, T_FORM, T_END - 0.2);
+  ['f1', 'f2', 'f3'].forEach((id, i) => anim(id, t, T_FORM + 0.4 + i * 0.5, T_END - 0.2, { from: { x: -140, y: 0, blur: 8 }, eIn: 'outBack', dIn: .5 }));
+  anim('saveLine', t, T_FORM + 2.0, T_END - 0.2);
+  // end
+  anim('endTop', t, T_END + 0.1, null, { from: { s: 1.08, y: 0 } });
+  const kb = prog(t, T_END, 1.0, 'outCubic');
+  setS('bookWrap', { o: clamp(kb * 1.4), y: lerp(140, 0, kb), s: lerp(.85, 1, kb) + Math.sin(t * 1.2) * 0.006 });
+  setS('bookImg', { x: 32 - (t - T_END) * 4, y: -208 });
+  anim('pill', t, T_END + 0.6, null, { from: { s: .7, y: 20 }, eIn: 'outBack' });
+  anim('send', t, T_END + 1.1, null);
+};
+window.render(0);
+</script></body></html>

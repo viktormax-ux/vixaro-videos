@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="bg"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#111a33}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Montserrat,sans-serif;color:#fff}
+.abs{position:absolute}
+#bg{inset:-40px;background:linear-gradient(160deg,#18264a 0%,#131d3a 45%,#0e1630 100%)}
+#triA{right:-180px;top:-200px;width:520px;height:520px;background:#f0a500;transform:rotate(30deg)}
+#triB{left:-300px;bottom:-240px;width:700px;height:520px;background:linear-gradient(90deg,#f0a500,#e08a00);transform:rotate(18deg)}
+#brand{left:80px;top:178px;font-weight:700;font-size:28px;letter-spacing:6px;color:rgba(255,255,255,.55)}
+.big{left:70px;right:70px;font-weight:900;line-height:1.06;letter-spacing:-1px}
+.am{color:#f0a500}
+#h1{top:300px;font-size:100px}
+#strike{position:absolute;height:14px;background:#f0a500;border-radius:7px;transform-origin:0 50%}
+#h2{top:720px;font-size:76px}
+#proofT{left:70px;right:70px;top:300px;font-weight:800;font-size:40px;letter-spacing:4px;color:#f0a500}
+#proofQ{top:370px;font-size:72px}
+#proofWrap{left:70px;top:620px;width:940px;height:566px;border-radius:26px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.5)}
+#proofImg{position:absolute;left:0;top:0;width:940px}
+#hl{position:absolute;left:0;width:940px;border:7px solid #f0a500;border-radius:14px;box-shadow:0 0 40px rgba(240,165,0,.55)}
+#proofCap{left:70px;right:70px;top:1220px;font-family:Inter,sans-serif;font-size:36px;line-height:1.35;color:rgba(255,255,255,.85)}
+#proofCap b{color:#f0a500}
+#cmpT{left:70px;right:70px;top:360px;font-weight:900;font-size:80px}
+.cmp{position:absolute;left:70px;right:70px;border-radius:34px;padding:34px 40px 34px 120px;font-weight:700;font-size:50px;line-height:1.18}
+.cmp .ic{position:absolute;left:34px;top:36px;width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:40px}
+.bad{background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.14);color:rgba(255,255,255,.55)}
+.bad .ic{background:#e5484d;color:#fff}
+.good{background:#fff;color:#131d3a;border:5px solid #f0a500;box-shadow:0 30px 70px rgba(0,0,0,.4)}
+.good .ic{background:#f0a500;color:#131d3a}
+.good b{color:#c47f00}
+#fT{left:70px;right:70px;top:330px;font-weight:900;font-size:80px}
+#fCard{left:60px;right:60px;top:600px;padding:56px 50px 70px;border-radius:40px;background:#fff;color:#131d3a;font-weight:800;font-size:58px;line-height:2.05;box-shadow:0 40px 90px rgba(0,0,0,.45)}
+.blank{display:inline-block;min-width:200px;border-bottom:6px solid #f0a500;color:#c47f00;padding:0 6px;line-height:1.2;position:relative}
+.lbl{display:block;position:absolute;left:0;right:0;top:100%;text-align:center;font-family:Inter,sans-serif;font-weight:600;font-size:22px;letter-spacing:2px;color:#8a93a8;margin-top:8px;white-space:nowrap;line-height:1}
+#fNote{left:70px;right:70px;top:1220px;font-family:Inter,sans-serif;font-size:36px;line-height:1.35;color:rgba(255,255,255,.8);text-align:center}
+#punch{left:70px;right:70px;top:640px;font-size:92px;text-align:center}
+#dots{left:0;right:0;top:400px;display:flex;flex-wrap:wrap;justify-content:center;gap:26px;width:620px;margin:0 auto}
+.dot{width:98px;height:98px;border-radius:50%;border:5px solid rgba(255,255,255,.35)}
+#endTitle{top:720px;font-size:96px;text-align:center}
+#endSub{left:80px;right:80px;top:960px;text-align:center;font-family:Inter,sans-serif;font-size:36px;line-height:1.45;color:rgba(255,255,255,.8)}
+#pill{left:0;right:0;top:1150px;text-align:center}
+#pill span{display:inline-block;background:#f0a500;color:#131d3a;font-weight:900;font-size:46px;padding:24px 54px;border-radius:70px}
+#save{left:80px;right:80px;top:1290px;text-align:center;font-family:Inter,sans-serif;font-size:34px;color:rgba(255,255,255,.72)}
+.caret{color:#f0a500}
+</style></head>
+<body><div id="stage">
+  <div id="bg" class="abs"></div>
+  <div id="triA" class="abs"></div>
+  <div id="triB" class="abs"></div>
+  <div id="brand" class="abs">VIXARO</div>
+
+  <div id="h1" class="abs big">Нямаш клиенти<br>не защото<br>си <span id="skap">скъп.</span></div>
+  <div id="strike"></div>
+  <div id="h2" class="abs big">А защото никой<br>не разбира <span class="am">за КОГО си.</span></div>
+
+  <div id="proofT" class="abs">ОТ КНИГАТА</div>
+  <div id="proofQ" class="abs big">„Няма да ми<br>свърши работа.“</div>
+  <div id="proofWrap" class="abs"><img id="proofImg" src="../assets/covers/klienti-strahove.jpg"><div id="hl"></div></div>
+  <div id="proofCap" class="abs">Това си мисли купувачът. Реално го спира <b>съмнението, че е „за него“</b>.</div>
+
+  <div id="cmpT" class="abs big">Сравни:</div>
+  <div id="c1" class="cmp bad" style="top:620px"><div class="ic">✕</div>Правя сайтове.</div>
+  <div id="c2" class="cmp good" style="top:800px"><div class="ic">✓</div>Правя сайтове за <b>зъболекари в Пловдив</b>, които искат повече записани часове.</div>
+  <div id="c3" class="cmp bad" style="top:620px"><div class="ic">✕</div>Персонален треньор.</div>
+  <div id="c4" class="cmp good" style="top:800px"><div class="ic">✓</div>Треньор за <b>майки след раждане</b>, които имат 30 минути на ден.</div>
+
+  <div id="fT" class="abs big">Попълни го<br><span class="am">за себе си:</span></div>
+  <div id="fCard" class="abs">Помагам на <span class="blank" id="b1"><span id="b1t"></span><span class="lbl">КОЙ ТОЧНО</span></span><br>да <span class="blank" id="b2"><span id="b2t"></span><span class="lbl">КАКЪВ РЕЗУЛТАТ</span></span>,<br>без <span class="blank" id="b3"><span id="b3t"></span><span class="lbl">КАКВО ГО ПЛАШИ</span></span>.</div>
+  <div id="fNote" class="abs">Колкото по-тясно,<br>толкова по-лесно те препоръчват.</div>
+
+  <div id="dots" class="abs"></div>
+  <div id="endTitle" class="abs big">Първите<br><span class="am">10 клиента</span></div>
+  <div id="endSub" class="abs">Тесен първи клиент · 8-те страха на купувача<br>7 шаблона за съобщения · 30-дневен план</div>
+  <div id="pill" class="abs"><span>Линк в профила</span></div>
+  <div id="save" class="abs">Запази и го попълни днес.</div>
+</div>
+<script src="../engine.js"></script>
+<script>
+const T_STRIKE = 0.75, T_H2 = 1.5, T_PROOF = 4.6, T_CMP = 9.3, T_PAIR2 = 12.2, T_F = 15.0, T_END = 22.0;
+const FILL = ['майки след раждане', 'влязат във форма', 'фитнес зала'];
+const T_FILL = [T_F + 1.2, T_F + 2.4, T_F + 3.5];
+window.DURATION = T_END + 4.4; window.MUSIC = 'lofi'; window.BPM = 100;
+for (let i = 0; i < 10; i++) { const d = document.createElement('div'); d.className = 'dot'; $('dots').appendChild(d); }
+const dotEls = Array.from(document.querySelectorAll('.dot'));
+const T_DOT = i => T_END + 0.2 + i * 0.16;
+
+cue(0.02, 'stamp', { gain: 0.6 }); cue(T_STRIKE, 'whoosh', { dur: 0.3 }); cue(T_H2, 'pop', { pitch: 0.8 });
+cue(T_PROOF - 0.1, 'whoosh'); cue(T_PROOF + 1.4, 'tick');
+cue(T_CMP - 0.1, 'whoosh'); cue(T_CMP + 0.5, 'error'); cue(T_CMP + 1.4, 'chime');
+cue(T_PAIR2 - 0.05, 'whoosh', { dur: .4 }); cue(T_PAIR2 + 0.3, 'error'); cue(T_PAIR2 + 1.1, 'chime');
+cue(T_F - 0.1, 'whoosh'); T_FILL.forEach((t, i) => cue(t, 'type', { dur: FILL[i].length / 24 }));
+cue(T_F + 4.9, 'pop');
+cue(T_END - 0.1, 'whoosh'); dotEls.forEach((_, i) => cue(T_DOT(i), 'tick', { pitch: 0.9 + i * 0.06 }));
+cue(T_DOT(9) + 0.25, 'chime');
+
+window.render = function (t) {
+  setS('bg', { s: 1.02 + t * 0.002 });
+  setS('triA', { r: 30 + Math.sin(t * .4) * 2, x: Math.sin(t * .3) * 10 });
+  setS('triB', { r: 18 + Math.sin(t * .35) * 2, y: Math.sin(t * .5) * 8 });
+  // hook
+  anim('h1', t, -1, T_PROOF - 0.2, { from: { o: 1, y: 0, blur: 0 } });
+  if (t < T_PROOF - 0.2) setS('h1', { s: 1 + 0.06 * (1 - prog(t, 0, .45, 'outCubic')) });
+  const sk = $('skap').getBoundingClientRect();
+  const ks = prog(t, T_STRIKE, 0.3, 'outCubic');
+  Object.assign($('strike').style, { left: sk.left - 6 + 'px', top: sk.top + sk.height * 0.52 + 'px', width: (sk.width + 12) + 'px' });
+  $('strike').style.transform = `scaleX(${ks}) rotate(-3deg)`;
+  $('strike').style.opacity = t < T_PROOF - 0.2 ? 1 : 1 - prog(t, T_PROOF - 0.2, .3);
+  $('skap').style.color = `rgba(255,255,255,${1 - 0.55 * ks})`;
+  if (t >= T_H2 && t < T_PROOF - 0.2) { setS('h2', { o: 1 }); words($('h2'), t, T_H2, 0.1); }
+  else anim('h2', t, T_H2, T_PROOF - 0.2, { from: { o: 0 } });
+  // proof from the book
+  anim('proofT', t, T_PROOF, T_CMP - 0.2);
+  anim('proofQ', t, T_PROOF + 0.1, T_CMP - 0.2, { from: { s: 1.08, y: 0 } });
+  const kp = prog(t, T_PROOF + 0.3, 0.7, 'outCubic');
+  setS('proofWrap', { o: clamp(kp * 1.5) * (1 - prog(t, T_CMP - 0.2, .3)), y: lerp(160, 0, kp), rx: lerp(18, 4, kp), s: lerp(.9, 1, kp) });
+  // highlight the row about "won't work for me" (crop coords: row ~ y 440..540 at 940px width)
+  const kh = prog(t, T_PROOF + 1.4, 0.35, 'outBack');
+  Object.assign($('hl').style, { top: '432px', height: '112px' }); setS('hl', { o: clamp(kh), s: lerp(1.15, 1, clamp(kh)) });
+  setS('proofImg', { s: 1 + prog(t, T_PROOF + 1.4, 3, 'inOutSine') * 0.08, y: -prog(t, T_PROOF + 1.4, 3, 'inOutSine') * 30 });
+  anim('proofCap', t, T_PROOF + 2.0, T_CMP - 0.2);
+  // compare
+  anim('cmpT', t, T_CMP, T_F - 0.2, { from: { s: 1.1, y: 0 } });
+  anim('c1', t, T_CMP + 0.3, T_PAIR2 - 0.1, { from: { x: -120, y: 0 }, out: { x: -200, y: 0 }, eIn: 'outBack' });
+  anim('c2', t, T_CMP + 1.2, T_PAIR2 - 0.1, { from: { s: .7, y: 40 }, out: { x: 200, y: 0 }, eIn: 'outBack', dIn: .5 });
+  anim('c3', t, T_PAIR2 + 0.1, T_F - 0.2, { from: { x: -120, y: 0 }, eIn: 'outBack' });
+  anim('c4', t, T_PAIR2 + 0.9, T_F - 0.2, { from: { s: .7, y: 40 }, eIn: 'outBack', dIn: .5 });
+  // formula
+  anim('fT', t, T_F, T_END - 0.2, { from: { s: 1.1, y: 0 } });
+  anim('fCard', t, T_F + 0.4, T_END - 0.2, { from: { y: 120, s: .9 }, eIn: 'outBack', dIn: .6 });
+  FILL.forEach((s, i) => typeText('b' + (i + 1) + 't', s, t, T_FILL[i], 24, true));
+  anim('fNote', t, T_F + 4.9, T_END - 0.2);
+  // end: 10 dots fill up
+  const kd = prog(t, T_END, 0.5, 'outCubic');
+  setS('dots', { o: kd, y: lerp(60, 0, kd) });
+  dotEls.forEach((d, i) => { const k = prog(t, T_DOT(i), .25, 'outBack');
+    d.style.background = k > 0 ? '#f0a500' : 'transparent'; d.style.borderColor = k > 0 ? '#f0a500' : 'rgba(255,255,255,.35)';
+    d.style.transform = `scale(${k > 0 ? lerp(.6, 1, k) : 1})`; d.style.boxShadow = k > 0 ? '0 0 30px rgba(240,165,0,.5)' : 'none'; });
+  anim('endTitle', t, T_DOT(9) + 0.1, null, { from: { s: 1.15, y: 0 }, eIn: 'outBack' });
+  anim('endSub', t, T_DOT(9) + 0.5, null);
+  anim('pill', t, T_DOT(9) + 0.8, null, { from: { s: .7, y: 20 }, eIn: 'outBack' });
+  anim('save', t, T_DOT(9) + 1.2, null);
+};
+window.render(0);
+</script></body></html>

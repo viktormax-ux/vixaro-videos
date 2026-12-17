@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="bg"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#090818}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Inter,sans-serif;color:#f6efe3}
+.abs{position:absolute}
+#bg{inset:-60px;background:radial-gradient(ellipse 75% 42% at 50% 44%,#33285f 0%,#1d1744 40%,#100d29 75%,#08071a 100%)}
+.star{position:absolute;border-radius:50%;background:#fff}
+#brand{left:0;right:0;top:170px;text-align:center;font-weight:600;font-size:28px;letter-spacing:12px;color:#eea67a}
+.serif{font-family:Lora,serif;font-weight:600;line-height:1.12;text-align:center}
+#h1{left:60px;right:60px;top:270px;font-size:88px;color:#fbf3e4}
+#h2{left:60px;right:60px;top:1240px;font-size:100px;color:#f3b888}
+#clockWrap{left:0;right:0;top:560px;height:520px;display:flex;align-items:center;justify-content:center}
+#clock{font-weight:100;font-size:300px;letter-spacing:8px;color:#f4ecff;text-shadow:0 0 60px rgba(190,160,255,.55),0 0 140px rgba(150,120,255,.35);font-variant-numeric:tabular-nums}
+#why1{left:70px;right:70px;top:300px;font-size:72px;color:#fbf3e4}
+#why2{left:70px;right:70px;top:480px;font-size:72px;color:#f3b888}
+#loopTitle{left:0;right:0;top:640px;text-align:center;font-weight:700;font-size:38px;letter-spacing:8px;color:rgba(246,239,227,.6)}
+#cycle{left:0;top:0;width:1080px;height:1920px}
+.node{position:absolute;transform-origin:center;padding:20px 30px;border-radius:50px;background:rgba(40,32,86,.92);border:2px solid rgba(255,255,255,.22);font-weight:600;font-size:36px;white-space:nowrap;color:#fff}
+.node.hot{background:#f3b888;color:#1b1540;border-color:#f3b888}
+#insteadT{left:0;right:0;top:300px;text-align:center;font-family:Lora,serif;font-style:italic;font-size:92px;color:#fbf3e4}
+.step{position:absolute;left:80px;width:920px;height:200px;display:flex;align-items:flex-start;gap:34px}
+.num{flex:none;width:104px;height:104px;border-radius:30px;background:#f3b888;color:#1b1540;font-weight:800;font-size:58px;display:flex;align-items:center;justify-content:center}
+.st{font-family:Lora,serif;font-weight:600;font-size:56px;line-height:1.1;color:#fbf3e4}
+.sd{font-size:34px;line-height:1.35;color:rgba(246,239,227,.72);margin-top:10px}
+#src{left:90px;right:90px;top:1460px;text-align:center;font-size:26px;color:rgba(246,239,227,.45)}
+#endTop{left:60px;right:60px;top:270px;font-size:92px;color:#fbf3e4}
+#glow{left:190px;top:470px;width:700px;height:820px;background:radial-gradient(closest-side,rgba(243,184,136,.32),rgba(243,184,136,0))}
+#cover{left:300px;top:500px;width:480px;border-radius:14px;box-shadow:0 50px 110px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.1)}
+#pill{left:0;right:0;top:1222px;text-align:center}
+#pill span{display:inline-block;background:#f3b888;color:#1b1540;font-weight:800;font-size:40px;padding:22px 40px;border-radius:60px}
+#link{left:0;right:0;top:1334px;text-align:center;font-size:36px;color:rgba(246,239,227,.82)}
+#disc{left:120px;right:120px;top:1420px;text-align:center;font-size:27px;line-height:1.4;color:rgba(246,239,227,.45)}
+</style></head>
+<body><div id="stage">
+  <div id="bg" class="abs"></div>
+  <div id="stars" class="abs" style="inset:0"></div>
+  <div id="brand" class="abs">SOMVIA</div>
+
+  <div id="h1" class="abs serif">Будиш се в 3 нощем?</div>
+  <div id="clockWrap" class="abs"><div id="clock">03:07</div></div>
+  <div id="h2" class="abs serif">Не поглеждай часа.</div>
+
+  <div id="why1" class="abs serif">Кратките събуждания нощем са нормални.</div>
+  <div id="why2" class="abs serif">Проблемът е какво правиш след това.</div>
+  <svg id="cycle" class="abs" viewBox="0 0 1080 1920">
+    <defs><marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f3b888"/></marker></defs>
+    <g id="arcs"></g>
+    <circle id="runner" r="13" fill="#f3b888" style="filter:drop-shadow(0 0 12px #f3b888)"/>
+  </svg>
+  <div id="nodes"></div>
+
+  <div id="insteadT" class="abs">Вместо това:</div>
+  <div id="steps"></div>
+  <div id="src" class="abs">Стъпка 4 е „контрол на стимула“ — препоръчан в насоките на AASM за безсъние (2021).</div>
+
+  <div id="endTop" class="abs serif">Запази го за 03:07.</div>
+  <div id="glow" class="abs"></div>
+  <img id="cover" class="abs" src="../assets/covers/tiha-korica.jpg">
+  <div id="pill" class="abs"><span>Целият протокол е в „Тиха глава“</span></div>
+  <div id="link" class="abs">линк в профила</div>
+  <div id="disc" class="abs">Не замества лекар. Ако не спиш добре 3+ нощи седмично от месеци — говори с личния си лекар.</div>
+</div>
+<script src="../engine.js"></script>
+<script>
+window.DURATION = 22.4; window.MUSIC = 'ambient';
+const R = rng(21); const stars = [];
+for (let i = 0; i < 90; i++) { const d = document.createElement('div'); d.className = 'star'; const sz = 2 + R() * 3.5;
+  d.style.width = d.style.height = sz + 'px'; d.style.left = R() * 1080 + 'px'; d.style.top = R() * 1920 + 'px';
+  $('stars').appendChild(d); stars.push({ d, ph: R() * 6.28, sp: .5 + R() * 1.5, base: .12 + R() * .45 }); }
+
+// timeline
+const T_FLIP = 1.9, T_WHY = 2.5, T_CYC = 5.3, T_STEPS = 10.0, T_END = 18.2;
+// cycle geometry
+const CX = 540, CY = 1060, RR = 265;
+const NODES = [['Поглеждаш часа', -90], ['Смяташ колко остава', 0], ['Тревога', 90], ['Още по-буден', 180]];
+const T_NODE = i => T_CYC + 0.35 + i * 0.7;
+const nodeEls = NODES.map(([txt, a], i) => { const d = document.createElement('div'); d.className = 'node'; d.textContent = txt; $('stage').appendChild(d); return d; });
+const arcEls = NODES.map(([_, a], i) => {
+  const a1 = (a + 24) * Math.PI / 180, a2 = (a + 66) * Math.PI / 180;
+  const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  p.setAttribute('d', `M${CX + RR * Math.cos(a1)},${CY + RR * Math.sin(a1)} A${RR},${RR} 0 0 1 ${CX + RR * Math.cos(a2)},${CY + RR * Math.sin(a2)}`);
+  p.setAttribute('fill', 'none'); p.setAttribute('stroke', '#f3b888'); p.setAttribute('stroke-width', '7'); p.setAttribute('stroke-linecap', 'round');
+  p.setAttribute('marker-end', 'url(#ah)'); $('arcs').appendChild(p);
+  const L = p.getTotalLength(); p.style.strokeDasharray = L; p.dataset.L = L; return p; });
+
+const STEPS = [
+  ['Не поглеждай часа.', 'Обърни часовника. Телефонът — с екрана надолу.'],
+  ['Не посягай към телефона.', 'Никакво скролване. Дори „само за минута“.'],
+  ['Мисъл, която не спира?', 'Запиши я с 3 думи. Сутринта ще я решиш.'],
+  ['Будуваш ~20 минути?', 'Стани. Слаба светлина, нещо скучно. Върни се, щом ти се доспи.'] ];
+const T_STEP = i => T_STEPS + 0.55 + i * 1.7;
+const stepEls = STEPS.map(([a, b], i) => { const d = document.createElement('div'); d.className = 'step';
+  d.style.top = (520 + i * 225) + 'px';
+  d.innerHTML = `<div class="num">${i + 1}</div><div><div class="st">${a}</div><div class="sd">${b}</div></div>`; $('stage').appendChild(d); return d; });
+
+cue(0.02, 'swell', { gain: 0.6 });
+cue(T_FLIP - 0.05, 'whoosh');
+cue(T_WHY + 0.05, 'pop', { pitch: 0.8 }); cue(T_WHY + 1.3, 'pop', { pitch: 0.9 });
+NODES.forEach((_, i) => cue(T_NODE(i), 'pop', { pitch: 1 + i * 0.08 }));
+cue(T_NODE(3) + 0.9, 'swell', { gain: 0.7 });
+cue(T_STEPS - 0.1, 'whoosh');
+STEPS.forEach((_, i) => cue(T_STEP(i), 'tick', { pitch: 1 + i * 0.1 }));
+cue(T_END - 0.1, 'whoosh'); cue(T_END + 0.4, 'chime');
+
+window.render = function (t) {
+  setS('bg', { s: 1 + t * 0.002, y: -t * 1.2 });
+  stars.forEach(s => s.d.style.opacity = s.base * (0.6 + 0.4 * Math.sin(t * s.sp + s.ph)));
+  // HOOK: clock visible from frame 0, then flips away like a phone turned face down
+  anim('h1', t, -1, T_FLIP + 0.1, { from: { o: 1, y: 0, blur: 0 } });
+  if (t < T_FLIP + 0.1) { setS('h2', { o: 1 }); words($('h2'), t, 0.0, 0.1); } else anim('h2', t, -1, T_FLIP + 0.1, { from: { o: 1, y: 0, blur: 0 } });
+  const kf = prog(t, T_FLIP, 0.45, 'inCubic');
+  const pulse = 1 + 0.015 * Math.sin(t * 5);
+  setS('clockWrap', { o: 1 - kf, s: pulse * (1 - kf * 0.1), rx: kf * 88, blur: kf * 4 });
+  // WHY
+  if (t >= T_WHY && t < T_CYC - 0.1) { setS('why1', { o: 1 }); words($('why1'), t, T_WHY, 0.07); }
+  else anim('why1', t, T_WHY, T_CYC - 0.1, { from: { o: 0 } });
+  if (t >= T_WHY + 1.25 && t < T_STEPS - 0.2) { setS('why2', { o: 1 }); words($('why2'), t, T_WHY + 1.25, 0.07); }
+  else anim('why2', t, T_WHY + 1.25, T_STEPS - 0.2, { from: { o: 0 } });
+  // why2 moves up when cycle starts
+  if (t >= T_CYC - 0.1 && t < T_STEPS - 0.2) { const k = prog(t, T_CYC - 0.1, 0.5, 'inOutCubic'); $('why2').style.transform = `translateY(${lerp(0, -180, k)}px)`; }
+  // CYCLE
+  const cycOut = prog(t, T_STEPS - 0.25, 0.4, 'inCubic');
+  nodeEls.forEach((el, i) => {
+    const a = NODES[i][1] * Math.PI / 180; const w = el.offsetWidth, h = el.offsetHeight;
+    el.style.left = clamp(CX + RR * Math.cos(a) - w / 2, 40, 1040 - w) + 'px'; el.style.top = (CY + RR * Math.sin(a) - h / 2) + 'px';
+    const k = prog(t, T_NODE(i), 0.45, 'outBack');
+    // highlight node the runner is passing
+    const ang = runnerAngle(t);
+    const near = t > T_NODE(3) + 0.8 && Math.abs(((ang - NODES[i][1]) % 360 + 540) % 360 - 180) < 25;
+    el.classList.toggle('hot', near);
+    setS(el, { o: clamp(k * 1.5) * (1 - cycOut), s: lerp(0.5, 1, k) * (1 - cycOut * 0.3), blur: lerp(8, 0, clamp(k)) + cycOut * 8 });
+  });
+  arcEls.forEach((p, i) => { const k = prog(t, T_NODE(i) + 0.3, 0.45, 'inOutCubic'); p.style.strokeDashoffset = p.dataset.L * (1 - k); p.style.opacity = (k > 0 ? 1 : 0) * (1 - cycOut); });
+  const showRun = t > T_NODE(3) + 0.8 && t < T_STEPS;
+  const ang = runnerAngle(t) * Math.PI / 180;
+  $('runner').setAttribute('cx', CX + RR * Math.cos(ang)); $('runner').setAttribute('cy', CY + RR * Math.sin(ang));
+  $('runner').style.opacity = showRun ? 1 - cycOut : 0;
+  // STEPS
+  anim('insteadT', t, T_STEPS, T_END - 0.25, { from: { s: 1.12, y: 0, blur: 12 } });
+  stepEls.forEach((el, i) => anim(el, t, T_STEP(i), T_END - 0.25, { from: { x: 120, y: 0, blur: 10 }, out: { y: 60 }, dIn: 0.5, eIn: 'outBack' }));
+  anim('src', t, T_STEP(3) + 0.6, T_END - 0.25);
+  // END
+  if (t >= T_END + 0.1) { setS('endTop', { o: 1 }); words($('endTop'), t, T_END + 0.1, 0.1); } else setS('endTop', { o: 0 });
+  const kc = prog(t, T_END, 0.9, 'outCubic');
+  setS('cover', { o: clamp(kc * 1.5), y: lerp(160, 0, kc) + Math.sin(t * 1.3) * 6 * kc, s: lerp(.8, 1, kc), ry: lerp(-18, -6, kc) + Math.sin(t * .9) * 2, rx: 3, blur: lerp(10, 0, kc) });
+  $('glow').style.opacity = kc * (0.85 + 0.15 * Math.sin(t * 2));
+  anim('pill', t, T_END + 0.6, null, { from: { s: .7, y: 20 }, eIn: 'outBack' });
+  anim('link', t, T_END + 0.85, null);
+  anim('disc', t, T_END + 1.4, null);
+  $('stage').style.opacity = 1 - prog(t, window.DURATION - 0.35, 0.35) * 0.9;
+};
+function runnerAngle(t) { const t0 = T_NODE(3) + 0.8; return -90 + 18 + Math.max(0, t - t0) * 170 * (1 + Math.max(0, t - t0) * 0.35); }
+window.render(0);
+</script></body></html>

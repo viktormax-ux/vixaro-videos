@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="bg"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0b0a1f}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Inter,sans-serif;color:#f6efe3}
+.abs{position:absolute}
+#bg{inset:-60px;background:radial-gradient(ellipse 70% 45% at 50% 46%,#3a2c6e 0%,#231a4d 38%,#120f2e 72%,#0a0920 100%)}
+#lamp{left:-200px;top:-500px;width:1480px;height:1400px;background:radial-gradient(circle at 50% 50%,rgba(255,196,140,.55),rgba(255,170,110,.18) 40%,rgba(255,160,100,0) 68%)}
+.star{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff}
+.hook{left:70px;right:70px;text-align:center;font-family:Lora,serif;font-weight:600;color:#fbf3e4;line-height:1.12;text-shadow:0 6px 40px rgba(0,0,0,.45)}
+#h1{top:270px;font-size:92px}
+#h2{top:378px;font-size:92px;color:#f3b888}
+.card{position:absolute;left:150px;width:780px;height:112px;border-radius:30px;background:rgba(255,255,255,.075);border:1.5px solid rgba(255,255,255,.16);display:flex;align-items:center;padding:0 38px;box-shadow:0 18px 50px rgba(5,3,20,.35)}
+.card .dot{width:22px;height:22px;border-radius:50%;background:#eea67a;margin-right:26px;flex:none}
+.card .tt{font-weight:600;font-size:42px;color:#fff;flex:1;white-space:nowrap}
+.card .mt{font-size:30px;color:rgba(255,255,255,.55);white-space:nowrap}
+#clock{left:0;right:0;top:1250px;text-align:center;font-weight:100;font-size:210px;letter-spacing:6px;color:#efe6f7;font-variant-numeric:tabular-nums}
+#poznato{left:60px;right:60px;top:300px;text-align:center;font-family:Lora,serif;font-style:italic;font-size:120px;color:#fbf3e4}
+#tryA{left:80px;right:80px;top:250px;text-align:center;font-weight:700;font-size:40px;letter-spacing:7px;color:#f3b888;text-transform:uppercase}
+#tryB{left:40px;right:40px;top:320px;text-align:center;font-family:Lora,serif;font-weight:600;font-size:66px;line-height:1.12;color:#fbf3e4}
+#note{left:140px;top:600px;width:800px;height:640px;border-radius:38px;background:#f7f0e3;box-shadow:0 40px 90px rgba(0,0,0,.45);padding:56px 60px;color:#1d1745}
+#note h3{font-family:Lora,serif;font-weight:600;font-size:60px;margin-bottom:26px}
+#note .rule{height:3px;background:#eea67a;width:120px;margin-bottom:34px;border-radius:2px}
+.item{font-family:Lora,serif;font-style:italic;font-size:46px;line-height:1.25;height:96px;display:flex;align-items:center;border-bottom:2px dashed rgba(29,23,69,.14)}
+.box{width:38px;height:38px;border:3.5px solid #1d1745;border-radius:8px;margin-right:24px;flex:none}
+.caret{font-style:normal;color:#e48a5a}
+#study{left:110px;right:110px;top:1290px;text-align:center;font-size:33px;line-height:1.4;color:rgba(246,239,227,.78)}
+#study b{color:#f3b888;font-weight:600}
+#study .src{display:block;font-size:27px;color:rgba(246,239,227,.5);margin-top:10px}
+#endTop{left:70px;right:70px;top:250px;text-align:center;font-family:Lora,serif;font-weight:600;font-size:74px;line-height:1.12;color:#fbf3e4}
+#cover{left:290px;top:500px;width:500px;border-radius:14px;box-shadow:0 50px 110px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08)}
+#pill{left:0;right:0;top:1258px;text-align:center}
+#pill span{display:inline-block;background:#f3b888;color:#1b1540;font-weight:800;font-size:44px;padding:22px 44px;border-radius:60px}
+#link{left:0;right:0;top:1372px;text-align:center;font-size:36px;color:rgba(246,239,227,.8)}
+#send{left:110px;right:110px;top:1452px;text-align:center;font-size:34px;line-height:1.35;color:rgba(246,239,227,.62)}
+#brand{left:0;right:0;top:170px;text-align:center;font-weight:600;font-size:28px;letter-spacing:12px;color:#eea67a}
+</style></head>
+<body><div id="stage">
+  <div id="bg" class="abs"></div>
+  <div id="stars" class="abs" style="inset:0"></div>
+  <div id="lamp" class="abs"></div>
+  <div id="brand" class="abs">SOMVIA</div>
+
+  <div id="h1" class="abs hook">Лампата угасва.</div>
+  <div id="h2" class="abs hook">Главата се включва.</div>
+  <div id="cards"></div>
+  <div id="clock" class="abs">23:12</div>
+  <div id="poznato" class="abs">Познато?</div>
+
+  <div id="tryA" class="abs">Опитай тази вечер</div>
+  <div id="tryB" class="abs">Запиши утрешните задачи<br>на лист. 5 минути.</div>
+  <div id="note" class="abs">
+    <h3>Списък за утре</h3><div class="rule"></div>
+    <div class="item"><div class="box"></div><span id="i0"></span></div>
+    <div class="item"><div class="box"></div><span id="i1"></span></div>
+    <div class="item"><div class="box"></div><span id="i2"></span></div>
+    <div class="item" style="border:none"><div class="box"></div><span id="i3"></span></div>
+  </div>
+  <div id="study" class="abs">В изследване хората, които 5 минути пишат <b>списък за утре</b>, заспиват по-бързо от тези, които пишат какво вече са свършили.<span class="src">Scullin и колеги, 2018</span></div>
+
+  <div id="endTop" class="abs">14 вечери.<br>По една стъпка на вечер.</div>
+  <div id="glow" class="abs" style="left:190px;top:470px;width:700px;height:820px;background:radial-gradient(closest-side,rgba(243,184,136,.32),rgba(243,184,136,0))"></div>
+  <img id="cover" class="abs" src="../assets/covers/tiha-korica.jpg">
+  <div id="pill" class="abs"><span>Първите 3 вечери — безплатно</span></div>
+  <div id="link" class="abs">линк в профила</div>
+  <div id="send" class="abs">Изпрати го на човека,<br>който ти пише в 2 през нощта.</div>
+</div>
+<script src="../engine.js"></script>
+<script>
+window.DURATION = 18.6; window.MUSIC = 'ambient';
+// stars
+const R = rng(7); const stars = [];
+for (let i = 0; i < 80; i++) { const d = document.createElement('div'); d.className = 'star';
+  const sz = 2 + R() * 3.5; d.style.width = d.style.height = sz + 'px';
+  d.style.left = (R() * 1080) + 'px'; d.style.top = (R() * 1920) + 'px'; $('stars').appendChild(d);
+  stars.push({ d, ph: R() * 6.28, sp: 0.6 + R() * 1.6, base: 0.15 + R() * 0.45 }); }
+
+const CARDS = [
+  ['Наемът', 'след 3 дни'], ['Имейлът от шефа', 'непрочетен'], ['Утре в 9:00', 'среща'],
+  ['Заключих ли?', 'сега'], ['Защо го казах?', '2014 г.'], ['Ами ако не стане?', 'утре'], ['Ако заспя СЕГА…', '4 ч сън'] ];
+const CLOCKS = ['23:12', '23:31', '23:58', '00:26', '01:04', '01:47', '02:47', '03:16'];
+const T_CARD0 = 2.0, T_STEP = 0.62;
+const cardEls = CARDS.map(([a, b], i) => { const c = document.createElement('div'); c.className = 'card';
+  c.innerHTML = `<div class="dot" style="opacity:${1 - i * 0.07}"></div><div class="tt">${a}</div><div class="mt">${b}</div>`;
+  $('stage').appendChild(c); return c; });
+const tc = i => T_CARD0 + i * T_STEP;
+
+const T_POZ = tc(6) + 0.55, T_COLLAPSE = 8.15, T_NOTE = 8.35, T_END = 14.1;
+const ITEMS = ['Да платя наема', 'Имейлът — в 10:00', 'Среща 9:00: папката', 'Останалото — утре'];
+const T_ITEM = [9.0, 9.75, 10.5, 11.25];
+
+cue(0.30, 'click');
+CARDS.forEach((_, i) => cue(tc(i), 'pop', { pitch: 1 + i * 0.04 }));
+cue(T_POZ, 'swell');
+cue(T_COLLAPSE - 0.05, 'whoosh');
+T_ITEM.forEach((t, i) => cue(t, 'scribble', { dur: ITEMS[i].length / 26 }));
+cue(11.9, 'tick');
+cue(T_END - 0.08, 'whoosh');
+cue(T_END + 0.35, 'chime');
+
+window.render = function (t) {
+  // background drift + stars
+  setS('bg', { s: 1 + t * 0.0025, y: -t * 1.5 });
+  stars.forEach(s => { s.d.style.opacity = s.base * (0.6 + 0.4 * Math.sin(t * s.sp + s.ph)) * (t < 0.3 ? 0.25 : 1); });
+  // lamp: on until 0.30, flicker, off
+  let lamp = t < 0.30 ? 1 : t < 0.36 ? 0.35 : t < 0.40 ? 0.7 : Math.max(0, 0.7 - (t - 0.40) * 3.2);
+  $('lamp').style.opacity = lamp;
+  $('bg').style.filter = `brightness(${1 + lamp * 0.25})`;
+
+  // hook
+  anim('h1', t, -1, T_POZ - 0.5, { from: { o: 1, y: 0, blur: 0 } });
+  if (t < T_POZ - 0.5) { setS('h2', { o: 1 }); words($('h2'), t, 0.45, 0.12); } else anim('h2', t, -1, T_POZ - 0.45, { from: { o: 1, y: 0, blur: 0 } });
+
+  // cards stack
+  cardEls.forEach((c, i) => {
+    let slot = 0; for (let j = i + 1; j < CARDS.length; j++) slot += prog(t, tc(j), 0.42, 'outCubic');
+    const k = prog(t, tc(i), 0.5, 'outBack');
+    const xoff = [0, 60, -30, 70, -10, 40, 10][i];
+    let o = clamp(prog(t, tc(i), 0.25)) * clamp(1 - Math.max(0, slot - 3.2) / 1.3) * (1 - slot * 0.1);
+    let y = 590 + slot * 128 + lerp(-90, 0, k), s = lerp(0.86, 1, k) * (1 - slot * 0.025), blur = lerp(8, 0, k) + Math.max(0, slot - 2.5) * 1.5;
+    let x = xoff;
+    // collapse into the note
+    const kc = prog(t, T_COLLAPSE, 0.45, 'inCubic');
+    if (kc > 0) { y = lerp(y, 860, kc); x = lerp(x, 0, kc); s *= lerp(1, 0.4, kc); o *= 1 - kc; blur += kc * 6; }
+    c.style.top = '0px';
+    setS(c, { o, x, y, s, blur });
+  });
+
+  // clock
+  let ci = 0; for (let i = 0; i < CARDS.length; i++) if (t >= tc(i)) ci = i + 1;
+  $('clock').textContent = CLOCKS[ci];
+  const flip = ci > 0 ? prog(t, tc(ci - 1), 0.28) : 1;
+  const clockO = (1 - prog(t, T_COLLAPSE, 0.4));
+  setS('clock', { o: clockO * lerp(0.4, 1, flip), y: lerp(-14, 0, flip) , blur: lerp(6, 0, flip) });
+
+  anim('poznato', t, T_POZ, T_COLLAPSE + 0.05, { from: { s: 1.15, y: 0, blur: 14 }, dIn: 0.6 });
+
+  // try section
+  anim('tryA', t, T_NOTE + 0.1, T_END - 0.25);
+  if (t >= T_NOTE + 0.2 && t < T_END - 0.25) { setS('tryB', { o: 1 }); words($('tryB'), t, T_NOTE + 0.25, 0.09); }
+  else anim('tryB', t, T_NOTE + 0.2, T_END - 0.25, { from: { o: 0 } });
+  anim('note', t, T_NOTE, T_END - 0.2, { from: { y: 120, s: 0.82, blur: 14, r: -4 }, to: { r: -1.5 }, out: { y: 300, o: 0, r: 3 }, dIn: 0.7, eIn: 'outBack' });
+  ITEMS.forEach((txt, i) => typeText('i' + i, txt, t, T_ITEM[i], 26, true));
+  anim('study', t, 11.9, T_END - 0.25, { from: { y: 20 } });
+
+  // end card
+  anim('endTop', t, T_END + 0.15, null);
+  if (t >= T_END + 0.15) words($('endTop'), t, T_END + 0.2, 0.08);
+  const kc = prog(t, T_END, 0.9, 'outCubic');
+  setS('cover', { o: clamp(kc * 1.5), y: lerp(160, 0, kc) + Math.sin(t * 1.3) * 6 * kc, s: lerp(0.8, 1, kc), ry: lerp(-18, -6, kc) + Math.sin(t * 0.9) * 2, rx: 3, blur: lerp(10, 0, kc) });
+  $('glow').style.opacity = kc * (0.85 + 0.15 * Math.sin(t * 2));
+  anim('pill', t, T_END + 0.6, null, { from: { s: 0.7, y: 20 }, eIn: 'outBack' });
+  anim('link', t, T_END + 0.85, null);
+  anim('send', t, T_END + 1.5, null);
+  setS('brand', { o: 0.85 * (1 - prog(t, 1.5, 0.5)) + 0.85 * prog(t, T_END + 0.5, 0.5) });
+  // final fade for loop
+  $('stage').style.opacity = 1 - prog(t, window.DURATION - 0.35, 0.35) * 0.9;
+};
+window.render(0);
+</script></body></html>
