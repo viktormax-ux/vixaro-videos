@@ -24,6 +24,6 @@ rm -f "$WORK/frames/$clip"/f_*.jpg
 node "$here/tools/render.js" "$url" frames "$WORK/frames/$clip" "$workers"
 python3 "$here/tools/audio.py" "$WORK/audio/${clip}_events.json" "$WORK/audio/${clip}_voice.wav" "$WORK/audio/${clip}_mix.wav"
 ffmpeg -v error -y -framerate 30 -i "$WORK/frames/$clip/f_%05d.jpg" -i "$WORK/audio/${clip}_mix.wav" \
-  -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -profile:v high -level 4.2 -r 30 \
+  -c:v libx264 -preset medium -crf 24 -pix_fmt yuv420p -profile:v high -level 4.2 -r 30 \
   -c:a aac -b:a 192k -ar 48000 -movflags +faststart -shortest "$here/out/$file.mp4"
 echo "built out/$file.mp4"
