@@ -1,6 +1,6 @@
 # Клипове за трите книги: хукове, описания и план за публикуване
 
-6 вертикални клипа (1080×1920, 30 fps, 18–26 секунди), по 2 за всяка книга. Всеки започва с хук,
+7 вертикални клипа (1080×1920, 30 fps, 18–31 секунди): по 2 за всяка книга и трети за LOCKED IN, плюс версия с глас на „Worst game“. Всеки започва с хук,
 избран по данни за съответната ниша. Текстът е на екрана още от първия кадър, а звукът е нормализиран
 до около −14 LUFS, колкото е стандартът за Reels.
 
@@ -12,6 +12,8 @@
 | `parvite-10-klienta/02_ne-si-skap.mp4` | Първите 10 клиента | „Нямаш клиенти не защото си скъп.“ | смело твърдение + формула | 26,4 с |
 | `locked-in/01_just-a-wall.mp4` | LOCKED IN | „No academy. No coach. Just a wall.“ | изреждане + тренировъчна табла | 23,6 с |
 | `locked-in/02_worst-game.mp4` | LOCKED IN | „POV: worst game of your season.“ | POV + 24-часов план | 20,7 с |
+| `locked-in/02_worst-game_voice.mp4` | LOCKED IN | същият, с твоя глас (Fish Audio) | POV + глас | 31,0 с |
+| `locked-in/03_highlight-video.mp4` | LOCKED IN | „POV: a scout opens your highlight video.“ | POV + 4 поправки, реалистични играчи | 26,0 с |
 
 Музиката и звуковите ефекти са генерирани специално за тези клипове, така че няма авторски права
 и рискът клипът да бъде заглушен е нулев. Ако искаш трендов звук, добави го в редактора на Instagram
@@ -212,6 +214,32 @@ Nerves, confidence and bouncing back: it's all in LOCKED IN. Link in bio.
 2. "What to do in the 24 hours after a bad game."
 3. "Send this to the teammate who's still replaying it."
 
+### LOCKED IN · 03 „A scout opens your highlight video“
+**Caption:**
+```
+A scout opens your highlight video. Can they find you before they close it?
+
+4 fixes before your next upload:
+01 Mark yourself. Freeze 1 second before every clip, then a circle or arrow on you.
+02 Best clip first. Your 3 best moments in the first 30 seconds, not in season order.
+03 3–5 minutes. Not 15. Cut every clip you're not in.
+04 First frame = your card. Name, position, year born, team, contact.
+
+Save this before your next upload. Send it to a teammate who's making one.
+
+Trials, highlight videos and contacting clubs: it's all in LOCKED IN. Link in bio.
+
+#youthfootball #footballscouting #soccerplayer #youngfootballer #lockedin
+```
+**Alternative hooks:**
+1. "Your highlight video is 14 minutes. That's the problem."
+2. "Which one is you? A scout shouldn't have to ask."
+3. "4 fixes before you send your highlights to a club."
+
+> **Играчите в този клип са генерирани с AI** (модел RealVisXL V5.0 Lightning, лиценз openrail++,
+> пуснат локално, без лога и марки по екипите). Instagram иска фотореалистично AI съдържание да се
+> отбелязва: при публикуване включи **„Add AI label“** в разширените настройки.
+
 ---
 
 ## 3. Как да ги публикуваш, за да се борят с големите профили
@@ -257,7 +285,11 @@ Nerves, confidence and bouncing back: it's all in LOCKED IN. Link in bio.
 - [BigVu: какво правят топ бизнес коучовете](https://bigvu.tv/blog/top-business-coaches-do-last-5-seconds-reel/)
 - Scullin M.K. и колеги (2018), *Journal of Experimental Psychology: General*: списък за утре и заспиване
 - Edinger J.D. и колеги (2021), AASM, клинични насоки за поведенческо лечение на безсъние (контрол на стимула)
+- [NCSA: съвети за хайлайт видео във футбола](https://ncsasports.org/mens-soccer/recruiting-video-highlights) (3–6 минути, най-силното в началото, маркирай се със стрелка)
+- [SoccerToday: грешки и съвети за хайлайт видео](https://www.soccertoday.com/?p=42244) (до 5 минути)
 
 ## Редакция на клиповете
 Изходният код е в `_source/`: HTML анимации, рендер с Playwright и ffmpeg, синтезирана музика.
 Смени текста в `_source/clips/*.html` и пусни `./make.sh <име>`. Готовият файл е в `_source/out/`.
+Снимките на играчите са в `_source/assets/players/`. Генерирани са със скриптовете в `_source/imagegen/`
+(`gen.py`, а `edit.py` маха лога), а `prep_photo.py` ги нагласява за вертикален кадър.

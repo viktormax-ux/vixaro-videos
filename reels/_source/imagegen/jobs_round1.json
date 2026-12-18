@@ -1,0 +1,10 @@
+[
+ {"name": "wide", "seeds": [11, 12, 13],
+  "prompt": "high angle photo from the stands of an amateur youth football match on a grass pitch at night under floodlights, about ten players spread across the pitch, one team in plain dark navy shirts, the other team in plain white shirts, players running after the ball, realistic sports photography, smartphone video still, light haze, cold blue color grade, photorealistic, natural proportions"},
+ {"name": "strike", "seeds": [21, 22, 23],
+  "prompt": "low angle cinematic sports photo of a young adult male footballer striking a football with his right foot, full body in frame, plain dark navy football kit without logos, white socks, black boots, night match, strong floodlight behind him creating a bright rim light, light rain, grass spraying, dark background, shallow depth of field, sharp focus on the player, photorealistic, 35mm film"},
+ {"name": "back", "seeds": [31, 32, 33],
+  "prompt": "photo from behind of a young male footballer standing alone on a floodlit grass pitch at night, plain dark navy shirt with no number and no text, black shorts, hands on hips, looking at the goal in the distance, mist in the floodlights, cinematic, cold blue tones, rim light on shoulders, photorealistic"},
+ {"name": "run", "seeds": [41, 42, 43],
+  "prompt": "cinematic sports photo of a young female footballer sprinting with the ball at her feet, full body, side view, plain dark navy kit without logos, ponytail, night match under floodlights, motion blur background, rim light, focused expression, photorealistic, 85mm"}
+]

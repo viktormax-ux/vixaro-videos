@@ -1,0 +1,11 @@
+[
+ {"name": "strike2", "seeds": [24, 25, 26], "cfg": 2.0,
+  "prompt": "wide cinematic sports photo of a young adult male footballer about to strike a football, full body, he stands in the lower half of the frame, large dark night sky and floodlight haze above him, plain solid dark navy jersey and shorts, no stripes, no logos, no numbers, black boots, rim light, light rain, photorealistic",
+  "neg": "stripes, logo, badge, crest, emblem, brand, adidas, nike, puma, numbers, text, letters, watermark, (cartoon, render, illustration:1.3), (bad anatomy, extra limbs, extra legs:1.2), deformed hands, blurry, cropped head"},
+ {"name": "back2", "seeds": [34, 35, 36], "cfg": 2.0,
+  "prompt": "photo from behind of a young male footballer standing alone on a floodlit grass pitch at night, full body, he stands in the lower half of the frame, big misty floodlit night sky above, plain solid dark navy shirt and black shorts, no number, no text, hands on hips, looking at the goal, cinematic, rim light, photorealistic",
+  "neg": "stripes, logo, badge, crest, emblem, brand, numbers, text, letters, watermark, (cartoon, render, illustration:1.3), (bad anatomy, extra limbs:1.2), blurry"},
+ {"name": "run2", "seeds": [44, 45, 46], "cfg": 2.0,
+  "prompt": "wide cinematic sports photo of a young female footballer dribbling the ball at speed, full body, side view, she is in the lower half of the frame, dark night sky and floodlights above, plain solid dark navy jersey and shorts, no stripes, no logos, no numbers, ponytail, motion blur background, rim light, photorealistic",
+  "neg": "stripes, logo, badge, crest, emblem, brand, adidas, nike, puma, numbers, text, letters, watermark, (cartoon, render, illustration:1.3), (bad anatomy, extra limbs, extra legs:1.2), deformed hands, blurry, cropped head"}
+]

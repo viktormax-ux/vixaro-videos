@@ -70,3 +70,14 @@ Tomorrow: twenty minutes on one thing. Next game: keep it simple.
 One bad game is data. Not a verdict.
 Locked In. Link in bio.
 ```
+
+## LOCKED IN · 03 „A scout opens your highlight video“ (клип 26,0 s)
+```
+A scout opens your highlight video. Which one is you?
+Gone at nine seconds.
+One: mark yourself. Freeze, then circle or arrow.
+Two: best clip first. Your top three in thirty seconds.
+Three: three to five minutes. Not fifteen.
+Four: open with your card. Name, position, team, contact.
+Trials, videos, clubs. It's all in Locked In. Link in bio.
+```
