@@ -335,7 +335,10 @@ def main():
     for c in meta['sfx']:
         add(fx, sfx(c['type'], c) * c.get('gain', 1.0), c['t'])
     fx = fx[: int(D * SR)]
-    mix = mus * 0.42 + fx * 0.9
+    import os
+    # With a voiceover (VO=1) the effects stay lower so the bed never competes with the words.
+    mv, fv = (0.30, 0.65) if os.environ.get('VO') else (0.42, 0.9)
+    mix = mus * mv + fx * fv
     # fades
     n = len(mix); fade = int(0.04 * SR); mix[:fade] *= np.linspace(0, 1, fade)
     fo = int(0.5 * SR); mix[-fo:] *= np.linspace(1, 0, fo)
