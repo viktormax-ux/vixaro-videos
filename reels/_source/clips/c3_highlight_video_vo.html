@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#05080c}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Inter,sans-serif;color:#fff}
+.abs{position:absolute}
+.ph{position:absolute;left:-8.5px;top:0;width:1097px;height:1920px}
+.ph img{position:absolute;inset:0;width:100%;height:100%}
+#tint{inset:0;background:linear-gradient(180deg,#0b3440 0%,#071c24 55%,#02070a 100%);mix-blend-mode:soft-light;opacity:.5}
+#vig{inset:0;background:radial-gradient(ellipse 75% 60% at 50% 55%,rgba(0,0,0,0) 55%,rgba(0,0,0,.6) 100%)}
+#shT{left:0;right:0;top:0;height:820px;background:linear-gradient(180deg,rgba(4,7,10,.92) 0%,rgba(4,7,10,.72) 40%,rgba(4,7,10,0) 100%)}
+#shB{left:0;right:0;bottom:0;height:700px;background:linear-gradient(0deg,rgba(4,7,10,.92) 0%,rgba(4,7,10,.7) 45%,rgba(4,7,10,0) 100%)}
+#grain{inset:-20px;background-size:512px 512px;mix-blend-mode:overlay;opacity:.11}
+#endbg{inset:0;background:radial-gradient(ellipse 80% 50% at 50% 42%,rgba(15,42,51,.92) 0%,rgba(8,16,20,.95) 50%,#05080c 85%)}
+#brand{left:0;right:0;top:175px;text-align:center;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:26px;letter-spacing:9px;color:#00e5ff}
+.cond{font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;line-height:.92;letter-spacing:1px}
+.cy{color:#00e5ff;text-shadow:0 0 30px rgba(0,229,255,.55)}
+.rd{color:#ff4d5e;text-shadow:0 0 30px rgba(255,77,94,.5)}
+.big{left:66px;right:60px;top:265px;font-size:124px;text-shadow:0 6px 30px rgba(0,0,0,.6)}
+/* question markers + ring live inside the wide photo so they move with it */
+.qm{position:absolute;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;border:4px solid #00e5ff;background:rgba(0,229,255,.16);
+  box-shadow:0 0 22px rgba(0,229,255,.7);font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:50px;line-height:68px;text-align:center;color:#fff}
+#ring{position:absolute;left:0;top:0;width:1097px;height:1920px;overflow:visible}
+#you{position:absolute;transform-origin:50% 100%}
+#you span{display:inline-block;background:#00e5ff;color:#061014;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:40px;letter-spacing:2px;padding:4px 18px;border-radius:9px;box-shadow:0 0 26px rgba(0,229,255,.7)}
+/* video-player UI */
+.ui{left:70px;right:70px;top:1380px;height:140px}
+.fname{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:27px;color:rgba(255,255,255,.78);white-space:nowrap}
+.bar{position:absolute;left:0;right:0;top:58px;height:9px;border-radius:5px;background:rgba(255,255,255,.22)}
+.barF{position:absolute;left:0;top:0;height:9px;border-radius:5px;background:#00e5ff;box-shadow:0 0 14px #00e5ff}
+.knob{position:absolute;top:-8px;width:25px;height:25px;margin-left:-12px;border-radius:50%;background:#fff;box-shadow:0 0 12px rgba(0,229,255,.9)}
+.tm{position:absolute;left:0;right:0;top:88px;display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:30px;color:#fff}
+#stamp{left:0;right:0;top:880px;text-align:center}
+#stamp span{display:inline-block;border:8px solid #ff4d5e;color:#ff4d5e;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:150px;line-height:1;padding:6px 40px 0;border-radius:18px;background:rgba(40,4,10,.45);box-shadow:0 0 50px rgba(255,77,94,.45)}
+/* step headers */
+.sh{position:absolute;left:66px;right:60px;top:262px}
+.sh .lb{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:32px;letter-spacing:6px;color:#00e5ff}
+.sh .tt{font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;font-size:112px;line-height:.92;margin-top:12px;white-space:nowrap;text-shadow:0 6px 30px rgba(0,0,0,.6)}
+.sh .sb{font-size:40px;line-height:1.28;color:rgba(255,255,255,.9);margin-top:18px;max-width:900px;text-shadow:0 2px 16px rgba(0,0,0,.8)}
+/* best-3 strip */
+.seg{position:absolute;top:0;height:9px;border-radius:4px}
+.star{position:absolute;top:-62px;width:60px;margin-left:-30px;text-align:center;font-size:44px;color:#00e5ff;text-shadow:0 0 18px #00e5ff}
+/* player card */
+#card{left:70px;right:70px;top:1010px;padding:26px 38px;border-radius:26px;background:rgba(5,14,18,.74);border:2.5px solid rgba(0,229,255,.55);
+  box-shadow:0 0 50px rgba(0,229,255,.22),0 30px 80px rgba(0,0,0,.6);backdrop-filter:blur(10px)}
+.row{display:flex;align-items:baseline;height:84px;border-bottom:2px solid rgba(255,255,255,.08)}
+.row:last-child{border-bottom:none}
+.row .k{width:250px;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:26px;letter-spacing:4px;color:#00e5ff}
+.row .v{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:58px;text-transform:uppercase;letter-spacing:1px}
+.row .v.small{font-family:Inter,sans-serif;font-weight:600;font-size:36px;text-transform:none;color:rgba(255,255,255,.85)}
+#endT{left:60px;right:60px;top:300px;font-size:100px;text-align:center;line-height:.98}
+#cover{left:220px;top:640px;width:640px;height:640px;border-radius:10px;box-shadow:0 0 80px rgba(0,229,255,.35),0 40px 100px rgba(0,0,0,.6)}
+#pill{left:0;right:0;top:1330px;text-align:center}
+#pill span{display:inline-block;background:#00e5ff;color:#061014;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:64px;letter-spacing:2px;padding:14px 56px;border-radius:14px;box-shadow:0 0 40px rgba(0,229,255,.5)}
+#save{left:70px;right:70px;top:1465px;text-align:center;font-size:38px;color:rgba(255,255,255,.82)}
+#flash{inset:0;background:#fff;opacity:0}
+</style></head>
+<body><div id="stage">
+  <div id="ph_wide" class="ph"><img src="../assets/players/wide.jpg"><div id="qms"></div>
+    <svg id="ring" viewBox="0 0 1097 1920">
+      <g id="ringG">
+        <circle id="rOuter" r="104" fill="none" stroke="#00e5ff" stroke-width="3" stroke-dasharray="14 12" opacity=".7"/>
+        <circle id="rInner" r="80" fill="rgba(0,229,255,.10)" stroke="#00e5ff" stroke-width="6" style="filter:drop-shadow(0 0 10px #00e5ff)"/>
+        <path id="arrow" d="M0 0 L-22 -34 H-9 V-80 H9 V-34 H22 Z" fill="#00e5ff" style="filter:drop-shadow(0 0 10px #00e5ff)"/>
+      </g>
+    </svg>
+    <div id="you"><span>YOU</span></div>
+  </div>
+  <div id="ph_strike" class="ph"><img src="../assets/players/strike.jpg"></div>
+  <div id="ph_run" class="ph"><img src="../assets/players/run.jpg"></div>
+  <div id="ph_back" class="ph"><img src="../assets/players/back.jpg"></div>
+  <div id="tint" class="abs"></div>
+  <div id="vig" class="abs"></div>
+  <div id="shT" class="abs"></div>
+  <div id="shB" class="abs"></div>
+  <div id="grain" class="abs"></div>
+  <div id="endbg" class="abs"></div>
+  <div id="brand" class="abs">LOCKED IN ATHLETES</div>
+
+  <div id="hook" class="abs cond big"><span class="cy">POV:</span> a scout<br>opens your<br>highlight video.</div>
+  <div id="qT" class="abs cond big">Which one<br>is <span class="cy">you?</span></div>
+  <div id="clT" class="abs cond big">Gone at<br><span class="rd">0:09.</span></div>
+  <div id="stamp" class="abs"><span>✕ CLOSED</span></div>
+
+  <div id="ui1" class="abs ui"><div class="fname">▶ highlights_FULL_SEASON_final_v3.mp4</div>
+    <div class="bar"><div id="b1F" class="barF"></div><div id="b1K" class="knob"></div></div>
+    <div class="tm"><span id="b1T">0:00</span><span>14:32</span></div></div>
+  <div id="ui2" class="abs ui">
+    <div class="bar" id="b2"></div>
+    <div class="tm"><span>0:00</span><span id="b2L" style="color:#00e5ff;position:absolute;left:15%;transform:translateX(-50%)">0:30</span><span>4:00</span></div></div>
+  <div id="ui3" class="abs ui">
+    <div class="bar" id="b3" style="background:none"></div>
+    <div class="tm"><span>LENGTH</span><span id="b3T">14:32</span></div></div>
+
+  <div id="steps"></div>
+  <div id="card" class="abs">
+    <div class="row"><span class="k">NAME</span><span class="v">Jamie Cole</span></div>
+    <div class="row"><span class="k">POSITION</span><span class="v">Central midfield</span></div>
+    <div class="row"><span class="k">BORN</span><span class="v">2009</span></div>
+    <div class="row"><span class="k">TEAM</span><span class="v">U17 · your club</span></div>
+    <div class="row"><span class="k">CONTACT</span><span class="v small">parent / coach email</span></div>
+  </div>
+
+  <div id="endT" class="abs cond"><div id="e1">Trials.</div><div id="e2">Highlight videos.</div><div id="e3" class="cy">Contacting clubs.</div></div>
+  <img id="cover" class="abs" src="../assets/covers/lockedin.jpg">
+  <div id="pill" class="abs"><span>LINK IN BIO</span></div>
+  <div id="save" class="abs">Save this before your next upload.</div>
+  <div id="flash" class="abs"></div>
+</div>
+<script src="../engine.js"></script>
+<script>
+window.BPM = 120; const B = 60 / window.BPM;
+const K = 1920 / 1344;                       // generated still (768x1344) -> photo box (1097x1920)
+// Timeline locked to the Fish Audio voice (voice/c3_highlight_video.wav, 29.8 s). Times are word / pause boundaries.
+const T_Q = 2.25, T_GONE = 3.72, T_CLOSE = 4.12, T_FIX = 5.69;          // "Which one is you?" / "Gone at nine seconds."
+const T_S = [5.69, 10.30, 15.05, 18.82], T_END = 24.25;                   // "One," "Two," "Three," "Four," / "Trials,"
+const T_RING = 6.45, T_ARROW = 6.78, T_YOU = 6.95, T_FREEZE = 7.67;      // "mark yourself. Freeze,"
+const T_UI2 = 11.05, T_SEG = 12.65, T_LBL = 13.75;                        // "best clip first. Your top three in thirty seconds."
+const T_CUT = 15.95, T_NOT = 17.4;                                        // "three to five minutes, not fifteen."
+const T_ROW = [21.2, 21.85, 22.3, 22.62, 23.2];                           // name, position, (born), team, contact
+const T_E = [24.3, 25.08, 25.88], T_COVER = 26.85, T_PILL = 28.55, T_SAVE = 29.1;   // trials, videos, clubs / It's all in Locked In / Link in bio
+window.DROP = T_FIX; window.DURATION = 31.0; window.MUSIC = 'sport';
+
+// players in the wide still: [x, head-y] in still pixels. YOU = index 4.
+const PL = [[337, 365], [517, 398], [590, 398], [710, 486], [337, 652], [500, 774], [427, 1046]];
+const YOU = { x: 337 * K, y: 690 * K, head: 652 * K };
+const qEls = PL.map(([x, y]) => { const d = document.createElement('div'); d.className = 'qm'; d.textContent = '?';
+  d.style.left = (x * K) + 'px'; d.style.top = (y * K - 52) + 'px'; $('qms').appendChild(d); return d; });
+$('ringG').setAttribute('transform', `translate(${YOU.x} ${YOU.y})`);
+$('ph_wide').style.transformOrigin = `${YOU.x}px ${YOU.y}px`;
+$('you').style.left = (YOU.x - 56) + 'px'; $('you').style.top = (YOU.head - 172) + 'px';
+const C_IN = 2 * Math.PI * 80; $('rInner').setAttribute('stroke-dasharray', C_IN);
+
+const STEPS = [
+  ['FIX 01 / 04', 'Mark <span class="cy">yourself.</span>', 'Freeze 1 second before every clip.<br>Circle or arrow on you.'],
+  ['FIX 02 / 04', 'Best clip <span class="cy">first.</span>', 'Your 3 best moments in the first 30 seconds.<br>Not in season order.'],
+  ['FIX 03 / 04', '3–5 <span class="cy">minutes.</span>', 'Not 15. Cut every clip you’re not in.'],
+  ['FIX 04 / 04', 'First frame:<br><span class="cy">your card.</span>', ''] ];
+const stepEls = STEPS.map(([l, a, b]) => { const d = document.createElement('div'); d.className = 'sh';
+  d.innerHTML = `<div class="lb">${l}</div><div class="tt">${a}</div>` + (b ? `<div class="sb">${b}</div>` : ''); $('steps').appendChild(d); return d; });
+
+// best-3 strip (step 2): three bright segments packed into the first 30 s of a 4:00 video
+const b2 = $('b2'); const B2 = [[0, .035], [.042, .078], [.085, .118], [.13, 1]];
+const b2El = B2.map(([a, b], i) => { const s = document.createElement('div'); s.className = 'seg';
+  s.style.left = (a * 100) + '%'; s.style.width = ((b - a) * 100) + '%'; s.style.background = i < 3 ? '#00e5ff' : 'rgba(255,255,255,.22)';
+  if (i < 3) s.style.boxShadow = '0 0 14px #00e5ff'; b2.appendChild(s); return s; });
+const stars = [0, 1, 2].map(i => { const s = document.createElement('div'); s.className = 'star'; s.textContent = '★';
+  s.style.left = ((B2[i][0] + B2[i][1]) / 2 * 100) + '%'; b2.appendChild(s); return s; });
+
+// length strip (step 3): 14 clips; the ones you are not in (red) drop out, the rest close the gap
+const r3 = rng(5); const SEG = []; let acc = 0;
+for (let i = 0; i < 14; i++) { const w = 0.5 + r3(); SEG.push({ w, keep: [0, 3, 6, 10].includes(i) }); acc += w; }
+SEG.forEach(s => s.w /= acc);
+const segEls = SEG.map(s => { const e = document.createElement('div'); e.className = 'seg'; e.style.background = s.keep ? '#00e5ff' : '#ff4d5e';
+  if (s.keep) e.style.boxShadow = '0 0 12px #00e5ff'; $('b3').appendChild(e); return e; });
+
+const fmtT = v => `${Math.floor(v / 60)}:${String(Math.floor(v % 60)).padStart(2, '0')}`;
+
+// sound
+cue(0.0, 'click', { gain: .6 }); cue(0.05, 'whistle', { dur: .5, gain: .5 });
+cue(T_Q - 0.1, 'whoosh', { dur: .35, gain: .45 });
+PL.forEach((_, i) => cue(T_Q + 0.35 + i * 0.13, 'pop', { pitch: 1 + i * 0.07, gain: .4 }));
+cue(T_CLOSE, 'error', { gain: .6 }); cue(T_CLOSE + 0.05, 'stamp', { gain: .7 });
+cue(T_FIX - 0.6, 'riser', { dur: .6, gain: .7 }); cue(T_FIX, 'impact', { gain: .8 }); cue(T_FIX + 0.02, 'click', { gain: .6 });
+cue(T_RING, 'pop', { pitch: 1.2, gain: .45 }); cue(T_ARROW, 'pop', { pitch: 1.45, gain: .45 }); cue(T_FREEZE, 'tick', { pitch: 1.2, gain: .6 });
+[1, 2, 3].forEach(i => { cue(T_S[i] - 0.15, 'whoosh', { gain: .5 }); cue(T_S[i] + 0.05, 'thump', { amp: .8, gain: .7 }); });
+[0, 1, 2].forEach(i => cue(T_SEG + i * 0.3, 'tick', { pitch: 1.1 + i * 0.1, gain: .7 }));
+SEG.forEach((s, i) => { if (!s.keep && i % 2 === 0) cue(T_CUT + 0.1 + i * 0.07, 'tick', { pitch: .8, gain: .5 }); });
+cue(T_NOT, 'tick', { pitch: 1.5, gain: .7 });
+T_ROW.forEach((t0, i) => cue(t0, 'tick', { pitch: 1 + i * 0.06, gain: .6 }));
+T_E.forEach((t0, i) => cue(t0, 'tick', { pitch: 1.1 + i * 0.12, gain: .6 }));
+cue(T_END - 0.15, 'whoosh', { gain: .5 }); cue(T_COVER, 'chime', { gain: .45 });
+
+// photo transition: enters zoomed + blurred, leaves zoomed + blurred
+function photo(id, t, tin, tout, kb) {
+  const el = $(id); let o = 1, s = kb, blur = 0;
+  if (t < tin - 0.001) o = 0;
+  else if (t < tin + 0.35) { const k = prog(t, tin, 0.35, 'outCubic'); o = k; s = kb * lerp(1.15, 1, k); blur = lerp(14, 0, k); }
+  if (tout !== null && t >= tout) { const k = prog(t, tout, 0.35, 'inCubic'); o = Math.min(o, 1 - k); s *= lerp(1, 1.12, k); blur = Math.max(blur, lerp(0, 14, k)); }
+  el.style.opacity = o; el.style.visibility = o <= 0.001 ? 'hidden' : 'visible';
+  el.style.transform = `scale(${s})`; el.style.filter = blur > .05 ? `blur(${blur}px)` : 'none';
+  return el;
+}
+
+window.render = function (t) {
+  const bp = t > T_FIX ? Math.pow(1 - ((t - T_FIX) % B) / B, 3) : 0;
+  // --- wide shot: handheld phone footage, then the freeze + zoom on YOU
+  const w = photo('ph_wide', t, -1, T_S[1] - 0.05, 1);
+  const kz = prog(t, T_FIX, 1.3, 'inOutCubic');
+  const live = t < T_FIX;
+  const hx = live ? 4 * Math.sin(t * 1.7) + 2 * Math.sin(t * 3.3) : 0, hy = live ? 3 * Math.sin(t * 2.2 + 1) : 0;
+  const zs = lerp(1 + 0.05 * prog(t, 0, T_FIX, 'lin'), 1.5, kz);
+  if (t < T_S[1] - 0.05) w.style.transform = `translate(${hx}px,${hy}px) scale(${zs})`;
+  else w.style.transform = `scale(${zs * lerp(1, 1.12, prog(t, T_S[1] - 0.05, .35, 'inCubic'))})`;
+  const kc = prog(t, T_CLOSE, 0.25, 'outCubic') * (1 - prog(t, T_FIX - 0.05, 0.15));
+  w.querySelector('img').style.filter = `grayscale(${kc}) brightness(${1.18 - 0.6 * kc}) contrast(1.06) saturate(${t >= T_FIX ? .8 : 1.05})`;
+  // question marks: pop in one by one, pop out at the fix (YOU's turns into the ring)
+  qEls.forEach((q, i) => {
+    const kin = prog(t, T_Q + 0.35 + i * 0.13, 0.35, 'outBack'), kout = prog(t, i === 4 ? T_RING - 0.2 : T_FIX, 0.2, 'inCubic');
+    q.style.opacity = clamp(kin * 1.5) * (1 - kout) * (t > T_CLOSE ? lerp(1, .35, prog(t, T_CLOSE, .2)) : 1);
+    q.style.transform = `scale(${lerp(.3, 1, kin) * lerp(1, .2, kout)})`;
+  });
+  // ring + arrow + YOU tag
+  const kr = prog(t, T_RING, 0.6, 'outCubic');
+  $('rInner').setAttribute('stroke-dashoffset', C_IN * (1 - kr));
+  $('rInner').setAttribute('opacity', kr > 0 ? 1 : 0);
+  $('rOuter').setAttribute('opacity', .7 * prog(t, T_RING + 0.3, .4));
+  $('rOuter').setAttribute('transform', `rotate(${(t - T_FIX) * 40})`);
+  const ka = prog(t, T_ARROW, 0.4, 'outBack');
+  const bob = t > T_ARROW + 0.4 ? 8 * Math.sin((t - T_FIX) * Math.PI * 2 / (2 * B)) : 0;
+  $('arrow').setAttribute('transform', `translate(0 ${YOU.head - YOU.y - 26 - (1 - ka) * 60 + bob}) scale(${ka})`);
+  $('arrow').setAttribute('opacity', ka > 0 ? 1 : 0);
+  anim('you', t, T_YOU, null, { from: { s: .4, y: 30 }, eIn: 'outBack' });
+  if (t > T_YOU + 0.4) setS('you', { y: bob, s: 1 + 0.03 * bp });
+
+  // --- other stills: slow push-ins
+  photo('ph_strike', t, T_S[1], T_S[2] - 0.05, lerp(1.04, 1.16, prog(t, T_S[1], 4.7, 'lin')));
+  photo('ph_run', t, T_S[2], T_S[3] - 0.05, lerp(1.14, 1.02, prog(t, T_S[2], 4.4, 'outCubic')));
+  photo('ph_back', t, T_S[3], null, lerp(1.32, 1.42, prog(t, T_S[3], 12, 'lin')));
+  $('ph_strike').style.transformOrigin = '50% 55%'; $('ph_run').style.transformOrigin = '50% 60%'; $('ph_back').style.transformOrigin = '50% 0%';
+
+  // grain: three tiles, new offset 12x per second (film-like, and lighter to encode)
+  const f = Math.floor(t * 12), gr = rng(f * 7 + 3);
+  $('grain').style.backgroundImage = `url(../assets/players/grain_${f % 3}.png)`;
+  $('grain').style.backgroundPosition = `${Math.floor(gr() * 512)}px ${Math.floor(gr() * 512)}px`;
+
+  // --- hook text sequence
+  anim('hook', t, -1, T_Q - 0.15, { from: { o: 1, y: 0, blur: 0 } });
+  if (t < T_Q - 0.15) setS('hook', { s: 1 + 0.035 * (1 - prog(t, 0, .5, 'outCubic')) });
+  anim('qT', t, T_Q, T_GONE - 0.12, { from: { s: 1.25, y: 0 }, dIn: .3 });
+  anim('clT', t, T_GONE, T_FIX - 0.15, { from: { s: 1.3, y: 0, blur: 0 }, dIn: .2 });
+  anim('stamp', t, T_CLOSE + 0.05, T_FIX - 0.15, { from: { s: 2.2, y: 0, r: -18, blur: 0 }, to: { r: -8 }, dIn: .18, eIn: 'outCubic' });
+  const shake = (a, d) => t > a && t < a + d ? Math.sin((t - a) * 80) * 14 * (1 - (t - a) / d) : 0;
+  $('stage').style.transform = `translate(${shake(T_CLOSE + .05, .25) + shake(T_FIX, .25)}px,0)`;
+
+  // --- player UI 1: plays fast, goes red when closed, pauses on the freeze
+  anim('ui1', t, -1, T_S[1] - 0.2, { from: { o: 1, y: 0, blur: 0 } });
+  const vt = t < T_CLOSE ? t * 9 / T_CLOSE : 9;
+  $('b1T').textContent = t >= T_FIX ? '❚❚ 0:09 · FREEZE 1s' : fmtT(vt);
+  const pf = Math.max(0.015, vt / 872);
+  $('b1F').style.width = (pf * 100) + '%'; $('b1K').style.left = (pf * 100) + '%';
+  const red = t >= T_CLOSE && t < T_FIX;
+  $('b1F').style.background = red ? '#ff4d5e' : '#00e5ff'; $('b1F').style.boxShadow = red ? '0 0 14px #ff4d5e' : '0 0 14px #00e5ff';
+  $('b1T').style.color = red ? '#ff4d5e' : (t >= T_FIX ? '#00e5ff' : '#fff');
+
+  // --- UI 2: best three up front
+  anim('ui2', t, T_UI2, T_S[2] - 0.2, { from: { y: 40 } });
+  b2El.forEach((s, i) => { const k = prog(t, T_SEG + (i < 3 ? i * 0.3 : 1.2), .35, 'outCubic'); s.style.opacity = k; s.style.transform = `scaleX(${k})`; s.style.transformOrigin = '0 50%'; });
+  stars.forEach((s, i) => { const k = prog(t, T_SEG + i * 0.3, .4, 'outBack'); s.style.opacity = clamp(k * 1.5); s.style.transform = `translateY(${(1 - k) * 30}px) scale(${lerp(.4, 1, k)})`; });
+  $('b2L').style.opacity = prog(t, T_LBL, .3);
+
+  // --- UI 3: cut what you're not in
+  anim('ui3', t, T_S[2] + 0.5, T_S[3] - 0.2, { from: { y: 40 } });
+  const kd = prog(t, T_CUT, 1.1, 'inOutCubic');
+  let x = 0; const keepW = SEG.filter(s => s.keep).reduce((a, s) => a + s.w, 0);
+  SEG.forEach((s, i) => {
+    const e = segEls[i]; const wd = s.keep ? lerp(s.w, s.w / keepW * (240 / 872), kd) : s.w * (1 - kd);
+    e.style.left = (x * 100) + '%'; e.style.width = (Math.max(0, wd - 0.004) * 100) + '%'; x += wd;
+    const kdrop = s.keep ? 0 : prog(t, T_CUT - 0.1 + i * 0.035, .5, 'inCubic');
+    e.style.transform = `translateY(${kdrop * 40}px)`; e.style.opacity = s.keep ? 1 : 1 - kdrop;
+  });
+  $('b3T').textContent = fmtT(lerp(872, 240, kd)); $('b3T').style.color = kd > .98 ? '#00e5ff' : '#fff';
+  $('b3T').style.display = 'inline-block'; $('b3T').style.transformOrigin = '100% 50%';
+  $('b3T').style.transform = `scale(${1 + 0.3 * (t > T_NOT && t < T_NOT + 0.45 ? Math.sin((t - T_NOT) / 0.45 * Math.PI) : 0)})`;   // pulse on "not fifteen"
+
+  // --- step headers
+  stepEls.forEach((el, i) => anim(el, t, T_S[i] + (i === 0 ? 0.1 : 0.05), (T_S[i + 1] ?? T_END) - 0.2, { from: { x: 0, y: 0, s: 1.25, blur: 10 }, dIn: .3 }));
+
+  // --- card
+  anim('card', t, T_S[3] + 1.0, T_END - 0.2, { from: { y: 120, blur: 8 }, eIn: 'outBack', dIn: .5 });
+  $('card').querySelectorAll('.row').forEach((r, i) => { const k = prog(t, T_ROW[i], .35, 'outCubic'); r.style.opacity = k; r.style.transform = `translateX(${(1 - k) * 50}px)`; });
+
+  // --- end card
+  const ke = prog(t, T_END - 0.05, .4, 'outCubic'); $('endbg').style.opacity = ke;
+  ['e1', 'e2', 'e3'].forEach((id, i) => anim(id, t, T_E[i], null, { from: { s: 1.25, y: 0 }, dIn: .3 }));
+  $('endT').style.transform = `translateY(${lerp(340, 0, prog(t, T_COVER - 0.1, .55, 'inOutCubic'))}px)`;
+  const kcv = prog(t, T_COVER, 0.8, 'outCubic');
+  setS('cover', { o: clamp(kcv * 1.5), s: lerp(.8, 1, kcv) * (1 + 0.012 * bp), y: lerp(140, 0, kcv), blur: lerp(10, 0, kcv) });
+  anim('pill', t, T_PILL, null, { from: { s: .6, y: 0 }, eIn: 'outBack' });
+  anim('save', t, T_SAVE, null);
+
+  // flashes on the big cuts
+  const fl = (a, d, m) => t > a && t < a + d ? m * (1 - (t - a) / d) : 0;
+  $('flash').style.opacity = Math.max(fl(T_FIX, .25, .45), fl(T_S[1], .18, .18), fl(T_S[2], .18, .18), fl(T_S[3], .18, .18), fl(T_CLOSE + .05, .15, .2));
+};
+window.render(0);
+</script></body></html>
