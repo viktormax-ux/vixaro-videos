@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="bg"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#111830}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Inter,sans-serif;color:#fff}
+.abs{position:absolute}
+#bg{inset:-80px;background:radial-gradient(ellipse 85% 50% at 50% 42%,#24315a 0%,#17213c 45%,#111830 80%,#0b1024 100%)}
+#dots{inset:0}
+.bgdot{position:absolute;width:92px;height:92px;border-radius:50%;border:3px solid rgba(104,112,131,.18)}
+#vig{inset:0;background:radial-gradient(ellipse 120% 90% at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.5) 100%)}
+#grain{inset:0;opacity:.06;mix-blend-mode:overlay}
+.hd{font-family:Montserrat,sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1.08;text-align:center;white-space:nowrap}
+#hook{left:0;right:0;top:250px;font-size:76px}
+#hook em{font-style:normal;color:#e6a63c}
+#write{left:0;right:0;top:300px;font-size:64px;color:#fff}
+.rule{position:absolute;left:0;right:0;top:268px;display:flex;align-items:center;justify-content:center;gap:26px}
+.rule .rn{width:96px;height:96px;border-radius:50%;background:#e6a63c;color:#111830;font:800 56px/96px Montserrat,sans-serif;text-align:center}
+.rule .rt{font:800 64px/1 Montserrat,sans-serif;color:#fff;white-space:nowrap}
+#phone{left:40px;top:450px;width:1000px;height:1000px;border-radius:48px;background:rgba(31,42,74,.92);border:2px solid rgba(255,255,255,.08);
+  box-shadow:0 40px 100px rgba(0,0,0,.45);overflow:hidden}
+#ph-head{position:absolute;left:0;right:0;top:0;height:120px;border-bottom:2px solid rgba(255,255,255,.07);display:flex;align-items:center;gap:22px;padding:0 36px}
+#av{width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,#d98b6a,#b0607a);font:700 34px/70px Inter;text-align:center;color:#fff}
+#nm{font:600 34px Inter;color:#fff}
+#st{font:400 24px Inter;color:#a8aec4;margin-top:4px}
+.bub{position:absolute;right:30px;max-width:880px;padding:28px 34px;border-radius:40px 40px 12px 40px;font:500 47px/1.36 Inter,sans-serif;color:#fff}
+#bad{top:170px;background:#3a4a7a}
+#good{top:150px;background:#2f6bd8;min-height:100px}
+#good .seg{border-radius:10px;padding:0 4px;transition:none}
+#good .sn{display:inline-block;width:52px;height:52px;border-radius:50%;background:#e6a63c;color:#111830;font:800 30px/52px Montserrat;text-align:center;vertical-align:4px;margin-right:10px}
+.status{position:absolute;right:44px;font:500 26px Inter;color:#a8aec4}
+#x{position:absolute;left:0;top:0;width:150px;height:150px;border-radius:50%;border:12px solid #ef5a5a;color:#ef5a5a;font:800 96px/124px Montserrat;text-align:center}
+#reply{left:30px;padding:26px 34px;border-radius:40px 40px 40px 12px;background:#3a4569;font:500 47px/1.35 Inter;color:#fff;position:absolute}
+#typing{position:absolute;left:34px;width:150px;height:84px;border-radius:42px;background:#3a4569;display:flex;align-items:center;justify-content:center;gap:14px}
+#typing i{display:block;width:16px;height:16px;border-radius:50%;background:#c7cde0}
+#endT{left:0;right:0;top:230px;font-size:80px}
+#endT em{font-style:normal;color:#e6a63c}
+.rrow{position:absolute;left:120px;display:flex;align-items:center;gap:28px}
+.rrow .rn{width:76px;height:76px;border-radius:50%;background:#e6a63c;color:#111830;font:800 44px/76px Montserrat;text-align:center}
+.rrow .rt{font:700 50px Montserrat;color:#fff;white-space:nowrap}
+#glow{left:240px;top:860px;width:600px;height:640px;background:radial-gradient(closest-side,rgba(230,166,60,.28),rgba(230,166,60,0))}
+#cover{left:395px;top:905px;width:290px;border-radius:8px;box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08)}
+#pill{left:0;right:0;top:1350px;text-align:center}
+#pill span{display:inline-block;background:#e6a63c;color:#111830;font:800 38px Montserrat;padding:20px 38px;border-radius:60px}
+#meta{left:0;right:0;top:1452px;text-align:center;font:500 34px Inter;color:rgba(255,255,255,.85)}
+</style></head>
+<body><div id="stage">
+  <div id="bg" class="abs"></div>
+  <div id="dots" class="abs"></div>
+
+  <div id="hook" class="abs hd">Не продавай<br>в <em>първото съобщение.</em></div>
+  <div id="write" class="abs hd">Пиши така:</div>
+  <div id="rules"></div>
+
+  <div id="phone" class="abs">
+    <div id="ph-head"><div id="av">М</div><div><div id="nm">Мария</div><div id="st">Салон „Лале“</div></div></div>
+    <div id="bad" class="bub">Здравей! Правя сайтове. Пакетът е 300&nbsp;€, готов за 7&nbsp;дни. Интересува ли те?</div>
+    <div id="badSt" class="status">Видяно</div>
+    <div id="x">✕</div>
+    <div id="good" class="bub"></div>
+    <div id="goodSt" class="status">Видяно</div>
+    <div id="typing"><i></i><i></i><i></i></div>
+    <div id="reply">Здрасти! Да, кажи кога.</div>
+  </div>
+
+  <div id="endT" class="abs hd">Запази <em>формулата.</em></div>
+  <div id="rrows"></div>
+  <div id="glow" class="abs"></div>
+  <img id="cover" class="abs" src="../assets/covers/klienti-korica.jpg">
+  <div id="pill" class="abs"><span>7 готови шаблона в книгата</span></div>
+  <div id="meta" class="abs">„Първите 10 клиента“ · 9,90 € · линк в профила</div>
+
+  <canvas id="grain" class="abs" width="540" height="960"></canvas>
+  <div id="vig" class="abs"></div>
+</div>
+<script src="../engine.js"></script>
+<script>
+window.DURATION = 15.0; window.MUSIC = 'lofi'; window.BPM = 96;
+
+// background: the 10 circles from the cover, faint
+for (let i = 0; i < 10; i++) { const d = document.createElement('div'); d.className = 'bgdot';
+  d.style.left = (90 + (i % 5) * 200) + 'px'; d.style.top = (1590 + Math.floor(i / 5) * 150) + 'px'; $('dots').appendChild(d); }
+const gctx = $('grain').getContext('2d'); const gimg = gctx.createImageData(540, 960);
+function grain(t) { const r = rng(3 + Math.floor(t * 30)); const d = gimg.data;
+  for (let i = 0; i < d.length; i += 4) { const v = r() * 255; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255; } gctx.putImageData(gimg, 0, 0); }
+
+// The four rules and the cold-contact template (Шаблон 2) from „Първите 10 клиента“, filled in with an example.
+const RULES = ['Личен първи ред', 'Проблем, не продукт', 'Една молба', 'Лесно „не“'];
+const SEGS = ['Здравей, Мария! Видях, че отвори втори салон.',
+              'Помагам на салони да пълнят свободните часове без скъпа реклама.',
+              'Мога да ти покажа как за 15 минути.',
+              'Ако не е актуално, няма проблем.'];
+const ruleEls = RULES.map((r, i) => { const d = document.createElement('div'); d.className = 'rule';
+  d.innerHTML = `<div class="rn">${i + 1}</div><div class="rt">${r}</div>`; $('rules').appendChild(d); return d; });
+$('good').innerHTML = SEGS.map((s, i) => `<span class="seg" id="seg${i}"><span class="sn">${i + 1}</span><span class="tx" id="tx${i}">${s}</span></span>`).join(' ');
+const rowEls = RULES.map((r, i) => { const d = document.createElement('div'); d.className = 'rrow'; d.style.top = (440 + i * 104) + 'px';
+  d.innerHTML = `<div class="rn">${i + 1}</div><div class="rt">${r}</div>`; $('stage').insertBefore(d, $('glow')); return d; });
+
+// timeline
+const T_SEEN = 0.75, T_X = 1.45, T_SW = 2.35, T_SEG = i => 3.0 + i * 1.78, T_SEND = 10.15, T_SEEN2 = 10.5, T_TYPE = 10.75, T_REPLY = 11.35, T_END = 12.15;
+
+cue(0.02, 'pop', { pitch: 0.8 });
+cue(T_SEEN, 'tick', { pitch: 0.8 });
+cue(T_X, 'error');
+cue(T_SW - 0.05, 'glitch'); cue(T_SW + 0.05, 'whoosh');
+SEGS.forEach((_, i) => { cue(T_SEG(i), 'pop', { pitch: 1 + i * 0.1 }); cue(T_SEG(i) + 0.1, 'type', { dur: 0.7, gain: 0.8 }); });
+cue(T_SEND, 'send'); cue(T_SEEN2, 'tick'); cue(T_REPLY, 'receive');
+cue(T_END - 0.1, 'whoosh');
+RULES.forEach((_, i) => cue(T_END + 0.35 + i * 0.18, 'tick', { pitch: 1 + i * 0.12 }));
+cue(T_END + 1.3, 'chime');
+
+window.render = function (t) {
+  setS('bg', { s: 1.04 + t * 0.003 });
+  grain(t);
+  const endK = prog(t, T_END - 0.3, 0.45, 'inCubic');
+
+  // HOOK — on screen from frame 0
+  if (t < T_SW) setS('hook', { o: 1, s: 1 + 0.01 * Math.sin(t * 3.4) });
+  else anim('hook', t, -1, T_SW, { from: { o: 1, y: 0, blur: 0 }, out: { y: -30, blur: 12, s: 0.96 } });
+  anim('write', t, T_SW + 0.1, T_SEG(0) - 0.05, { from: { s: 1.15, y: 0, blur: 12 }, out: { y: -20 } });
+  ruleEls.forEach((el, i) => anim(el, t, T_SEG(i), i < 3 ? T_SEG(i + 1) - 0.05 : T_END - 0.3, { from: { x: 90, y: 0, blur: 10 }, out: { x: -90, y: 0, blur: 10 }, dIn: 0.35, dOut: 0.22, eIn: 'outBack' }));
+
+  // PHONE
+  setS('phone', { o: 1 - endK, y: endK * 60, s: 1 - endK * 0.05, blur: endK * 8 });
+  // bad message: visible from frame 0, seen, crossed out, deleted
+  const kDel = prog(t, T_SW - 0.05, 0.3, 'inCubic');
+  const shake = t > T_X && t < T_X + 0.35 ? Math.sin((t - T_X) * 70) * 14 * (1 - (t - T_X) / 0.35) : 0;
+  setS('bad', { o: (t < T_X ? 1 : 0.55) * (1 - kDel), x: shake, s: 1 - kDel * 0.2, blur: kDel * 10 });
+  const badH = $('bad').offsetHeight; $('badSt').style.top = (170 + badH + 14) + 'px';
+  anim('badSt', t, T_SEEN, T_SW - 0.05, { from: { y: 10, blur: 0 }, dIn: 0.2 });
+  const kx = prog(t, T_X, 0.3, 'outBack');
+  const bb = $('bad'); setS('x', { o: clamp(kx * 2) * (1 - kDel), s: lerp(2.2, 1, kx), r: lerp(-30, -8, kx), x: bb.offsetLeft + bb.offsetWidth / 2 - 75, y: 170 + badH / 2 - 75 });
+
+  // good message: four parts, each with its rule
+  const gStart = prog(t, T_SEG(0) - 0.1, 0.35, 'outBack');
+  setS('good', { o: clamp(gStart * 2), s: lerp(0.9, 1, gStart), y: lerp(30, 0, gStart) });
+  SEGS.forEach((_, i) => {
+    const seg = $('seg' + i);
+    const on = t >= T_SEG(i);
+    seg.style.display = on ? 'inline' : 'none';
+    const cur = on && (i === 3 ? t < T_SEND : t < T_SEG(i + 1));
+    seg.style.background = cur ? 'rgba(230,166,60,.30)' : 'transparent';
+    if (on) words($('tx' + i), t, T_SEG(i), 0.055, { y: 12, s: 0.95, blur: 4, d: 0.25 });
+  });
+  const goodH = $('good').offsetHeight;
+  $('goodSt').style.top = (150 + goodH + 14) + 'px';
+  $('goodSt').textContent = t < T_SEEN2 ? 'Изпратено' : 'Видяно';
+  anim('goodSt', t, T_SEND, null, { from: { y: 10, blur: 0 }, dIn: 0.2 });
+  const yT = 150 + goodH + 70;
+  $('typing').style.top = yT + 'px'; $('reply').style.top = yT + 'px';
+  setS('typing', { o: t >= T_TYPE && t < T_REPLY ? 1 : 0 });
+  $('typing').querySelectorAll('i').forEach((d, k) => d.style.opacity = 0.35 + 0.65 * Math.max(0, Math.sin(t * 9 - k * 0.9)));
+  anim('reply', t, T_REPLY, null, { from: { s: 0.6, y: 20, blur: 6 }, eIn: 'outBack', dIn: 0.35 });
+
+  // END
+  if (t >= T_END) { setS('endT', { o: 1 }); words($('endT'), t, T_END, 0.1); } else setS('endT', { o: 0 });
+  rowEls.forEach((el, i) => anim(el, t, T_END + 0.35 + i * 0.18, null, { from: { x: 80, y: 0, blur: 8 }, eIn: 'outBack', dIn: 0.4 }));
+  const kc = prog(t, T_END + 0.9, 0.8, 'outCubic');
+  setS('cover', { o: clamp(kc * 1.5), y: lerp(140, 0, kc) + Math.sin(t * 1.3) * 5 * kc, s: lerp(.85, 1, kc), ry: lerp(-16, -5, kc), rx: 3, blur: lerp(10, 0, kc) });
+  $('glow').style.opacity = kc;
+  anim('pill', t, T_END + 1.35, null, { from: { s: .7, y: 20 }, eIn: 'outBack' });
+  anim('meta', t, T_END + 1.6, null);
+  $('stage').style.opacity = 1 - prog(t, window.DURATION - 0.3, 0.3) * 0.85;
+};
+window.render(0);
+</script></body></html>

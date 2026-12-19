@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#07090c}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Inter,sans-serif;color:#fff}
+.abs{position:absolute}
+#photo{left:-9px;top:0;width:1098px;height:1920px;object-fit:cover;transform-origin:50% 40%}
+#tint{inset:0;background:linear-gradient(180deg,rgba(5,8,12,.92) 0%,rgba(5,8,12,.55) 30%,rgba(5,10,14,.70) 60%,rgba(5,8,12,.95) 100%),
+  radial-gradient(ellipse 70% 40% at 50% 30%,rgba(0,225,255,.10),rgba(0,0,0,0));mix-blend-mode:normal}
+#grain{inset:0;opacity:.08;mix-blend-mode:overlay}
+#vig{inset:0;background:radial-gradient(ellipse 120% 90% at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%)}
+.mono{font-family:'JetBrains Mono',monospace;font-weight:700;letter-spacing:.18em}
+.bc{font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;line-height:.95;letter-spacing:.005em;text-align:center}
+#label{left:0;right:0;top:214px;text-align:center;font-size:24px;color:#00e1ff}
+#hook{left:0;right:0;top:262px;font-size:112px;color:#fff}
+#hook em{font-style:normal;color:#00e1ff;text-shadow:0 0 40px rgba(0,225,255,.45)}
+#fill{left:0;right:0;top:300px;font-size:120px}
+#fill em{font-style:normal;color:#00e1ff}
+.rule{position:absolute;left:50px;right:50px;top:262px;font-size:86px}
+.rule em{font-style:normal;color:#00e1ff}
+#grid{left:56px;top:640px;width:968px}
+.row{position:absolute;left:0;width:968px;height:116px;border-radius:22px;display:flex;align-items:center;gap:22px;padding:0 24px;
+  background:rgba(10,16,22,.72);border:2px solid rgba(255,255,255,.08);backdrop-filter:blur(6px)}
+.row .d{flex:none;width:120px;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:36px;letter-spacing:.08em;color:rgba(255,255,255,.55)}
+.row .body{flex:1;position:relative;height:100%}
+.chips{position:absolute;left:0;top:12px;display:flex;gap:14px;align-items:center}
+.chip{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:48px;letter-spacing:.02em;text-transform:uppercase;padding:4px 20px;border-radius:12px;color:#061014;white-space:nowrap}
+.arrow{font-family:'Barlow Condensed';font-weight:700;font-size:48px;color:rgba(255,255,255,.7)}
+.note{position:absolute;left:2px;top:78px;font-size:28px;color:rgba(255,255,255,.72);white-space:nowrap}
+.team .chip{background:rgba(255,255,255,.14);color:rgba(255,255,255,.75)}
+.match .chip{background:#fff;color:#061014}
+.empty{border:3px dashed rgba(0,225,255,.45);background:rgba(0,225,255,.04)}
+.q{position:absolute;left:0;top:20px;font-family:'Barlow Condensed';font-weight:800;font-size:52px;color:rgba(0,225,255,.7)}
+.row.hot{border-color:#00e1ff;box-shadow:0 0 0 2px rgba(0,225,255,.35),0 0 50px rgba(0,225,255,.25)}
+.row.warn{border-color:#ffd23f;box-shadow:0 0 0 2px rgba(255,210,63,.35),0 0 50px rgba(255,210,63,.2)}
+#endT{left:0;right:0;top:236px;font-size:132px}
+#endT em{font-style:normal;color:#00e1ff;text-shadow:0 0 40px rgba(0,225,255,.45)}
+#cover{left:270px;top:410px;width:540px;border-radius:6px;box-shadow:0 50px 120px rgba(0,0,0,.7)}
+#pill{left:0;right:0;top:1205px;text-align:center}
+#pill span{display:inline-block;background:#00e1ff;color:#061014;font-family:'Barlow Condensed';font-weight:800;font-size:50px;text-transform:uppercase;padding:14px 40px;border-radius:14px}
+#meta{left:0;right:0;top:1310px;text-align:center;font-size:36px;color:rgba(255,255,255,.85)}
+#tag{left:0;right:0;top:1376px;text-align:center;font-size:22px;color:rgba(255,255,255,.4)}
+</style></head>
+<body><div id="stage">
+  <img id="photo" class="abs" src="../assets/players/back.jpg">
+  <div id="tint" class="abs"></div>
+
+  <div id="label" class="abs mono">IN-SEASON · ONE MATCH A WEEK</div>
+  <div id="hook" class="abs bc">The days between<br>team training<br><em>decide your season.</em></div>
+  <div id="fill" class="abs bc">Fill <em>the gaps.</em></div>
+  <div id="rules"></div>
+  <div id="grid" class="abs"></div>
+
+  <div id="endT" class="abs bc">Save <em>this week.</em></div>
+  <img id="cover" class="abs" src="../assets/covers/lockedin-book.jpg">
+  <div id="pill" class="abs"><span>The full 12-week plan</span></div>
+  <div id="meta" class="abs">LOCKED IN · €9.90 · link in bio</div>
+  <div id="tag" class="abs mono">@LOCKEDIN.ATHLETES</div>
+
+  <canvas id="grain" class="abs" width="540" height="960"></canvas>
+  <div id="vig" class="abs"></div>
+</div>
+<script src="../engine.js"></script>
+<script>
+window.DURATION = 15.0; window.MUSIC = 'sport'; window.BPM = 126; window.DROP = 2.4;
+
+const gctx = $('grain').getContext('2d'); const gimg = gctx.createImageData(540, 960);
+function grain(t) { const r = rng(9 + Math.floor(t * 30)); const d = gimg.data;
+  for (let i = 0; i < d.length; i += 4) { const v = r() * 255; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255; } gctx.putImageData(gimg, 0, 0); }
+
+// Week A from LOCKED IN, Part 1.2 "Your week": in-season, one match a week.
+const C = { str: '#00e1ff', spd: '#ffd23f', ball: '#39e58c', rec: '#b9a4ff', rest: 'transparent' };
+const WEEK = [
+  { d: 'MON', fill: [['Strength A', C.str], ['Ball 20′', C.ball]], note: 'Two days after the match. Your hardest extra day.' },
+  { d: 'TUE', team: 'Team training' },
+  { d: 'WED', fill: [['Speed', C.spd], '→', ['Strength B', C.str]], note: 'Speed first, while you’re fresh.' },
+  { d: 'THU', team: 'Team training' },
+  { d: 'FRI', fill: [['Ball 15′ light', C.ball], ['Recovery', C.rec]], note: 'Sharp touches, no fatigue. Early night.' },
+  { d: 'SAT', match: 'Match' },
+  { d: 'SUN', fill: [['Rest', 'rest']], note: 'Full rest. Every week, no exceptions.' },
+];
+const ROW = 128;
+const rows = WEEK.map((w, i) => {
+  const r = document.createElement('div'); r.className = 'row' + (w.team ? ' team' : w.match ? ' match' : ' empty');
+  r.style.top = (i * ROW) + 'px';
+  let body = '';
+  if (w.team || w.match) body = `<div class="chips"><span class="chip">${w.team || w.match}</span></div>`;
+  else {
+    const chips = w.fill.map(c => c === '→' ? '<span class="arrow">→</span>' :
+      c[1] === 'rest' ? `<span class="chip" style="background:transparent;color:#fff;border:2px solid rgba(255,255,255,.7)">${c[0]}</span>` :
+      `<span class="chip" style="background:${c[1]}">${c[0]}</span>`).join('');
+    body = `<div class="q">?</div><div class="chips fillc">${chips}</div><div class="note">${w.note}</div>`;
+  }
+  r.innerHTML = `<div class="d">${w.d}</div><div class="body">${body}</div>`;
+  $('grid').appendChild(r); return r; });
+const FILL_IDX = [0, 2, 4, 6];
+const RULES = [['No strength or speed', '<em>the day before a match.</em>', [4]], ['Never two strength days', '<em>in a row.</em>', [0, 2]]];
+const ruleEls = RULES.map(([a, b]) => { const d = document.createElement('div'); d.className = 'rule bc'; d.innerHTML = `${a}<br>${b}`; $('rules').appendChild(d); return d; });
+
+// timeline
+const T_SW = 2.4, T_F = k => 3.0 + k * 1.5, T_R = k => 9.25 + k * 1.25, T_END = 11.85;
+cue(0.0, 'whistle', { dur: 0.45, gain: 0.8 });
+cue(T_SW - 0.6, 'riser', { dur: 0.6, gain: 0.6 }); cue(T_SW, 'impact', { gain: 0.7 });
+FILL_IDX.forEach((_, k) => { cue(T_F(k), 'thump'); cue(T_F(k) + 0.25, 'pop', { pitch: 1 + k * 0.1 }); });
+RULES.forEach((_, k) => cue(T_R(k), 'stamp', { gain: 0.6 }));
+cue(T_END - 0.1, 'whoosh'); cue(T_END + 0.2, 'impact', { gain: 0.6 });
+
+window.render = function (t) {
+  grain(t);
+  const endK = prog(t, T_END - 0.3, 0.45, 'inCubic');
+  const blurBg = prog(t, T_SW, 0.6, 'outCubic') * 7 + endK * 6;
+  setS('photo', { s: 1.06 + t * 0.006, y: -t * 3, blur: blurBg, o: 1 - endK * 0.35 });
+
+  // HOOK: on screen from frame 0
+  if (t < T_SW) { setS('hook', { o: 1, s: 1 + 0.008 * Math.sin(t * 4) }); setS('label', { o: 1 }); }
+  else { anim('hook', t, -1, T_SW, { from: { o: 1, y: 0, blur: 0 }, out: { y: -40, blur: 12, s: 0.95 } }); anim('label', t, -1, T_SW, { from: { o: 1, y: 0, blur: 0 } }); }
+  anim('fill', t, T_SW + 0.1, T_R(0) - 0.05, { from: { s: 1.25, y: 0, blur: 14 }, dIn: 0.35, eIn: 'outBack' });
+  ruleEls.forEach((el, k) => anim(el, t, T_R(k), k === 0 ? T_R(1) - 0.05 : T_END - 0.3, { from: { s: 1.2, y: 0, blur: 12 }, dIn: 0.3, eIn: 'outBack', dOut: 0.2 }));
+
+  // GRID: visible from frame 0 with the gaps; moves up a little when the headline shrinks
+  const up = prog(t, T_SW, 0.6, 'inOutCubic');
+  setS('grid', { o: (0.92 + 0.08 * up) * (1 - endK), y: lerp(30, 0, up) + endK * 60, s: lerp(0.94, 1, up) * (1 - endK * 0.05), blur: endK * 8 });
+  rows.forEach((r, i) => {
+    const k = FILL_IDX.indexOf(i);
+    if (k === -1) return;
+    const kf = prog(t, T_F(k), 0.45, 'outBack');
+    const filled = t >= T_F(k);
+    r.classList.toggle('empty', !filled);
+    const q = r.querySelector('.q'); q.style.opacity = filled ? 0 : 0.55 + 0.45 * Math.sin(t * 6 + i);
+    const ch = r.querySelector('.fillc'); ch.style.opacity = clamp(kf * 1.4); ch.style.transform = `translateX(${lerp(80, 0, kf)}px) scale(${lerp(0.85, 1, kf)})`;
+    const nt = r.querySelector('.note'); const kn = prog(t, T_F(k) + 0.3, 0.35, 'outCubic'); nt.style.opacity = kn; nt.style.transform = `translateY(${lerp(10, 0, kn)}px)`;
+    const cur = filled && (k === 3 ? t < T_R(0) : t < T_F(k + 1));
+    r.classList.toggle('hot', cur);
+  });
+  // rules highlight their rows
+  rows.forEach((r, i) => {
+    const w0 = t >= T_R(0) && t < T_R(1) && RULES[0][2].includes(i);
+    const w1 = t >= T_R(1) && t < T_END - 0.3 && RULES[1][2].includes(i);
+    r.classList.toggle('warn', w0 || w1);
+    if (t >= T_R(0)) r.style.opacity = (w0 || w1 || t >= T_END - 0.3) ? 1 : 0.45; else r.style.opacity = 1;
+  });
+
+  // END
+  if (t >= T_END) { setS('endT', { o: 1 }); words($('endT'), t, T_END, 0.12, { y: 40, s: 0.8 }); } else setS('endT', { o: 0 });
+  const kc = prog(t, T_END + 0.2, 0.8, 'outCubic');
+  setS('cover', { o: clamp(kc * 1.5), y: lerp(160, 0, kc) + Math.sin(t * 1.4) * 5 * kc, s: lerp(.8, 1, kc), ry: lerp(-14, -4, kc), rx: 3, blur: lerp(10, 0, kc) });
+  anim('pill', t, T_END + 0.75, null, { from: { s: .7, y: 20 }, eIn: 'outBack' });
+  anim('meta', t, T_END + 1.0, null);
+  anim('tag', t, T_END + 1.2, null);
+  $('stage').style.opacity = 1 - prog(t, window.DURATION - 0.3, 0.3) * 0.85;
+};
+window.render(0);
+</script></body></html>
