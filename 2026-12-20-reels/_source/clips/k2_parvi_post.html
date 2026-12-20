@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="bg"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#141c36}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Inter,'Noto Color Emoji',sans-serif;color:#fff}
+#cam{position:absolute;inset:0}
+.abs{position:absolute}
+#bg{inset:-120px;background:radial-gradient(ellipse 80% 55% at 50% 38%,#2b3a6e 0%,#1d2750 40%,#141c36 75%,#0d1226 100%)}
+#bg2{inset:0;background:radial-gradient(ellipse 90% 60% at 50% 45%,#1f2a52 0%,#18213d 60%,#10172e 100%);opacity:0}
+#vig{inset:0;background:radial-gradient(ellipse 120% 90% at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.5) 100%);pointer-events:none}
+#grain{inset:0;opacity:.06;mix-blend-mode:overlay;pointer-events:none}
+#flash{inset:0;background:#fff;opacity:0;pointer-events:none}
+.mont{font-family:Montserrat,sans-serif}
+#hook{left:40px;right:40px;top:200px;text-align:center;font-family:Montserrat,sans-serif;font-weight:800;font-size:66px;line-height:1.14}
+#hook em{font-style:normal;color:#e8a83a}
+#lock{left:0;right:0;top:420px;text-align:center}
+#date{font-weight:600;font-size:36px;color:rgba(255,255,255,.75)}
+#clock{font-family:Montserrat,sans-serif;font-weight:700;font-size:190px;line-height:1.05;letter-spacing:-2px;color:#fff;font-variant-numeric:tabular-nums}
+#later{left:0;right:0;top:880px;text-align:center}
+#later span{display:inline-block;background:#e8a83a;color:#18213d;font-family:Montserrat,sans-serif;font-weight:800;font-size:58px;padding:22px 46px;border-radius:24px;transform:rotate(-2deg);box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.nt{position:absolute;left:70px;width:940px;min-height:132px;border-radius:34px;background:rgba(245,246,252,.92);color:#151a2e;
+  box-shadow:0 18px 44px rgba(0,0,0,.35);display:flex;align-items:center;gap:26px;padding:22px 34px 22px 24px}
+.nt .ic{flex:none;width:84px;height:84px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:48px;background:#ffe3ea}
+.nt .bd{flex:1;min-width:0}
+.nt .who{font-weight:700;font-size:36px;line-height:1.15}
+.nt .msg{font-weight:500;font-size:34px;line-height:1.2;color:#3b4160;margin-top:4px}
+.nt .tm{flex:none;align-self:flex-start;margin-top:6px;font-size:28px;color:#8a8fa6}
+#counter{left:0;right:0;top:1372px;text-align:center}
+#dots{display:flex;justify-content:center;gap:18px}
+#dots i{display:block;width:62px;height:62px;border-radius:50%;border:5px solid rgba(255,255,255,.38)}
+#clab{margin-top:20px;font-family:Montserrat,sans-serif;font-weight:800;font-size:46px;color:#fff;letter-spacing:.5px}
+#clab b{color:#e8a83a}
+#t1{left:50px;right:50px;top:520px;text-align:center;font-family:Montserrat,sans-serif;font-weight:800;font-size:84px;line-height:1.1}
+#t1 s{text-decoration:none;position:relative}
+#strike{position:absolute;left:0;top:52%;height:10px;background:#ff5a5a;border-radius:6px;width:0}
+#t2{left:50px;right:50px;top:860px;text-align:center;font-family:Montserrat,sans-serif;font-weight:800;font-size:84px;line-height:1.1;color:#e8a83a}
+#t3{left:60px;right:60px;top:1130px;text-align:center;font-family:Lora,serif;font-style:italic;font-weight:600;font-size:58px;line-height:1.2;color:rgba(255,255,255,.9)}
+#endTop{left:40px;right:40px;top:215px;text-align:center;font-family:Montserrat,sans-serif;font-weight:800;font-size:66px;line-height:1.14}
+#endTop em{font-style:normal;color:#e8a83a}
+#glow{left:170px;top:440px;width:740px;height:860px;background:radial-gradient(closest-side,rgba(232,168,58,.26),rgba(232,168,58,0))}
+#cover{left:335px;top:480px;width:410px;border-radius:10px;box-shadow:0 50px 110px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.1)}
+#pill{left:0;right:0;top:1130px;text-align:center}
+#pill span{display:inline-block;background:#e8a83a;color:#18213d;font-weight:800;font-size:42px;padding:22px 44px;border-radius:60px}
+#meta{left:0;right:0;top:1250px;text-align:center;font-size:36px;color:rgba(255,255,255,.88)}
+</style></head>
+<body><div id="stage"><div id="cam">
+  <div id="bg" class="abs"></div>
+  <div id="bg2" class="abs"></div>
+
+  <div id="hook" class="abs">POV: пусна първия пост<br><em>за бизнеса си.</em></div>
+  <div id="lock" class="abs"><div id="date">петък</div><div id="clock">19:02</div></div>
+  <div id="notes"></div>
+  <div id="later" class="abs"><span>3 дни по-късно…</span></div>
+  <div id="counter" class="abs"><div id="dots"></div><div id="clab">Клиенти: <b>0</b></div></div>
+
+  <div id="t1" class="abs">Първите клиенти рядко идват <b style="color:#ff7a7a">от поста.</b></div>
+  <div id="t2" class="abs">Идват от лични съобщения.</div>
+  <div id="t3" class="abs">Пиши на един човек днес.<br>Утре на още един.</div>
+
+  <div id="endTop" class="abs">Прати го на някой,<br><em>който току-що пусна бизнес.</em></div>
+  <div id="glow" class="abs"></div>
+  <img id="cover" class="abs" src="../assets/covers/klienti-korica.jpg">
+  <div id="pill" class="abs"><span>„Първите 10 клиента“</span></div>
+  <div id="meta" class="abs">9,90 € · линк в профила</div>
+</div>
+  <canvas id="grain" class="abs" width="540" height="960"></canvas>
+  <div id="vig" class="abs"></div>
+  <div id="flash" class="abs"></div>
+</div>
+<script src="../engine.js"></script>
+<script>
+window.DURATION = 12.8; window.MUSIC = 'lofi'; window.BPM = 96;
+
+const gctx = $('grain').getContext('2d'); const gimg = gctx.createImageData(540, 960);
+function grain(t) { const r = rng(1 + Math.floor(t * 30)); const d = gimg.data;
+  for (let i = 0; i < d.length; i += 4) { const v = r() * 255; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255; }
+  gctx.putImageData(gimg, 0, 0); }
+for (let i = 0; i < 10; i++) $('dots').appendChild(document.createElement('i'));
+
+// [time, icon, icon bg, who, message]
+const NOTES = [
+  [0.45, '❤️', '#ffe3ea', 'Мама', 'хареса публикацията ти'],
+  [1.25, '💬', '#e3ecff', 'Мама', 'Браво, миличко! Гордея се ❤️❤️❤️'],
+  [2.05, '❤️', '#ffe3ea', 'Леля Сийка', 'хареса публикацията ти'],
+  [2.85, '💬', '#e3ecff', 'Съученик от 7. клас', 'А на мен ще направиш ли отстъпка? 😅'],
+  [3.65, '🤖', '#e9e6ff', 'promo_boost_4you', 'Искаш ли 10 000 последователи? 💸'],
+  [4.40, '🔁', '#e5f7ea', 'Мама', 'сподели публикацията ти'],
+];
+const T_LATER = 5.2, T_AGAIN = 5.95, T_ZERO = 6.55, T_TW = 7.45, T_T2 = 8.55, T_T3 = 9.35, T_END = 10.35;
+const AGAIN = [T_AGAIN, '❤️', '#ffe3ea', 'Мама', 'хареса публикацията ти (пак)'];
+const ALL = NOTES.concat([AGAIN]);
+const els = ALL.map(([, ic, bg, who, msg]) => { const d = document.createElement('div'); d.className = 'nt';
+  d.innerHTML = `<div class="ic" style="background:${bg}">${ic}</div><div class="bd"><div class="who">${who}</div><div class="msg">${msg}</div></div><div class="tm">сега</div>`;
+  $('notes').appendChild(d); return d; });
+
+cue(0.02, 'swell', { gain: 0.35 });
+NOTES.forEach(([t], i) => { cue(t, 'receive'); cue(t + 0.28, 'pop', { pitch: 1.4, gain: 0.35 }); });
+cue(T_LATER - 0.1, 'whoosh'); cue(T_AGAIN, 'receive');
+cue(T_ZERO, 'stamp'); cue(T_ZERO + 0.05, 'error');
+cue(T_TW - 0.1, 'whoosh_up', { dur: 0.4 });
+cue(T_T2, 'impact'); cue(T_T3, 'type', { dur: 0.9 });
+cue(T_END - 0.12, 'whoosh'); cue(T_END + 0.4, 'chime');
+
+window.render = function (t) {
+  grain(t);
+  const kz = t >= T_ZERO ? Math.exp(-(t - T_ZERO) * 7) : 0;
+  const kt = t >= T_T2 ? Math.exp(-(t - T_T2) * 7) : 0;
+  const r = rng(Math.floor(t * 30) + 9); const sh = kz * 22 + kt * 14;
+  setS('cam', { s: 1 + t * 0.003 + kz * 0.03 + kt * 0.03, x: (r() - .5) * sh, y: (r() - .5) * sh });
+  $('flash').style.opacity = kt * 0.35;
+
+  // ---- phase 1: lock screen
+  const p1out = prog(t, T_TW - 0.2, 0.35, 'inCubic');
+  setS('hook', { o: 1 - p1out, s: 1 + 0.01 * Math.sin(t * 3), y: -p1out * 40, blur: p1out * 10 });
+  const isLater = t >= T_LATER;
+  $('date').textContent = isLater ? 'понеделник' : 'петък';
+  $('clock').textContent = isLater ? '19:02' : (t < 2.4 ? '19:02' : '19:03');
+  const kl = t >= T_LATER ? Math.exp(-(t - T_LATER) * 8) : 0;
+  setS('lock', { o: 1 - p1out, s: 1 + kl * 0.08, blur: kl * 6 + p1out * 10 });
+
+  // notifications: newest on top
+  const clear = prog(t, T_LATER - 0.15, 0.35, 'inCubic');
+  els.forEach((el, i) => {
+    const t0 = ALL[i][0]; if (t < t0) { setS(el, { o: 0 }); return; }
+    const isAgain = i === ALL.length - 1;
+    let slot = 0; if (!isAgain) for (let j = i + 1; j < NOTES.length; j++) slot += prog(t, NOTES[j][0], 0.35, 'outCubic');
+    const k = prog(t, t0, 0.45, 'outBack');
+    const y = 700 + slot * 150 - (1 - k) * 140;
+    let o = clamp(k * 2) * (1 - clamp((slot - 2.6) / 1.0));
+    let x = 0;
+    if (!isAgain) { o *= 1 - clear; x = -clear * 1100; }
+    else o *= 1 - p1out;
+    setS(el, { o, y: isAgain ? 1080 - (1 - k) * 140 : y, x, s: lerp(0.9, 1, k) * (1 - slot * 0.03), blur: lerp(8, 0, clamp(k * 1.4)) });
+  });
+  // "3 days later" slam
+  const kL = prog(t, T_LATER, 0.4, 'outBack');
+  setS('later', { o: t < T_LATER ? 0 : clamp(kL * 2) * (1 - p1out), s: lerp(1.6, 1, kL), blur: lerp(8, 0, kL) });
+
+  // client counter: hopeful bounce on each notification, stays at 0
+  let bounce = 0; NOTES.forEach(([t0]) => { if (t >= t0 + 0.25 && t < t0 + 0.75) bounce = Math.sin((t - t0 - 0.25) / 0.5 * Math.PI); });
+  setS('counter', { o: 1 - p1out, s: 1 + bounce * 0.06 + kz * 0.18, x: kz * Math.sin(t * 90) * 18 });
+  $('clab').style.color = t >= T_ZERO ? '#ff7a7a' : '#fff';
+  $('clab').querySelector('b').style.color = t >= T_ZERO ? '#ff5a5a' : '#e8a83a';
+  $('dots').querySelectorAll('i').forEach(d => d.style.borderColor = t >= T_ZERO ? 'rgba(255,110,110,.75)' : 'rgba(255,255,255,.38)');
+
+  // ---- phase 2: the twist
+  $('bg2').style.opacity = prog(t, T_TW - 0.2, 0.4);
+  const endK = prog(t, T_END - 0.3, 0.4, 'inCubic');
+  if (t >= T_TW && t < T_END) { setS('t1', { o: 1 - endK, blur: endK * 10 }); words($('t1'), t, T_TW, 0.07); } else setS('t1', { o: 0 });
+  anim('t2', t, T_T2, T_END - 0.3, { from: { s: 1.5, y: 0, blur: 12 }, eIn: 'outBack', dIn: 0.4 });
+  if (t >= T_T3 && t < T_END) { setS('t3', { o: 1 - endK }); typeText($('t3'), 'Пиши на един човек днес.\nУтре на още един.', t, T_T3, 32); $('t3').innerHTML = $('t3').innerHTML.replace('\n', '<br>'); }
+  else setS('t3', { o: 0 });
+
+  // ---- end card
+  if (t >= T_END + 0.05) { setS('endTop', { o: 1 }); words($('endTop'), t, T_END + 0.05, 0.08); } else setS('endTop', { o: 0 });
+  const kc = prog(t, T_END, 0.9, 'outCubic');
+  setS('cover', { o: clamp(kc * 1.5), y: lerp(170, 0, kc) + Math.sin(t * 1.3) * 6 * kc, s: lerp(.82, 1, kc), ry: lerp(-18, -6, kc) + Math.sin(t * .9) * 2, rx: 3, blur: lerp(10, 0, kc) });
+  $('glow').style.opacity = kc * (0.85 + 0.15 * Math.sin(t * 2));
+  anim('pill', t, T_END + 0.5, null, { from: { s: .7, y: 20 }, eIn: 'outBack' });
+  anim('meta', t, T_END + 0.75, null);
+};
+window.render(0);
+</script></body></html>

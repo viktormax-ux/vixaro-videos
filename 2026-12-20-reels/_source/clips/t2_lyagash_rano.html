@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="bg"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0c0a22}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Inter,sans-serif;color:#f6efe3}
+#cam{position:absolute;inset:0}
+.abs{position:absolute}
+#bg{inset:-120px;background:radial-gradient(ellipse 75% 50% at 50% 46%,#3a2c70 0%,#231b52 36%,#130f33 70%,#09081b 100%)}
+#red{inset:0;background:radial-gradient(ellipse 80% 60% at 50% 55%,rgba(255,90,90,.0),rgba(160,20,60,.45));opacity:0}
+.star{position:absolute;border-radius:50%;background:#fff}
+#vig{inset:0;background:radial-gradient(ellipse 120% 90% at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.6) 100%);pointer-events:none}
+#grain{inset:0;opacity:.07;mix-blend-mode:overlay;pointer-events:none}
+#flash{inset:0;background:#fff3e6;opacity:0;pointer-events:none}
+#brand{left:0;right:0;top:170px;text-align:center;font-weight:600;font-size:26px;letter-spacing:12px;color:#eea67a}
+.serif{font-family:Lora,serif;font-weight:600;line-height:1.12;text-align:center}
+#hook{left:30px;right:30px;top:232px;font-size:80px;color:#fbf3e4}
+#hook em{font-style:italic;color:#f3b888}
+#cta{left:30px;right:30px;top:232px;font-size:78px;color:#fbf3e4}
+#cta em{font-style:italic;color:#f3b888}
+.note{position:absolute;left:90px;width:900px;height:118px;border-radius:32px;
+  background:linear-gradient(180deg,rgba(84,70,150,.70),rgba(58,47,116,.70));border:2px solid rgba(255,255,255,.14);
+  box-shadow:0 18px 44px rgba(0,0,0,.38);display:flex;align-items:center;gap:26px;padding:0 38px 0 36px;white-space:nowrap}
+.note .dot{flex:none;width:22px;height:22px;border-radius:50%;background:#f3b888}
+.note .tx{flex:1;font-weight:600;font-size:46px;color:#fbf3e4;overflow:hidden;text-overflow:ellipsis}
+.note .tg{flex:none;font-weight:400;font-size:32px;color:rgba(246,239,227,.6)}
+.chaos{position:absolute;height:104px;border-radius:30px;padding:0 34px 0 30px;display:flex;align-items:center;gap:20px;white-space:nowrap;
+  background:linear-gradient(180deg,rgba(96,78,166,.82),rgba(64,50,124,.82));border:2px solid rgba(255,255,255,.18);
+  box-shadow:0 16px 40px rgba(0,0,0,.45);font-weight:700;font-size:42px;color:#fbf3e4}
+.chaos .dot{flex:none;width:20px;height:20px;border-radius:50%;background:#ff8f7a}
+#clockWrap{left:0;right:0;top:452px;text-align:center}
+#clock{font-weight:100;font-size:270px;letter-spacing:-4px;color:#efe7ff;line-height:1;font-variant-numeric:tabular-nums;
+  text-shadow:0 0 40px rgba(200,180,255,.25)}
+#left{margin-top:18px;font-weight:500;font-size:38px;color:rgba(246,239,227,.72);letter-spacing:.5px}
+#left b{color:#f3b888;font-weight:700}
+#endTop{left:50px;right:50px;top:228px;font-size:78px;color:#fbf3e4}
+#endTop em{font-style:italic;color:#f3b888}
+#glow{left:160px;top:430px;width:760px;height:880px;background:radial-gradient(closest-side,rgba(243,184,136,.30),rgba(243,184,136,0))}
+#cover{left:330px;top:480px;width:420px;border-radius:12px;box-shadow:0 50px 110px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.1)}
+#pill{left:0;right:0;top:1150px;text-align:center}
+#pill span{display:inline-block;background:#f3b888;color:#1b1540;font-weight:800;font-size:42px;padding:22px 44px;border-radius:60px}
+#meta{left:0;right:0;top:1268px;text-align:center;font-size:36px;color:rgba(246,239,227,.88)}
+#disc{left:140px;right:140px;top:1345px;text-align:center;font-size:27px;line-height:1.4;color:rgba(246,239,227,.45)}
+</style></head>
+<body><div id="stage"><div id="cam">
+  <div id="bg" class="abs"></div>
+  <div id="red" class="abs"></div>
+  <div id="stars" class="abs" style="inset:0"></div>
+  <div id="brand" class="abs">SOMVIA</div>
+
+  <div id="hook" class="abs serif">POV: лягаш си рано,<br><em>за да се наспиш.</em></div>
+  <div id="cta" class="abs serif">Изпрати го на човека,<br><em>който е буден в 3.</em></div>
+
+  <div id="notes"></div>
+  <div id="chaos"></div>
+
+  <div id="clockWrap" class="abs"><div id="clock">22:30</div><div id="left"></div></div>
+
+  <div id="endTop" class="abs serif">За вечерите, когато<br><em>мислите не спират.</em></div>
+  <div id="glow" class="abs"></div>
+  <img id="cover" class="abs" src="../assets/covers/tiha-korica.jpg">
+  <div id="pill" class="abs"><span>„Тиха глава“ · 14 вечери</span></div>
+  <div id="meta" class="abs">9,90 € · линк в профила</div>
+  <div id="disc" class="abs">Не е лечение и не замества лекар.</div>
+</div>
+  <canvas id="grain" class="abs" width="540" height="960"></canvas>
+  <div id="vig" class="abs"></div>
+  <div id="flash" class="abs"></div>
+</div>
+<script src="../engine.js"></script>
+<script>
+window.DURATION = 11.4; window.MUSIC = 'ambient';
+
+// ---- stars + grain
+const R = rng(5); const stars = [];
+for (let i = 0; i < 110; i++) { const d = document.createElement('div'); d.className = 'star'; const sz = 1.5 + R() * 3.5;
+  d.style.width = d.style.height = sz + 'px'; d.style.left = R() * 1080 + 'px'; d.style.top = R() * 1920 + 'px';
+  $('stars').appendChild(d); stars.push({ d, ph: R() * 6.28, sp: .5 + R() * 1.5, base: .10 + R() * .45 }); }
+const gctx = $('grain').getContext('2d'); const gimg = gctx.createImageData(540, 960);
+function grain(t) { const r = rng(1 + Math.floor(t * 30)); const d = gimg.data;
+  for (let i = 0; i < d.length; i += 4) { const v = r() * 255; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255; }
+  gctx.putImageData(gimg, 0, 0); }
+
+// ---- the thoughts. First six land one by one (the clock jumps each time), then they flood in.
+const ALARM = 7 * 60; // 07:00
+const NOTES = [
+  [0.55, 'Изключих ли котлона?', 'сега', 23 * 60 + 4],
+  [1.35, 'Утре в 9:00', 'среща', 23 * 60 + 41],
+  [2.10, 'Защо го казах?', '2014 г.', 24 * 60 + 18],
+  [2.80, 'Наемът', 'след 3 дни', 24 * 60 + 52],
+  [3.42, 'Имейлът от шефа', 'непрочетен', 25 * 60 + 27],
+  [3.98, 'Ами ако пак не заспя?', '', 25 * 60 + 58],
+];
+const CH_TXT = ['Отговорих ли на Мая?', 'Колко ми остава?', 'Да почна да тичам', 'Пак ли забравих…', 'Ами ако…', 'Котлонът!',
+  'А ако утре…', 'Трябваше да кажа…', 'Защо?', 'Наемът', '2014 г.', 'Колко е часът?', 'Утре в 9:00', 'Ами ако…'];
+const T_CH0 = 4.45, T_IMPACT = 6.25, T_END = 8.55;
+const CH = []; { const r = rng(21); let t = T_CH0, gap = 0.2;
+  for (let i = 0; i < CH_TXT.length; i++) { CH.push({ t, txt: CH_TXT[i], x: 30 + r() * 420, y: 760 + r() * 700, rot: (r() - 0.5) * 16, s: 0.9 + r() * 0.25 });
+    t += gap; gap *= 0.86; } }
+const START = 22 * 60 + 30, LAST = 27 * 60 + 12; // 22:30 -> 03:12
+
+const noteEls = NOTES.map(([, tx, tg]) => { const d = document.createElement('div'); d.className = 'note';
+  d.innerHTML = `<div class="dot"></div><div class="tx">${tx}</div>${tg ? `<div class="tg">${tg}</div>` : ''}`; $('notes').appendChild(d); return d; });
+const chEls = CH.map(c => { const d = document.createElement('div'); d.className = 'chaos';
+  d.innerHTML = `<div class="dot"></div>${c.txt}`; d.style.left = c.x + 'px'; d.style.top = c.y + 'px'; $('chaos').appendChild(d); return d; });
+
+// ---- sound
+cue(0.02, 'swell', { gain: 0.5 });
+NOTES.forEach(([t], i) => cue(t, 'ding', { pitch: 1 + i * 0.06 }));
+CH.forEach((c, i) => cue(c.t, 'ding', { pitch: 1.35 + i * 0.05, gain: 0.55 }));
+[1.9, 2.75, 3.5, 4.15, 4.7, 5.15, 5.5, 5.8, 6.05].forEach(t => cue(t, 'heart', { amp: 0.9 }));
+cue(T_CH0, 'riser', { dur: T_IMPACT - T_CH0 });
+cue(T_IMPACT, 'impact'); cue(T_IMPACT + 0.05, 'glitch');
+cue(T_END - 0.12, 'whoosh'); cue(T_END + 0.4, 'chime');
+
+const pad2 = n => String(n).padStart(2, '0');
+const fmt = m => { m = Math.round(m); return pad2(Math.floor(m / 60) % 24) + ':' + pad2(m % 60); };
+function minutesAt(t) {
+  if (t < T_CH0) { let m = START; NOTES.forEach(n => { if (t >= n[0]) m = n[3]; }); return m; }
+  if (t < T_IMPACT) { const k = prog(t, T_CH0, T_IMPACT - T_CH0, 'inCubic'); return lerp(NOTES[5][3], LAST, k); }
+  return LAST;
+}
+function lastJump(t) { let j = -9; NOTES.forEach(n => { if (t >= n[0]) j = n[0]; }); if (t >= T_CH0 && t < T_IMPACT) j = t; if (t >= T_IMPACT) j = T_IMPACT; return j; }
+
+window.render = function (t) {
+  grain(t);
+  stars.forEach(s => s.d.style.opacity = s.base * (0.6 + 0.4 * Math.sin(t * s.sp + s.ph)));
+  // camera: slow push in, shake grows in the flood, kick on impact
+  const flood = prog(t, T_CH0, T_IMPACT - T_CH0, 'inCubic') * (t < T_IMPACT ? 1 : 0);
+  const kick = t >= T_IMPACT ? Math.exp(-(t - T_IMPACT) * 6) : 0;
+  const sh = flood * 14 + kick * 26; const r = rng(Math.floor(t * 30) + 3);
+  setS('cam', { s: 1 + t * 0.004 + kick * 0.05, x: (r() - .5) * sh, y: (r() - .5) * sh, r: (r() - .5) * sh * 0.06 });
+  $('red').style.opacity = flood * 0.9 + kick * 0.4;
+  $('flash').style.opacity = kick * 0.75;
+
+  // hook from frame 0, then the call to send it
+  const hb = 1 + 0.01 * Math.sin(t * 3);
+  if (t < T_IMPACT) setS('hook', { o: 1, s: hb }); else setS('hook', { o: 0 });
+  if (t >= T_IMPACT + 0.15 && t < T_END - 0.25) { setS('cta', { o: 1 }); words($('cta'), t, T_IMPACT + 0.15, 0.08); }
+  else anim('cta', t, T_IMPACT + 0.15, T_END - 0.25, { from: { o: 0 } });
+
+  // notification stack: newest on top, older ones slide down and fade
+  const blow = prog(t, T_IMPACT, 0.45, 'outCubic');
+  const endK = prog(t, T_END - 0.3, 0.4, 'inCubic');
+  noteEls.forEach((el, i) => {
+    const t0 = NOTES[i][0];
+    if (t < t0) { setS(el, { o: 0 }); return; }
+    let slot = 0; for (let j = i + 1; j < NOTES.length; j++) slot += prog(t, NOTES[j][0], 0.35, 'outCubic');
+    const k = prog(t, t0, 0.42, 'outBack');
+    const y = 850 + slot * 138 - (1 - k) * 160;
+    const o = clamp(k * 2) * (1 - clamp((slot - 3.2) / 1.6)) * (1 - blow);
+    setS(el, { o, y, s: lerp(0.9, 1, k) * (1 - slot * 0.035) + blow * 0.35, blur: lerp(8, 0, clamp(k * 1.4)) + blow * 18 + flood * 2,
+      x: blow * (i % 2 ? 120 : -120) });
+  });
+  chEls.forEach((el, i) => {
+    const c = CH[i]; if (t < c.t) { setS(el, { o: 0 }); return; }
+    const k = prog(t, c.t, 0.28, 'outBack');
+    setS(el, { o: clamp(k * 2) * (1 - blow), s: lerp(0.5, c.s, k) + blow * 0.5, r: c.rot * (1 + blow), blur: blow * 20,
+      x: blow * (c.x - 300) * 0.8, y: blow * (c.y - 1000) * 0.6 });
+  });
+
+  // the clock: thin, jumps with every thought, spins during the flood, freezes at 03:12
+  const m = minutesAt(t);
+  $('clock').textContent = fmt(m);
+  const left = ALARM + 24 * 60 - m;
+  $('left').innerHTML = `до алармата: <b>${Math.floor(left / 60)} ч ${pad2(Math.round(left % 60))} мин</b>`;
+  const j = lastJump(t); const pj = t - j < 0.35 ? Math.exp(-(t - j) * 10) : 0;
+  const zoom = prog(t, T_IMPACT, 0.5, 'outBack');
+  setS('clockWrap', { o: 1 - endK, s: (1 + pj * 0.07 + flood * 0.04) * lerp(1, 1.18, zoom), y: lerp(0, 330, zoom), blur: pj * 3 + endK * 12 });
+  $('clock').style.color = t >= T_IMPACT ? '#ffd2b0' : '#efe7ff';
+  $('clock').style.textShadow = t >= T_IMPACT ? '0 0 60px rgba(255,170,130,.55)' : '0 0 40px rgba(200,180,255,.25)';
+
+  // end card
+  if (t >= T_END + 0.05) { setS('endTop', { o: 1 }); words($('endTop'), t, T_END + 0.05, 0.09); } else setS('endTop', { o: 0 });
+  const kc = prog(t, T_END, 0.9, 'outCubic');
+  setS('cover', { o: clamp(kc * 1.5), y: lerp(170, 0, kc) + Math.sin(t * 1.3) * 6 * kc, s: lerp(.82, 1, kc), ry: lerp(-18, -6, kc) + Math.sin(t * .9) * 2, rx: 3, blur: lerp(10, 0, kc) });
+  $('glow').style.opacity = kc * (0.85 + 0.15 * Math.sin(t * 2));
+  anim('pill', t, T_END + 0.5, null, { from: { s: .7, y: 20 }, eIn: 'outBack' });
+  anim('meta', t, T_END + 0.75, null);
+  anim('disc', t, T_END + 1.0, null);
+};
+window.render(0);
+</script></body></html>
