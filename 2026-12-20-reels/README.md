@@ -8,6 +8,7 @@
 | `out/1_tiha-glava_lyagash-rano.mp4` | Тиха глава | „POV: лягаш си рано, за да се наспиш.“ | заключен екран: часовникът тече 22:30 → 03:12, мислите идват като известия | @vixaro.official |
 | `out/2_parvite-10-klienta_parvi-post.mp4` | Първите 10 клиента | „POV: пусна първия пост за бизнеса си.“ | известия от мама, леля и бот, брояч „Клиенти: 0“, после обрат | @vixaro.official |
 | `out/3_locked-in_friday-night.mp4` | LOCKED IN | "Same age. Same team. Different Friday night." | разделен екран: играч A и играч B вечерта преди мач | @lockedin.athletes |
+| `out/3_locked-in_friday-night_voice.mp4` | LOCKED IN | същият, с глас от Fish Audio (13,5 с, картината е подравнена по думите) | същият | @lockedin.athletes |
 
 ---
 
@@ -136,6 +137,10 @@ LOCKED IN has the match-day routine from the night before to the morning after, 
 | 1 · Тиха глава | `_source/clips/t2_lyagash_rano.html` |
 | 2 · Първите 10 клиента | `_source/clips/k2_parvi_post.html` |
 | 3 · LOCKED IN | `_source/clips/l2_friday_night.html` |
+| 3 · LOCKED IN с глас | `_source/clips/l2_friday_night_voice.html` (гласът е в `_source/voice/l2_friday_night.wav`) |
+
+Гласът се смесва автоматично: `window.VOICE` в клипа сочи към wav файла, а музиката и ефектите се снишават под думите (`audio.py`).
+Нов глас за клип: сложи wav (16-bit, 44,1 kHz) в `_source/voice/`, нагласи времената в клипа по думите и пусни `make.sh`.
 
 ## Източници
 - Buzzfy: статистика на @vixaro.official (ig_post_stats, 20.12.2026)

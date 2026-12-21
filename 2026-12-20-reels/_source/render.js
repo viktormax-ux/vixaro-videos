@@ -19,7 +19,7 @@ const path = require('path');
     await document.fonts.ready;
     await Promise.all(Array.from(document.images).map(i => i.complete ? null : new Promise(r => { i.onload = i.onerror = r; })));
   });
-  const meta = await page.evaluate(() => ({ duration: window.DURATION, music: window.MUSIC, drop: window.DROP || 0, sfx: window.SFX, bpm: window.BPM || 0 }));
+  const meta = await page.evaluate(() => ({ duration: window.DURATION, music: window.MUSIC, drop: window.DROP || 0, sfx: window.SFX, bpm: window.BPM || 0, voice: window.VOICE || null }));
 
   if (stillsIdx !== -1) {
     fs.mkdirSync(out, { recursive: true });

@@ -349,8 +349,28 @@ def main():
     fx = fx[: int(D * SR)]
     import os
     # With a voiceover (VO=1) the effects stay lower so the bed never competes with the words.
-    mv, fv = (0.30, 0.65) if os.environ.get('VO') else (0.42, 0.9)
-    mix = mus * mv + fx * fv
+    voice = meta.get('voice')
+    if voice:
+        # Voiceover: the bed ducks under the words, effects duck less, voice stays on top.
+        vpath = os.path.join(os.path.dirname(os.path.abspath(__file__)), voice)
+        with wave.open(vpath, 'rb') as w:
+            assert w.getsampwidth() == 2 and w.getframerate() == SR, 'voice must be 16-bit 44.1 kHz wav'
+            vo = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float64) / 32768
+            if w.getnchannels() == 2:
+                vo = vo.reshape(-1, 2).mean(1)
+        vo = fft_filter(vo, lo=80)
+        vo = vo[: int(D * SR)]
+        vo = np.pad(vo, (0, int(D * SR) - len(vo)))
+        vo /= np.max(np.abs(vo)) + 1e-9
+        # speech envelope: 40 ms RMS, then smoothed so the duck breathes instead of pumping
+        k = int(0.04 * SR); e = np.sqrt(np.convolve(vo ** 2, np.ones(k) / k, mode='same'))
+        e = np.clip(e / 0.12, 0, 1)
+        sm = int(0.18 * SR); e = np.convolve(e, np.hanning(sm) / np.hanning(sm).sum(), mode='same')
+        e = np.clip(e * 1.4, 0, 1)
+        mix = mus * 0.42 * (1 - 0.72 * e) + fx * 0.9 * (1 - 0.45 * e) + vo * 1.25
+    else:
+        mv, fv = (0.30, 0.65) if os.environ.get('VO') else (0.42, 0.9)
+        mix = mus * mv + fx * fv
     # fades
     n = len(mix); fade = int(0.04 * SR); mix[:fade] *= np.linspace(0, 1, fade)
     fo = int(0.5 * SR); mix[-fo:] *= np.linspace(1, 0, fo)
