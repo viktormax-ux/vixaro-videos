@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="bg"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0c0a22}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Inter,sans-serif;color:#f6efe3}
+#cam{position:absolute;inset:0}
+.abs{position:absolute}
+#bg{inset:-120px;background:radial-gradient(ellipse 75% 50% at 50% 50%,#43327f 0%,#261d58 38%,#130f33 72%,#09081b 100%)}
+#night{inset:0;background:radial-gradient(ellipse 90% 60% at 50% 50%,#1c1a4a 0%,#0e0c2a 60%,#07061a 100%);opacity:0}
+.star{position:absolute;border-radius:50%;background:#fff}
+#vig{inset:0;background:radial-gradient(ellipse 120% 90% at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.6) 100%);pointer-events:none}
+#grain{inset:0;opacity:.07;mix-blend-mode:overlay;pointer-events:none}
+#flash{inset:0;background:#fff3e6;opacity:0;pointer-events:none}
+#brand{left:0;right:0;top:170px;text-align:center;font-weight:600;font-size:26px;letter-spacing:12px;color:#eea67a}
+.serif{font-family:Lora,serif;font-weight:600;line-height:1.12;text-align:center;color:#fbf3e4;left:40px;right:40px}
+.serif em{font-style:italic;color:#f3b888}
+.serif b{font-weight:600;color:#ff9cc7}
+#hook{top:250px;font-size:104px}
+#seen{top:250px;font-size:104px}
+#same{top:270px;font-size:84px}
+#more{top:1240px;font-size:66px;line-height:1.22}
+#endTop{top:228px;font-size:72px}
+#stop{left:0;right:0;top:1400px;text-align:center;font-weight:700;font-size:54px;color:#fbf3e4}
+#glowE{left:90px;top:560px;width:900px;height:820px;background:radial-gradient(closest-side,rgba(255,156,199,.30),rgba(255,156,199,0))}
+.ele{position:absolute;left:0;top:0;width:640px;height:528px;transform-origin:50% 50%}
+.ele svg{display:block;width:100%;height:100%;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
+#count{left:0;right:0;top:1385px;text-align:center;font-weight:800;font-size:88px;color:#f3b888;font-variant-numeric:tabular-nums}
+#clock{left:0;right:0;top:500px;text-align:center;font-weight:100;font-size:230px;line-height:1;color:#efe7ff;text-shadow:0 0 40px rgba(200,180,255,.25);font-variant-numeric:tabular-nums}
+.th{position:absolute;padding:24px 40px;border-radius:60px;white-space:nowrap;font-weight:700;font-size:48px;color:#fbf3e4;
+  background:linear-gradient(180deg,rgba(96,78,166,.86),rgba(64,50,124,.86));border:2px solid rgba(255,255,255,.18);box-shadow:0 16px 40px rgba(0,0,0,.45)}
+.th.first{background:#f3b888;color:#1b1540;border-color:transparent;font-size:58px;padding:30px 52px}
+#glow{left:160px;top:430px;width:760px;height:880px;background:radial-gradient(closest-side,rgba(243,184,136,.30),rgba(243,184,136,0))}
+#cover{left:330px;top:500px;width:420px;border-radius:12px;box-shadow:0 50px 110px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.1)}
+#pill{left:0;right:0;top:1170px;text-align:center}
+#pill span{display:inline-block;background:#f3b888;color:#1b1540;font-weight:800;font-size:42px;padding:22px 44px;border-radius:60px}
+#meta{left:0;right:0;top:1288px;text-align:center;font-size:36px;color:rgba(246,239,227,.88)}
+#disc{left:140px;right:140px;top:1365px;text-align:center;font-size:27px;line-height:1.4;color:rgba(246,239,227,.5)}
+</style></head>
+<body><div id="stage"><div id="cam">
+  <div id="bg" class="abs"></div>
+  <div id="night" class="abs"></div>
+  <div id="stars" class="abs" style="inset:0"></div>
+  <div id="brand" class="abs">SOMVIA</div>
+
+  <div id="glowE" class="abs"></div>
+  <div id="herd"></div>
+
+  <div id="hook" class="abs serif">Не мисли<br>за <b>розов слон.</b></div>
+  <div id="seen" class="abs serif">Видя го,<br><em>нали?</em></div>
+  <div id="stop" class="abs">Сериозно. Не мисли за него.</div>
+  <div id="count" class="abs"></div>
+
+  <div id="same" class="abs serif">В 23:47<br><em>е същото.</em></div>
+  <div id="clock" class="abs">23:47</div>
+  <div id="thoughts"></div>
+  <div id="more" class="abs serif">Колкото повече не искаш<br>да мислиш за нещо,<br><em>толкова повече мислиш.</em></div>
+
+  <div id="endTop" class="abs serif">Прати го на приятел.<br><em>И той ще види слона.</em></div>
+  <div id="glow" class="abs"></div>
+  <img id="cover" class="abs" src="../assets/covers/tiha-korica.jpg">
+  <div id="pill" class="abs"><span>„Тиха глава“ · 14 вечери</span></div>
+  <div id="meta" class="abs">9,90 € · линк в профила</div>
+  <div id="disc" class="abs">Не е лечение и не замества лекар.</div>
+</div>
+  <canvas id="grain" class="abs" width="540" height="960"></canvas>
+  <div id="vig" class="abs"></div>
+  <div id="flash" class="abs"></div>
+</div>
+<script src="../engine.js"></script>
+<script>
+window.DURATION = 12.6; window.MUSIC = 'ambient';
+
+const R = rng(5); const stars = [];
+for (let i = 0; i < 110; i++) { const d = document.createElement('div'); d.className = 'star'; const sz = 1.5 + R() * 3.5;
+  d.style.width = d.style.height = sz + 'px'; d.style.left = R() * 1080 + 'px'; d.style.top = R() * 1920 + 'px';
+  $('stars').appendChild(d); stars.push({ d, ph: R() * 6.28, sp: .5 + R() * 1.5, base: .10 + R() * .45 }); }
+const gctx = $('grain').getContext('2d'); const gimg = gctx.createImageData(540, 960);
+function grain(t) { const r = rng(1 + Math.floor(t * 30)); const d = gimg.data;
+  for (let i = 0; i < d.length; i += 4) { const v = r() * 255; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255; }
+  gctx.putImageData(gimg, 0, 0); }
+
+// A simple pink elephant, drawn here (faces left).
+const ELE = `<svg viewBox="0 0 400 330">
+  <path d="M352 170 q34 14 24 60" fill="none" stroke="#d96a9c" stroke-width="11" stroke-linecap="round"/>
+  <path d="M376 222 l-10 22 M376 222 l4 24 M376 222 l14 18" stroke="#d96a9c" stroke-width="7" stroke-linecap="round"/>
+  <rect x="178" y="220" width="52" height="92" rx="22" fill="#d9699c"/>
+  <rect x="296" y="218" width="52" height="94" rx="22" fill="#d9699c"/>
+  <ellipse cx="238" cy="182" rx="128" ry="94" fill="#f592bd"/>
+  <rect x="140" y="222" width="56" height="96" rx="24" fill="#f592bd"/>
+  <rect x="258" y="222" width="56" height="96" rx="24" fill="#f592bd"/>
+  <g fill="#fbc7dd"><ellipse cx="155" cy="313" rx="8" ry="5"/><ellipse cx="180" cy="313" rx="8" ry="5"/><ellipse cx="274" cy="313" rx="8" ry="5"/><ellipse cx="298" cy="313" rx="8" ry="5"/></g>
+  <circle cx="128" cy="138" r="86" fill="#f89cc4"/>
+  <path d="M74 160 C38 190 34 246 66 264 C84 274 102 262 96 244" fill="none" stroke="#f89cc4" stroke-width="42" stroke-linecap="round"/>
+  <path d="M46 205 l26 8 M44 228 l27 2" stroke="#e57aa9" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="180" cy="134" rx="55" ry="70" fill="#e97cab" transform="rotate(-10 180 134)"/>
+  <ellipse cx="183" cy="138" rx="35" ry="48" fill="#fbbcd8" transform="rotate(-10 183 138)"/>
+  <circle cx="102" cy="116" r="12" fill="#2a1238"/><circle cx="98" cy="112" r="4" fill="#fff"/>
+  <path d="M86 92 q14 -12 30 -5" fill="none" stroke="#c9588c" stroke-width="6" stroke-linecap="round"/>
+  <ellipse cx="112" cy="156" rx="17" ry="11" fill="#f26d9f" opacity=".55"/>
+  <path d="M96 172 q16 14 34 6" fill="none" stroke="#b8467b" stroke-width="6" stroke-linecap="round"/>
+</svg>`;
+
+const T_POP = 0.55, T_STOP = 1.45, T_CNT = 2.3, T_SEEN = 5.0, T_SAME = 6.25, T_MORE = 8.0, T_END = 9.6;
+
+function makeEle() { const d = document.createElement('div'); d.className = 'ele'; d.innerHTML = ELE; $('herd').appendChild(d); return d; }
+const main = makeEle();
+// little elephants that keep coming while the viewer "tries not to"
+const spots = [[40,690,.42,-10,0],[760,640,.40,9,1],[90,1080,.42,7,0],[720,1090,.42,-8,1],[400,520,.30,4,1],
+  [-60,900,.34,-4,1],[830,880,.36,6,0],[330,1160,.34,-6,0],[600,1180,.29,10,1],[180,540,.28,12,0],[650,500,.26,-12,0],[20,960,.28,8,1]];
+const kids = []; { let t = T_CNT, gap = 0.36;
+  spots.forEach(([x, y, s, r, flip]) => { kids.push({ el: makeEle(), t, x, y, s, r, flip }); t += gap; gap *= 0.88; }); }
+
+const TH = [['утре в 9:00', 215, 840, 1], ['утре', 110, 1030, 0], ['имейлът от шефа', 470, 1020, 0], ['утре', 300, 1140, 0],
+  ['ами ако…', 670, 1150, 0], ['утре в 9:00', 50, 1250, 0], ['утре!', 480, 1265, 0], ['наемът', 760, 1275, 0], ['утре', 60, 1140, 0]];
+const thEls = TH.map(([tx, x, y, first]) => { const d = document.createElement('div'); d.className = 'th' + (first ? ' first' : '');
+  d.textContent = first ? 'Не мисли за утре.' : tx; if (first) d.style.zIndex = 5; d.style.left = x + 'px'; d.style.top = y + 'px'; $('thoughts').appendChild(d); return d; });
+const thT = [T_SAME + 0.35]; { let t = T_SAME + 0.95, g = 0.26; for (let i = 1; i < TH.length; i++) { thT.push(t); t += g; g *= 0.88; } }
+
+// sound
+cue(0.02, 'swell', { gain: 0.5 });
+cue(T_POP, 'pop', { pitch: 0.8 });
+cue(T_STOP, 'click');
+kids.forEach((k, i) => cue(k.t, 'pop', { pitch: 1 + i * 0.07, gain: 0.8 }));
+cue(T_CNT + 0.1, 'riser', { dur: T_SEEN - T_CNT - 0.1 });
+cue(T_SEEN, 'impact', { gain: 0.8 });
+cue(T_SAME - 0.15, 'whoosh');
+thT.forEach((t, i) => cue(t, 'ding', { pitch: 1 + i * 0.06, gain: i ? 0.6 : 1 }));
+[6.9, 7.5, 8.0, 8.45, 8.85].forEach(t => cue(t, 'heart', { amp: 0.8 }));
+cue(T_END - 0.15, 'whoosh'); cue(T_END + 0.35, 'chime');
+
+window.render = function (t) {
+  grain(t);
+  stars.forEach(s => s.d.style.opacity = s.base * (0.6 + 0.4 * Math.sin(t * s.sp + s.ph)));
+  const kick = t >= T_SEEN ? Math.exp(-(t - T_SEEN) * 6) : 0;
+  const r = rng(Math.floor(t * 30) + 3); const sh = kick * 22;
+  setS('cam', { s: 1 + t * 0.003 + kick * 0.04, x: (r() - .5) * sh, y: (r() - .5) * sh });
+  $('flash').style.opacity = kick * 0.55;
+  $('night').style.opacity = prog(t, T_SAME - 0.2, 0.5) * (1 - prog(t, T_END - 0.3, 0.5));
+
+  // --- part 1: the elephant
+  const gone = prog(t, T_SAME - 0.3, 0.35, 'inCubic');
+  setS('hook', { o: t < T_SEEN ? 1 : 0, s: 1 + 0.012 * Math.sin(t * 3) });
+  anim('seen', t, T_SEEN, T_SAME - 0.3, { from: { o: 0, s: 1.35, y: 0 }, eIn: 'outBack', dIn: 0.3 });
+  anim('stop', t, T_STOP, T_CNT - 0.1, { from: { o: 0, y: 30 } });
+  // countdown
+  const c = $('count');
+  if (t >= T_CNT && t < T_SEEN) { const n = 3 - Math.floor((t - T_CNT) / ((T_SEEN - T_CNT) / 3)); c.textContent = 'издръж ' + n + '…';
+    const f = ((t - T_CNT) % ((T_SEEN - T_CNT) / 3)); setS(c, { o: 1, s: 1 + Math.exp(-f * 9) * 0.18 }); }
+  else setS(c, { o: 0 });
+
+  // the big elephant: empty stage at frame 0, then it walks right into the head
+  const kp = prog(t, T_POP, 0.55, 'outBack');
+  const grow = prog(t, T_CNT, T_SEEN - T_CNT, 'inCubic') * 0.16 + (t >= T_SEEN ? 0.14 * prog(t, T_SEEN, 0.35, 'outBack') : 0);
+  const bob = Math.sin(t * 2.6) * 12;
+  setS(main, { o: clamp(kp * 2) * (1 - gone), x: 220, y: 660 + bob + lerp(120, 0, clamp(kp)) + gone * 120,
+    s: lerp(0.2, 1, kp) + grow, r: Math.sin(t * 2.2) * 2, blur: gone * 14 });
+  $('glowE').style.opacity = clamp(kp) * (1 - gone);
+  kids.forEach(k => {
+    const q = prog(t, k.t, 0.3, 'outBack');
+    if (t < k.t) { setS(k.el, { o: 0 }); return; }
+    setS(k.el, { o: clamp(q * 2) * (1 - gone), x: k.x - 320 + 320 * k.s, y: k.y - 264 + 264 * k.s + Math.sin(t * 3 + k.x) * 8, s: k.s * q, r: k.r, blur: gone * 14 });
+    k.el.firstChild.style.transform = k.flip ? 'scaleX(-1)' : 'none';
+  });
+
+  // --- part 2: the same thing at night
+  const mOut = T_END - 0.3;
+  anim('same', t, T_SAME, mOut, { from: { o: 0 } });
+  anim('clock', t, T_SAME + 0.1, T_MORE - 0.1, { from: { o: 0, s: .9 }, out: { o: 0 } });
+  const up = prog(t, T_MORE - 0.15, 0.45, 'inOutCubic');
+  thEls.forEach((el, i) => {
+    const t0 = thT[i];
+    if (t < t0) { setS(el, { o: 0 }); return; }
+    const q = prog(t, t0, 0.3, 'outBack'); const out = prog(t, mOut, 0.35, 'inCubic');
+    const rot = i ? ((i * 37) % 13) - 6 : 0;
+    setS(el, { o: clamp(q * 2) * (1 - out), s: lerp(0.6, 1, q) + out * 0.3, r: rot, y: -up * 240 + Math.sin(t * 2 + i) * 5, blur: out * 16 });
+  });
+  anim('more', t, T_MORE, mOut, { from: { o: 0, y: 50 } });
+
+  // --- end card
+  if (t >= T_END + 0.05) { setS('endTop', { o: 1 }); words($('endTop'), t, T_END + 0.05, 0.09); } else setS('endTop', { o: 0 });
+  const kc = prog(t, T_END, 0.9, 'outCubic');
+  setS('cover', { o: clamp(kc * 1.5), y: lerp(170, 0, kc) + Math.sin(t * 1.3) * 6 * kc, s: lerp(.82, 1, kc), ry: lerp(-18, -6, kc) + Math.sin(t * .9) * 2, rx: 3, blur: lerp(10, 0, kc) });
+  $('glow').style.opacity = kc * (0.85 + 0.15 * Math.sin(t * 2));
+  anim('pill', t, T_END + 0.5, null, { from: { s: .7, y: 20 }, eIn: 'outBack' });
+  anim('meta', t, T_END + 0.75, null);
+  anim('disc', t, T_END + 1.0, null);
+};
+window.render(0);
+</script></body></html>
