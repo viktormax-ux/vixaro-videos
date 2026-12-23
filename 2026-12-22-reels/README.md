@@ -8,6 +8,7 @@
 | `out/1_tiha-glava_rozov-slon.mp4` | Тиха глава | „Не мисли за розов слон.“ | слонът идва и се множи, после същото става с „утре“ в 23:47 | @vixaro.official |
 | `out/2_parvite-10-klienta_nikoga-ne-pishi.mp4` | Първите 10 клиента | „Никога не пиши това на клиент:“ | лошото съобщение се зачерква, идват 4 реда вместо него | @vixaro.official |
 | `out/3_locked-in_day-before-match.mp4` | LOCKED IN | "What smart players do the day before a match" | часовник 24 ч до мача и списък ✕ / ✓ | @lockedin.athletes |
+| `out/3_locked-in_day-before-match_voice.mp4` | LOCKED IN | същият, с глас от Fish Audio (18 s) | всеки ред идва с думите; паузите в гласа са скъсени с 1,3 s | @lockedin.athletes |
 
 ## 1. Проучването: кое събира най-много хора
 
@@ -96,4 +97,4 @@ Alternative hooks: "Don't do this the day before a match." · "Your match starts
 Прати ми wav файла и ще наглася картината по думите.
 
 ## Редакция
-`_source/clips/{slon,nikoga,match}.html`, после `_source/make.sh <име>`. Готовият файл е в `_source/out/`.
+`_source/clips/{slon,nikoga,match,match_voice}.html`, после `_source/make.sh <име>`. Готовият файл е в `_source/out/`.
