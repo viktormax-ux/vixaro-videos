@@ -1,0 +1,1 @@
+{ "name": "locked-in-find-the-mistake", "private": true, "description": "Render source for the LOCKED IN reel", "dependencies": { "three": "0.188.0" } }

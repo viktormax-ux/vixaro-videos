@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#020507}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:'Barlow Condensed',sans-serif;font-weight:800;color:#fff;text-transform:uppercase}
+#gl{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#shade{position:absolute;left:0;top:0;width:1080px;height:900px;background:linear-gradient(180deg,rgba(2,6,8,.95) 0%,rgba(2,6,8,.86) 45%,rgba(2,6,8,.42) 74%,rgba(2,6,8,0) 100%)}
+#shadeB{position:absolute;left:0;bottom:0;width:1080px;height:760px;background:linear-gradient(0deg,rgba(2,6,8,.9) 0%,rgba(2,6,8,.72) 55%,rgba(2,6,8,0) 100%)}
+.t{position:absolute;left:0;width:1080px;text-align:center;line-height:.94;letter-spacing:.002em;text-shadow:0 6px 26px rgba(0,0,0,.75),0 2px 4px rgba(0,0,0,.6);white-space:nowrap}
+.t .l{display:block}
+.w{display:inline-block;will-change:transform}
+b.c{font-weight:800;color:#00e5ff} b.r{font-weight:800;color:#ff4d5e}
+#hud{position:absolute;left:0;top:214px;width:1080px;display:flex;justify-content:center;align-items:center;gap:40px}
+#hud .q{font-size:86px;line-height:1;text-shadow:0 6px 26px rgba(0,0,0,.75)}
+.pill{display:flex;align-items:center;gap:16px;height:92px;padding:0 28px 0 22px;border-radius:46px;border:4px solid #ff4d5e;background:rgba(18,3,6,.86);font-family:'JetBrains Mono',monospace;font-weight:700;font-size:56px;color:#ff4d5e;letter-spacing:-1px}
+.pill.hot{background:#ff4d5e;color:#fff}
+.pill svg{width:44px;height:50px}
+.chip{position:absolute;left:0;width:1080px;text-align:center}
+.chip span{display:inline-block;font-size:54px;line-height:1;padding:13px 30px 15px;border-radius:18px;background:rgba(2,10,13,.86);border:4px solid #ff4d5e;letter-spacing:.01em}
+.tag{display:inline-block;background:#00e5ff;color:#03171c;padding:8px 36px 16px;border-radius:16px;text-shadow:none;box-shadow:0 14px 40px rgba(0,0,0,.55)}
+#buy span{border-color:transparent;background:#00e5ff;color:#03171c;border-radius:60px;font-size:54px;padding:18px 44px 20px;letter-spacing:.02em}
+</style></head>
+<body><div id="stage">
+  <canvas id="gl" width="1080" height="1920"></canvas>
+  <div id="shade"></div><div id="shadeB"></div>
+  <div class="t" id="hookA" style="top:212px;font-size:196px"></div>
+  <div class="t" id="hookB" style="top:776px;font-size:104px"></div>
+  <div class="t" id="task" style="top:214px;font-size:119px"><span class="l">Find the <b class="r">mistake</b></span><span class="l">before this opens.</span></div>
+  <div id="hud"><div class="q" id="q">Find the mistake</div><div class="pill" id="pill"><svg viewBox="0 0 44 50" fill="none" stroke="currentColor" stroke-width="6"><rect x="5" y="21" width="34" height="25" rx="5"/><path d="M12 21v-7a10 10 0 0 1 20 0v7"/></svg><span id="clock">0:11</span></div></div>
+  <div class="t" id="thu" style="top:204px;font-size:144px"><span class="l"><b class="r">Too close</b></span><span class="l">to the match.</span></div>
+  <div class="chip" id="thuC" style="top:488px"><span>Strength: 48 h+ before a match</span></div>
+  <div class="t" id="easy" style="top:262px;font-size:190px"><span class="l">Easy, right?</span></div>
+  <div class="t" id="miss" style="top:212px;font-size:210px"><span class="l">You missed</span><span class="l"><b class="r">one.</b></span></div>
+  <div class="t" id="ans" style="top:212px;font-size:192px"><span class="l">The answer</span><span class="l"><b class="c">key.</b></span></div>
+  <div class="t" id="wro" style="top:286px;font-size:168px"><span class="l"><b class="r">Wrong order.</b></span></div>
+  <div class="t" id="spr" style="top:212px;font-size:172px"><span class="l"><b class="c">Sprints first,</b></span><span class="l" style="font-size:118px;line-height:1.08">while you’re fresh.</span></div>
+  <div class="t" id="how" style="top:196px;font-size:92px"><span class="l">How many did you find?</span><span class="l" style="font-size:98px;line-height:1.04"><b class="c">Comment 0, 1 or 2</b></span></div>
+  <div class="t" id="bk1" style="top:208px;font-size:112px"><span class="l">That was 1 week.</span></div>
+  <div class="t" id="bk2" style="top:312px;font-size:152px"><span class="l"><b class="c">Here are all 12.</b></span></div>
+  <div class="t" id="bk3" style="top:1346px;font-size:90px"><span class="l">What to do. When to do it.</span></div>
+  <div class="chip" id="buy" style="top:1446px"><span>E-book · €9.90 · link in bio</span></div>
+  <div class="t" id="loopT" style="top:212px;font-size:196px"></div>
+</div>
+<script src="../engine.js"></script>
+<script type="module">
+import { T, BANG, HOOKS } from './timeline.js';
+import { build } from './scene.js';
+const HK = HOOKS[new URLSearchParams(location.search).get('hook') || 1];
+const mark = s => s.replace(/\*(.+?)\*/g, '<b class="r">$1</b>').replace(/_(.+?)_/g, '<b class="c">$1</b>');
+$('hookA').innerHTML = HK.a.map(l => `<span class="l">${mark(l)}</span>`).join('');
+$('hookB').innerHTML = `<span class="tag">${HK.b}</span>`;
+$('loopT').innerHTML = HK.loop.map(l => `<span class="l">${mark(l)}</span>`).join('');
+
+await Promise.all(['800 100px "Barlow Condensed"', '700 60px "JetBrains Mono"'].map(f => document.fonts.load(f, 'ABCxyz0123?!…’.,·€')));
+const img = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('image ' + src)); i.src = src; });
+const [cover, ...pages] = await Promise.all([img('../assets/covers/lockedin-book.jpg'), ...[17, 18, 12, 20, 19, 26].map(p => img(`../assets/pages/p-${p}.jpg`))]);
+const S3 = await build($('gl'), { cover, pages });
+
+// words pop in one after another; out: quick lift + fade
+function show(id, t, a, b, o = {}) {
+  const el = wordsInit(id), out = b === null ? 0 : prog(t, b - (o.dOut ?? .14), o.dOut ?? .14, 'inCubic'), on = t >= a - .001 && out < 1;
+  el.style.visibility = on ? 'visible' : 'hidden'; if (!on) return; el.style.opacity = 1 - out;
+  const age = t - a, punch = o.punch ? 1 + o.punch * Math.exp(-age * 9) : 1, br = 1 + .006 * Math.sin(t * 3.2) + age * (o.grow ?? .008);
+  el.style.transform = `translateY(${-46 * out}px) scale(${punch * br})`; el.style.transformOrigin = '540px 40%';
+  el.querySelectorAll('.w').forEach(w => { const k = o.solid ? 1 : prog(t, a + (+w.dataset.i) * (o.step ?? .07), o.d ?? .2, 'outBack'); w.style.opacity = clamp(k * 2); w.style.transform = `translateY(${lerp(44, 0, k)}px) scale(${lerp(o.s ?? 1.35, 1, k)})`; });
+}
+// top shade: [time, strength, height]: tall behind big headlines, short when the whole wall must stay readable
+const SH = [[0, .95, 900], [T.pull, .95, 900], [T.pull + .4, .9, 560], [T.door[0] - .1, .9, 560], [T.door[0] + .1, .95, 860], [T.wall, .95, 860], [T.wall + .35, .85, 520], [T.thu - .2, .85, 520], [T.thu, 1, 900], [T.dark, 1, 900], [T.again - .1, 1, 900], [T.again + .1, .85, 540], [T.open - .8, .85, 540], [T.open - .3, 0, 900], [T.swing, 0, 900], [T.swing + .15, .9, 900], [T.wed, 1, 900], [T.fixed, 1, 900], [T.fixed + .3, .85, 540], [T.book, .85, 540], [T.book + .4, .9, 760], [T.loop, .9, 760], [T.loop + .6, .95, 900], [T.end, .95, 900]];
+const curve = (K, t, c) => { let i = 1; while (i < K.length - 1 && t > K[i][0]) i++; return lerp(K[i - 1][c], K[i][c], clamp((t - K[i - 1][0]) / Math.max(1e-4, K[i][0] - K[i - 1][0]))); };
+
+window.render = t => {
+  S3.render(t);
+  $('shade').style.opacity = curve(SH, t, 1); $('shade').style.height = curve(SH, t, 2) + 'px'; $('shadeB').style.opacity = prog(t, T.book, .4) * (1 - prog(t, T.loop + .4, .2));
+  show('hookA', t, 0, T.task, { solid: true, punch: .07, grow: .012 });
+  { const k = prog(t, T.prove - .02, .16, 'outCubic'), o = prog(t, T.task - .14, .14, 'inCubic'); setS('hookB', { o: clamp(k * 3) * (1 - o), y: -46 * o, s: lerp(1.9, 1, k) * (1 + .012 * (t - T.prove)), r: -2.5 }); }
+  show('task', t, T.task + .06, T.door[0] - .16, { step: .055 });
+  // HUD: the question + the lock's clock
+  const two = t > T.dark, hin = two ? prog(t, T.again + .12, .25, 'outBack') : prog(t, T.door[0] - .1, .25, 'outBack'), hout = two ? prog(t, T.open - .75, .14, 'inCubic') : prog(t, T.thu - .12, .12, 'inCubic'), hs = S3.secs(t);
+  const ask = !two && t >= T.wall + .1, hint = t >= T.hint && two, qs = hint ? 'Check the order' : two ? 'Find the 2nd' : ask ? 'Found it?' : 'Find the mistake', big = two || ask;
+  $('q').textContent = qs; $('q').style.fontSize = hint ? '94px' : two ? '122px' : ask ? '148px' : '86px'; $('q').style.color = hint ? '#00e5ff' : '#fff';
+  // heading and clock pop as one row, so the clock never covers the last letter
+  const pop = hint ? prog(t, T.hint, .22, 'outBack') : ask ? prog(t, T.wall + .1, .22, 'outBack') : 1; setS('hud', { o: clamp(hin * 2) * (1 - hout), y: lerp(-60, 0, hin) - 40 * hout, s: lerp(1.12, 1, pop) });
+  $('clock').textContent = `0:${String(hs).padStart(2, '0')}`; $('pill').className = 'pill' + (hs <= 5 && t % .5 < .25 ? ' hot' : ''); const tick = t - Math.floor(t + .0001); $('pill').style.transform = `scale(${(big && !hint ? 1.1 : 1) * (1 + (hs <= 5 ? .16 : .1) * Math.exp(-tick * 9))})`;
+  show('thu', t, T.thu + .06, T.easy, { step: .08 });
+  { const k = prog(t, T.thu + .55, .2, 'outBack') * (1 - prog(t, T.dark - .1, .1)); setS('thuC', { o: clamp(k * 1.6), y: lerp(40, 0, k), s: lerp(.9, 1, k) }); }
+  show('easy', t, T.easy + .05, T.dark + .02, { step: .1, s: 1.5, dOut: .04 });
+  show('miss', t, T.dark + .12, T.again + .1, { step: .1, s: 1.8, d: .14, punch: .04, grow: .02 });
+  show('ans', t, T.swing + .08, T.wed - .06, { step: .08, s: 1.7, d: .16, punch: .05 });
+  show('wro', t, T.wed + .1, T.swap + .06, { step: .1, s: 1.6 });
+  show('spr', t, T.swap + .22, T.fixed - .08, { step: .09 });
+  show('how', t, T.fixed + .16, T.book - .02, { step: .055 });
+  show('bk1', t, T.book + .12, T.loop + .04, { step: .07 });
+  show('bk2', t, T.book + .5, T.loop + .04, { step: .09, s: 1.6 });
+  show('bk3', t, T.book + .85, T.loop + .04, { step: .07 });
+  { const k = prog(t, T.book + 1.2, .25, 'outBack') * (1 - prog(t, T.loop + .42, .12)); setS('buy', { o: clamp(k * 1.6), y: lerp(40, 0, k), s: lerp(.85, 1, k) * (1 + .018 * Math.sin((t - T.book) * 6.3)) }); }
+  show('loopT', t, T.loop + .2, null, { step: .12, s: 1.5, grow: 0 });
+};
+window.META = { T, BANG, duration: T.end };
+window.DBG = S3.dbg; window.render(0); window.READY = true;
+</script></body></html>

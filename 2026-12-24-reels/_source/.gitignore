@@ -1,0 +1,10 @@
+node_modules
+package-lock.json
+frames/
+stills/
+tmp/
+out/
+__pycache__/
+*.log
+# real pages of a paid book: this repository is public, so they stay out
+assets/pages/
