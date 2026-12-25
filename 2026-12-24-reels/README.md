@@ -1,7 +1,7 @@
 # LOCKED IN: "Find the mistake" (24.12.2026)
 
-A 30-second 3D Reel for young footballers who don't know what to train and when. 1080×1920, 30 fps, sound at −14 LUFS.
-No voice yet: all the text is on screen. Music and sounds are made in code, so there is nothing to license.
+A 35-second 3D Reel for young footballers who don't know what to train and when. 1080×1920, 30 fps, sound at −14 LUFS,
+with a Fish Audio voice-over. Music and sounds are made in code, so there is nothing to license.
 
 | File | First words on screen | Last words (they lead back into the first) | Use |
 |---|---|---|---|
@@ -9,7 +9,8 @@ No voice yet: all the text is on screen. Music and sounds are made in code, so t
 | `out/locked-in_find-the-mistake_hook2.mp4` | "Can you find the mistake? You have 20 seconds." | "Send it to a teammate." | Trial Reel |
 | `out/locked-in_find-the-mistake_hook3.mp4` | "Heavy legs on match day? Check your week." | "Still guessing?" | Trial Reel |
 
-Post to **@lockedin.athletes**. The three files differ only in the first 2 seconds and the last second.
+Post to **@lockedin.athletes**. The three files differ only in the first 2 seconds and the last second. The voice says the
+main opening and ending, so hooks 2 and 3 start and end with text and sound effects only.
 
 ## How it keeps people watching
 
@@ -18,13 +19,13 @@ Post to **@lockedin.athletes**. The three files differ only in the first 2 secon
 | 0–2 | A chained locker, a clock at 0:20, something bangs inside | the claim makes them want to prove it wrong |
 | 2–4 | "Find the mistake before this opens." | **the surprise is planted**, and there is a job to do |
 | 4–12 | Seven lockers slam open, one training week inside | one new thing every second |
-| 12–14 | Thursday: leg day is too close to the match. "Easy, right?" | an easy win |
-| 14–15 | Lights out. "You missed one." | the turn: now they don't know something |
-| 15–20 | 5 seconds left on the clock, with a hint | a harder search, the clock everyone is waiting for |
-| 20–22 | The lock falls off, the door flies open: the book, "The answer key" | **the surprise** |
-| 22–24.5 | Wednesday: sprints first, while you're fresh | the last answer comes only after the book |
-| 24.5–29 | The corrected week, "Comment 0, 1 or 2", then all 12 weeks | comments, saves, the link |
-| 29–30 | Everything slams shut and rewinds into the first frame | people watch it again |
+| 12–15 | Thursday: leg day is too close to the match. "Easy, right?" | an easy win |
+| 15–16 | Lights out, the clock stops. "You missed one." | the turn: now they don't know something |
+| 16–21 | 5 seconds left on the clock, with a hint | a harder search, the clock everyone is waiting for |
+| 21–23 | The lock falls off, the door flies open: the book, "The answer key" | **the surprise** |
+| 23–26 | Wednesday: sprints first, while you're fresh | the last answer comes only after the book |
+| 26–34.5 | The corrected week, "Comment 0, 1 or 2", then all 12 weeks | comments, saves, the link |
+| 34.5–35.5 | Everything slams shut and rewinds into the first frame | people watch it again |
 
 ## Where the idea comes from
 
@@ -63,7 +64,7 @@ Not medical advice.
 #football #footballtraining #soccertraining #footballer #youngfootballer
 ```
 
-## Voice text (Fish Audio), if you want a voice
+## Voice text (Fish Audio)
 
 ```
 You don't know when to train. Prove me wrong.
@@ -83,9 +84,10 @@ Without a plan…
 
 ```bash
 cd _source && npm install                 # three.js, only for drawing
-node render3d.js frames frames/v1         # about 6 minutes (needs Playwright with Chromium)
+node render3d.js frames frames/v1         # about 8 minutes (needs Playwright with Chromium)
 ./versions.sh 2 && ./versions.sh 3        # the other two openings, about 1 minute each
-./mix.sh frames/v1 ../out/locked-in_find-the-mistake.mp4 [voice.wav]     # needs numpy, scipy, ffmpeg
+./mix.sh frames/v1 ../out/locked-in_find-the-mistake.mp4 assets/voice_main.wav    # needs numpy, scipy, ffmpeg
+./mix.sh frames/v2 ../out/locked-in_find-the-mistake_hook2.mp4 assets/voice_alt.wav   # same for v3
 ./sheet.sh check 0,1.4,16.3,28 4x1        # quick look at a few moments (stills/check.png)
 ```
 
@@ -93,3 +95,4 @@ The six book pages behind the cover are not stored here, because this repository
 and 26 of the LOCKED IN PDF as `_source/assets/pages/p-12.jpg` and so on before drawing the frames.
 
 All times live in `_source/clip/timeline.js`: move a number there and the picture, the text, the clock and the sound follow.
+`assets/voice_*.wav` already have each spoken line placed at its time; if a time changes, the voice has to be placed again.

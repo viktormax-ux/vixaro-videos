@@ -400,7 +400,8 @@ export async function build(canvasEl, assets) {
     return [glow, tint, st];
   }
   const cyC = new THREE.Color(0x5fd9ee), rdC = new THREE.Color(0xff3448), obj = new THREE.Object3D(), qa = new THREE.Quaternion(), qb = new THREE.Quaternion(), qc0 = new THREE.Quaternion(), eu = new THREE.Euler(), vtmp = new THREE.Vector3();
-  const secs = t => Math.max(0, Math.ceil(T.open - t - .001));
+  // the clock stands still while the power is out (dark..again), so it shows 0:20 at the start and 0:05 after the blackout
+  const secs = t => Math.max(0, Math.ceil((t < T.again ? T.open - (T.again - T.dark) - Math.min(t, T.dark) : T.open - t) - .001));
 
   function drawLCD(t) {
     const s = t > T.loop + .55 ? secs(0) : secs(t), on = t >= T.open && t < T.open + 1 ? (Math.floor((t - T.open) * 12) % 2 ? '#ffffff' : '#ff5a68') : '#ff4152', off = 'rgba(255,63,82,.075)', k = `${s}|${on}`;

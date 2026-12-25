@@ -92,10 +92,11 @@ window.render = t => {
   show('wro', t, T.wed + .1, T.swap + .06, { step: .1, s: 1.6 });
   show('spr', t, T.swap + .22, T.fixed - .08, { step: .09 });
   show('how', t, T.fixed + .16, T.book - .02, { step: .055 });
+  $('how').querySelectorAll('.l:last-child .w').forEach((w, j) => { const k = prog(t, T.comment + j * .06, .2, 'outBack'); w.style.opacity = clamp(k * 2); w.style.transform = `translateY(${lerp(44, 0, k)}px) scale(${lerp(1.35, 1, k)})`; });
   show('bk1', t, T.book + .12, T.loop + .04, { step: .07 });
-  show('bk2', t, T.book + .5, T.loop + .04, { step: .09, s: 1.6 });
-  show('bk3', t, T.book + .85, T.loop + .04, { step: .07 });
-  { const k = prog(t, T.book + 1.2, .25, 'outBack') * (1 - prog(t, T.loop + .42, .12)); setS('buy', { o: clamp(k * 1.6), y: lerp(40, 0, k), s: lerp(.85, 1, k) * (1 + .018 * Math.sin((t - T.book) * 6.3)) }); }
+  show('bk2', t, T.all12, T.loop + .04, { step: .09, s: 1.6 });
+  show('bk3', t, T.what, T.loop + .04, { step: .07 });
+  { const k = prog(t, T.buy, .25, 'outBack') * (1 - prog(t, T.loop + .42, .12)); setS('buy', { o: clamp(k * 1.6), y: lerp(40, 0, k), s: lerp(.85, 1, k) * (1 + .018 * Math.sin((t - T.book) * 6.3)) }); }
   show('loopT', t, T.loop + .2, null, { step: .12, s: 1.5, grow: 0 });
 };
 window.META = { T, BANG, duration: T.end };

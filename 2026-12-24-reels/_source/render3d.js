@@ -1,6 +1,6 @@
 // Renders the clip frame by frame with headless Chromium (software WebGL).
 //   node render3d.js stills <outDir> 0,1.2,3.4 [--hook 2]
-//   node render3d.js frames <outDir> [--workers 4] [--from 0] [--to 30] [--hook 2]   existing frames are kept
+//   node render3d.js frames <outDir> [--workers 4] [--from 0] [--to <end of the timeline>] [--hook 2]   existing frames are kept
 //   node render3d.js meta <out.json>
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path'), http = require('http');
@@ -29,7 +29,7 @@ srv.listen(0, '127.0.0.1', async () => {
         while (next < ts.length) { const t = ts[next++]; await pg.evaluate(t => window.render(t), t); await pg.screenshot({ path: `${out}/s${t.toFixed(2).padStart(5, '0')}.jpg`, type: 'jpeg', quality: 90 }); }
         await br.close(); })); console.log('stills', el());
     } else {
-      fs.mkdirSync(out, { recursive: true }); const W = +opt('workers', 4), a = Math.round(+opt('from', 0) * FPS), b = Math.round(+opt('to', 30) * FPS), todo = [];
+      fs.mkdirSync(out, { recursive: true }); const W = +opt('workers', 4), a = Math.round(+opt('from', 0) * FPS), b = Math.round(+opt('to', +fs.readFileSync(path.join(ROOT, 'clip/timeline.js'), 'utf8').match(/\bend: ([\d.]+)/)[1]) * FPS), todo = [];
       for (let i = a; i < b; i++) if (!fs.existsSync(`${out}/f${String(i).padStart(5, '0')}.jpg`)) todo.push(i);
       let next = 0, done = 0; console.log('frames to render', todo.length);
       await Promise.all([...Array(W).keys()].map(async () => { const br = await launch(), pg = await open(br, port);

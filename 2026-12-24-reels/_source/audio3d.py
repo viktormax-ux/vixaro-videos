@@ -174,7 +174,7 @@ def beat(bar, root, full=1.0, lift=False):
 
 
 def riff(bar, g=1.0, octave=False, fn=lambda x: x):
-    k = 16 if int(round(bar / 2)) % 2 else 0
+    k = 16 if int((bar + .001) // 2) % 2 else 0
     for s in range(16):
         n = RIFF[k + s]
         if n is None or bar + s * S16 >= DUR: continue
@@ -196,7 +196,8 @@ for i in range(4): put(low, bass808(hz(30), .4), W + i * .5, .3)
 riff(W, .5, fn=lambda x: lp(x, 900))
 t0 = T['thu']                                                                                    # mistake 1: half-time
 beat(t0, 38, .75)
-for s, n in ((8, 0), (10, 3), (11, 7)): put(tone, cowbell(hz(ROOT + n)), t0 + .3 + s * S16, .4, 0)   # cheeky "easy, right?"
+if T['dark'] - t0 > 2: beat(t0 + 2, 38, .75)
+for s, n in ((8, 0), (10, 3), (11, 7)): put(tone, cowbell(hz(ROOT + n)), T['easy'] + (s - 8) * S16, .4, 0)   # cheeky "easy, right?"
 # (music is tape-stopped into the blackout below)
 A, O = T['again'], T['open']                                                                     # five seconds of pressure
 for i in range(int((O - A) / .5)):
@@ -212,8 +213,9 @@ S = T['swing']                                                                  
 put(tone, pad([50, 57, 62, 66, 69, 73], T['wed'] - S - .1, 4200, .01, .3), S, 1.15)
 for i, n in enumerate((78, 81, 85, 90)): put(tone, ding(hz(n), .9), S + .1 + i * .12, .16, -.5 + .33 * i)
 E = T['wed']                                                                                     # main groove again, now with chords
-for i, (root, ch) in enumerate(((42, (54, 57, 61, 66)), (38, (54, 57, 62, 66)), (45, (52, 57, 61, 64)), (40, (52, 56, 59, 64)))):
-    b = E + 2 * i
+CHORDS = ((42, (54, 57, 61, 66)), (38, (54, 57, 62, 66)), (45, (52, 57, 61, 64)), (40, (52, 56, 59, 64)))
+for i in range(int((T['loop'] + .9 - E) / 2) + 1):
+    b, (root, ch) = E + 2 * i, CHORDS[i % 4]
     if b < T['loop'] + .9: beat(b, root, 1.0, lift=i > 0); riff(b, .95, octave=True); put(tone, pad(ch, 1.9, 2600, .01, .1), b, .42)
 
 # side-chain: everything breathes with the kick
@@ -248,7 +250,8 @@ own = [(modes([3150, 4720, 7300], [.09, .06, .03], [1, .7, .4], .4, 4), .12, .13
 for t, (s, dt, gn) in zip(T['door'], own): put(fx, s, t + dt, gn)
 put(fx, click(3100), T['door'][2] + .32, .3); put(fx, bounce(), T['door'][4] + .36, .3)
 for s in range(int(O) + 1):                                # the lock's clock
-    hot = s >= T['again']; left = int(O) - s
+    if T['dark'] <= s < T['again']: continue               # power is out: the clock stands still
+    hot = s >= T['again']; left = int(O) - s - (0 if hot else int(T['again'] - T['dark']))
     if s == O: put(dry, beep(2637, .42), s, .34)
     elif s >= T['task']: put(dry, beep(1975 if not hot else 1975 + 90 * (5 - left), .07), s, .07 + (.12 if hot else 0) + (.05 if left <= 3 else 0))
     if hot and 0 < left <= 3: put(dry, beep(2300, .05), s + .5, .13)
@@ -268,7 +271,7 @@ F = T['fixed']; put(fx, sweep_noise(.5, 3600, 500, seed=30, peak=.4), F - .1, .3
 for i in range(7): put(fx, pop(hz(78 + [0, 3, 5, 7, 10, 12, 15][i])), F + .14 + i * .07, .34, -.3 + .1 * i)
 B = T['book']; put(fx, sweep_noise(.6, 500, 5200, seed=31, peak=.5), B - .06, .36)
 for j in range(6): put(fx, page(400 + j), B + .22 + j * .055, .2, .5 * (-1) ** j)
-put(dry, boom(.7, 90, 40), B + .5, .5); put(fx, pop(hz(81)), B + 1.2, .35); put(fx, ding(hz(88), .7), B + 1.24, .16)
+put(dry, boom(.7, 90, 40), T['all12'], .5); put(fx, pop(hz(76)), T['what'], .25); put(fx, pop(hz(81)), T['buy'], .35); put(fx, ding(hz(88), .7), T['buy'] + .04, .16)
 Z = T['loop']; put(fx, sweep_noise(.62, 900, 6200, seed=32, peak=.9), Z - .02, .34)
 for i in range(7): put(fx, clang(i + 1, .8, .35), Z + .2 + i * .045, .34, -.2 + .4 * (i % 2))
 put(fx, clang(93, 1.0, .6), Z + .56, .6); put(fx, chain(.4, 60, 303, .7), Z + .28, .36); put(fx, clack(), Z + .69, .8); put(dry, beep(1975, .06), Z + .76, .1)
@@ -276,7 +279,7 @@ put(fx, clang(93, 1.0, .6), Z + .56, .6); put(fx, chain(.4, 60, 303, .7), Z + .2
 mix = .8 * music + fx + .2 * verb(fx) + dry
 if len(sys.argv) > 3:                                      # optional voice-over: music ducks under it
     sr, v = wavfile.read(sys.argv[3]); v = v.astype(float) / (np.iinfo(v.dtype).max if v.dtype.kind == 'i' else 1); v = v.mean(1) if v.ndim > 1 else v; v = np.interp(np.arange(0, len(v) / sr, 1 / SR), np.arange(len(v)) / sr, v); v = hp(v, 90) / (np.abs(v).max() + 1e-9)
-    e = lp(np.abs(v), 6); e = np.clip(e / (e.max() * .25), 0, 1); d = np.zeros(L); n = min(L, len(e)); d[:n] = e[:n]; mix *= 1 - .55 * d; vv = np.zeros(L); vv[:n] = v[:n]; mix += .9 * np.vstack([vv, vv])
+    e = lp(np.abs(v), 6); e = np.clip(e / (e.max() * .25), 0, 1); d = np.zeros(L); n = min(L, len(e)); d[:n] = e[:n]; mix *= 1 - .68 * d; vv = np.zeros(L); vv[:n] = v[:n]; mix += .98 * np.vstack([vv, vv])
 def tilt(x):                                               # gentle master EQ: [Hz, dB]
     X = np.fft.rfft(x); f = np.maximum(np.fft.rfftfreq(len(x), 1 / SR), 1); return np.fft.irfft(X * 10 ** (np.interp(np.log2(f), np.log2([25, 45, 80, 130, 300, 900, 2500, 6000, 12000, 20000]), [-14, -6, -5, -2, .5, 2, 4.5, 4.5, 3.5, 0]) / 20), len(x))
 
